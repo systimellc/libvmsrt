@@ -37,15 +37,14 @@
  * that is not mapped), an access violation on Windows - an ordinary
  * one, which nothing in VMSRT catches. A write there is a software fault
  * to be found and fixed, and the process ends as with any other: the
- * program's fault report if it has one (the WOPI server's dsc.c writes
- * the stack), else the default action, a core dump. The guard allows no
- * reads either, rather than being read-only: a read running past the end
- * of a buffer is the same fault as a write and would otherwise go on,
- * unseen, into whatever lies behind the guard. (Windows' PAGE_GUARD is
- * not used for it: that raises one exception and then turns into an
- * ordinary page - a guard that is gone after its first hit.) The one
- * exception: a zone with its own get_page routine gets its memory from
- * that routine, with whatever protection the routine gives it.
+ * program's fault report if it has one, else the default action, a core
+ * dump. The guard allows no reads either, rather than being read-only: a
+ * read running past the end of a buffer is the same fault as a write and
+ * would otherwise go on, unseen, into whatever lies behind the guard.
+ * (Windows' PAGE_GUARD is not used for it: that raises one exception and
+ * then turns into an ordinary page - a guard that is gone after its first
+ * hit.) The one exception: a zone with its own get_page routine gets its
+ * memory from that routine, with whatever protection the routine gives it.
  *
  * Allocator: boundary-tag first fit with immediate coalescing; QUICK_FIT,
  * FREQ_SIZES and FIXED add lookaside lists on top. No malloc is used:
@@ -3678,9 +3677,9 @@ unsigned int vrt$zone_check_nx(const unsigned int *zone_id)
  *
  * It is read with the system calls - open, read, lseek, close - and taken
  * apart here: two hexadecimal addresses with '-' between them, a blank,
- * the permissions. Up to the server's 1.0.1900 this was fopen, fgets and
- * sscanf: a stream of the C library with a buffer from its heap, and its
- * parser, in the one library whose business is to do without them.
+ * the permissions. At first this was fopen, fgets and sscanf: a stream of
+ * the C library with a buffer from its heap, and its parser, in the one
+ * library whose business is to do without them.
  *
  * What is read at a time lies on the caller's stack, in a block of fixed
  * size; a line that is longer than the caller's buffer is cut and read to

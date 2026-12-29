@@ -102,7 +102,7 @@ else()
 endif()
 
 # The objects once, for both libraries: position-independent also for the
-# static one, because it goes into shared objects (an nginx module)
+# static one, because it goes into shared objects (a module a program loads)
 add_library(vmsrt_objects OBJECT ${VMSRT_SOURCES})
 set_target_properties(vmsrt_objects PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON POSITION_INDEPENDENT_CODE ON)
 target_include_directories(vmsrt_objects PRIVATE include src)

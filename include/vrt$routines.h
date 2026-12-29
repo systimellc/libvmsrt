@@ -160,10 +160,10 @@ unsigned int vrt$set_lockspace(const struct dsc$descriptor *name);
 
 /* ---- the farm: an OpenVMS Cluster of servers that share nothing -------
  * The lock manager of $ENQ/$DEQ, distributed over the nodes of a farm
- * (src/vrt_farm.h has the definitions; README, "The farm"). The farm's
- * configuration is text the program keeps (the WOPI server: in the
- * registry) and hands back to VRT$FARM_START; the cluster password is
- * kept apart from it, as CLUSTER_AUTHORIZE.DAT is.                      */
+ * (src/vrt_farm.h has the definitions; docs/ROUTINES.md, "The farm"). The
+ * farm's configuration is text the program keeps and hands back to
+ * VRT$FARM_START; the cluster password is kept apart from it, as
+ * CLUSTER_AUTHORIZE.DAT is.                                              */
 /* text routines: the configuration to keep (after every change of it),
  * and the node's console messages (%CNXMAN, ...). Called from the
  * farm's own thread, never with a lock of the farm held.               */

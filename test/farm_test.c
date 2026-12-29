@@ -598,11 +598,11 @@ static int cfg_as_snprintf(const char *cfg)
 
 /* ================================================================== */
 /* The farm's text - its configuration, its listing, its messages. snprintf
- * wrote them up to the server's 1.0.1910; since then they are put together
- * by VMSRT's own line routines. The nodes of a farm send the configuration
- * to each other and read it again, and a program reads the listing, so
- * each has to be what it was, byte for byte: the oracle is the C library's
- * snprintf with the formats farm.c had. */
+ * wrote them at first; they are put together by VMSRT's own line routines
+ * now. The nodes of a farm send the configuration to each other and read
+ * it again, and a program reads the listing, so each has to be what it
+ * was, byte for byte: the oracle is the C library's snprintf with the
+ * formats farm.c had. */
 static void test_text(void)
 {
     /* a node that is configured and not there: an id of two digits, a

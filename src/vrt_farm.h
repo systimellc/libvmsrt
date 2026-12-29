@@ -35,10 +35,10 @@
  *     changes only when a node joins or leaves, so the quorum it had is
  *     the estimate from EXPECTED_VOTES, and both come to one computation:
  *     (the higher of EXPECTED_VOTES and VOTES, + 2) / 2 (farm.c,
- *     quorum_of, cfg_quorum). Systime's rule on top: the number of voting
- *     nodes is odd - an even number can split into two halves of which
- *     neither has quorum, and a farm of two has no quorum without a quorum
- *     disk, which shared nothing has not;
+ *     quorum_of, cfg_quorum). A rule of the farm's own on top: the number
+ *     of voting nodes is odd - an even number can split into two halves of
+ *     which neither has quorum, and a farm of two has no quorum without a
+ *     quorum disk, which shared nothing has not;
  *   - no node is special, and no one assigns votes: the farm balances them
  *     itself with every change of its configuration (a node joins or
  *     leaves). Every node votes, except - when the farm has an even number
@@ -91,7 +91,7 @@
  *   farm_lock.c    the lock manager: directory, masters, queues, value
  *                  blocks, the rebuild, and the interface $ENQ (enq.c) uses
  *
- * A node is one process (a WOPI server's service).
+ * A node is one process (a service).
  *
  * Locking: one mutex per node (f->m) guards everything in vrt$$farm. The
  * routines marked "f->m held" expect it; completion and blocking ASTs are

@@ -124,17 +124,20 @@ if(Python3_FOUND)
     endif()
     set(HEADERS "include/lib$routines.h" "include/ots$routines.h" "include/str$routines.h"
         "include/vrt$routines.h" include/starlet.h)
-    # Windows: the export list is the .def file itself, which the linker
-    # refuses if a name is missing; and the objects of a farm are held to
-    # test/os_calls.txt of the WOPI server
-    if(VMSRT_NM AND NOT (WIN32 AND VMSRT_CLUSTER))
-        if(VMSRT_CLUSTER)
-            list(APPEND CALLS calls-cluster.txt)
-        endif()
+    # the cluster's part is held to what it needs beyond the core: on
+    # Windows that is the farm alone
+    if(VMSRT_CLUSTER AND WIN32)
+        list(APPEND CALLS calls-cluster-windows.txt)
+    elseif(VMSRT_CLUSTER)
+        list(APPEND CALLS calls-cluster.txt)
+    endif()
+    if(VMSRT_NM)
         add_test(NAME check_calls WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
                  COMMAND ${PY} test/check_syms.py --nm ${VMSRT_NM} ${MACHO} --objects $<TARGET_OBJECTS:vmsrt_objects>
                          --calls ${CALLS} toolchain.txt COMMAND_EXPAND_LISTS)
     endif()
+    # Windows: the export list is the .def file itself, which the linker
+    # refuses if a name is missing
     if(VMSRT_NM AND NOT WIN32)
         add_test(NAME check_exports WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
                  COMMAND ${PY} test/check_syms.py --nm ${VMSRT_NM} ${MACHO} --library $<TARGET_FILE:vmsrt>

@@ -3,8 +3,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-only
 
-# Checks what a program can check of the rule on jumps (README, "Coding
-# standards", rule 17):
+# Checks what a program can check of the rule on jumps (CODING-STANDARDS.md,
+# rule 17):
 #
 #   the normal course of a function has no jumps. It ends at its end, with
 #   the one return that is its last statement; a loop ends by its condition.
@@ -19,15 +19,15 @@
 # In every source, the gotos:
 #
 #   1. a goto whose label stands above it in the function - the jump back
-#      ("goto again"), the form a second try took before the review of
-#      0.53.0. A second try is a second call, or a loop that says how often;
+#      ("goto again"). A second try is a second call, or a loop that says
+#      how often;
 #   2. a label no goto of its function leads to - left over when the jumps
 #      to it were turned into branches, and a place a reader looks for a
 #      jump that is not there.
 #
 # In the sources that have been brought to the whole of the rule ("strict"
-# in the program's standards.json - the list grows module by module until it
-# is all of them):
+# in standards.json - the list grows module by module until it is all of
+# them):
 #
 #   3. no continue: what does not apply to a turn of a loop is the other
 #      branch of an if;
@@ -44,10 +44,8 @@
 # return, leaves the normal course for a failure. That is what review is
 # for; this keeps the plain forms from coming back.
 #
-# Looked at: the directories the program's standards.json names - the base
-# library's sources and vmsrt for the base, the server's own for the WOPI
-# server. The WOPI server's setup wizard (installer/wrapper) keeps to rules
-# 1 to 3 only, and the tests are plain C harnesses.
+# Looked at: the directories standards.json names. The tests are plain C
+# harnesses and are not among them.
 #
 #   check_jumps.py [--config FILE]                  the check
 #   check_jumps.py [--config FILE] --list FILE...   every early return, loop
@@ -61,14 +59,13 @@ import os
 import re
 import sys
 
-# standards.py, in the base library's tools/: -I keeps the module path to
-# the standard library, so the directory is named here
+# standards.py, in tools/ beside this directory: -I keeps the module path
+# to the standard library, so the directory is named here
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import standards  # noqa: E402
 
-# Where it looks and which sources are held to the whole rule are the
-# program's: the "check_jumps" section of its standards.json
-# (tools/standards.py):
+# Where it looks and which sources are held to the whole rule is in the
+# "check_jumps" section of standards.json (tools/standards.py):
 #
 #   sources  the directories whose C sources are looked at
 #   strict   the sources held to the whole rule, each with the number of
@@ -77,10 +74,10 @@ import standards  # noqa: E402
 #            leaves on a failure - a parameter that cannot be used, no
 #            memory, an error of the system, input that cannot be
 #            converted.
-#   readme   where the program's README names the sources held to the whole
-#            rule: its file and a pattern whose group is the passage (the
-#            sources are the names in backquotes there); absent: no README
-#            to compare with
+#   readme   where a document names the sources held to the whole rule: its
+#            file and a pattern whose group is the passage (the sources
+#            are the names in backquotes there); absent: no document to
+#            compare with
 ROOT = None
 SOURCES = []
 STRICT = {}
@@ -369,7 +366,7 @@ def check(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--config', default='', help="the program's standards.json (default: the base library's own)")
+    ap.add_argument('--config', default='', help="the tree's standards.json (default: the one of the tree this script is in)")
     ap.add_argument('--list', nargs='+', metavar='FILE',
                     help='every early return, loop break and continue of the files, with its line')
     a = ap.parse_args()
@@ -396,9 +393,9 @@ def main():
             strict_early += len(early)
     missing = [n for n in STRICT if not os.path.exists(os.path.join(ROOT, n))]
     found += ['%s is in the list (strict, standards.json) and not in the tree' % n for n in missing]
-    # the README says which sources the whole rule holds in (the WOPI
-    # server's: "How far the code is", coding standard 17): a sentence about
-    # the code that nothing checks is wrong the first time the list grows
+    # the document that says which sources the whole rule holds in
+    # (CODING-STANDARDS.md, rule 17): a sentence about the code that nothing
+    # checks is wrong the first time the list grows
     if README:
         readme = open(os.path.join(ROOT, README['file']), encoding='utf-8').read()
         m = re.search(README['passage'], readme, re.S)

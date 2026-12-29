@@ -2,7 +2,8 @@
 <!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- vmsrt.vcxproj - vmsrt.dll and its import library vmsrt.lib. The code is vmsrt_static.lib; what
      is exported is exports\vmsrt.def, made of exports\core.txt (test/check_projects.py), and link.exe
-     takes from the static library what the exports need. The version resource is src\vmsrt.rc. -->
+     takes from the static library what the exports need. The version resource is src\vmsrt.rc.
+     A Release build signs the DLL when it is linked (common.props, target VmsrtSign). -->
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">

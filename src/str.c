@@ -424,8 +424,8 @@ static unsigned int str_check(const struct dsc$descriptor *d, int reading, const
      * to hold -1 - which is exactly what a 64-bit descriptor leaves in a
      * stack slot it used before - was then read as a 64-bit descriptor:
      * its pointer taken for a length, and eight bytes behind the
-     * descriptor for its pointer. (Found by the WOPI server's fuzz tests
-     * the day 64-bit descriptors came into use there.)
+     * descriptor for its pointer. (Found by fuzz tests the day 64-bit
+     * descriptors came into use.)
      *
      * So on this port the FORM IS SAID BY THE ROUTINE THAT IS CALLED, not
      * read out of the descriptor: every STR$ routine takes 32-bit
@@ -608,7 +608,7 @@ static void dst_check(const char *routine, const struct dsc$descriptor *d)
 *              describes - SS$_NORMAL, or the condition they would end the
 *              process with (str_check). Ends the process never: for a program
 *              that checks its descriptors itself and reports a bad one in its
-*              own way (the WOPI server's dsc_ok).
+*              own way.
 *
 * Parameters:
 *
@@ -823,8 +823,8 @@ static int up1(int c)
 *              Difference from OpenVMS: there the function value is the length,
 *              and an illegal class is signalled. Here it is a condition value,
 *              and the callers test it - this is the routine a program asks
-*              whether a descriptor can be read at all (README, "Differences
-*              from OpenVMS").
+*              whether a descriptor can be read at all (docs/ROUTINES.md,
+*              "STR$").
 *
 * Parameters:
 *
@@ -1334,8 +1334,7 @@ unsigned int str$concat(struct dsc$descriptor *dst,
  *                   (STR$LEN_EXTR)
  *
  * WHAT THE MANUAL DOES NOT SAY, and how it is decided here. These are the
- * places to hold against an OpenVMS system (README, "Differences from
- * OpenVMS"):
+ * places to hold against an OpenVMS system (docs/ROUTINES.md, "STR$"):
  *
  *   - What is copied when the end position is less than the start
  *     position: the manual's table has the status for it and says that
@@ -1836,8 +1835,8 @@ int str$find_first_not_in_set(const struct dsc$descriptor *src,
      * outside the set. A string of no characters: 1 - its reason is that
      * no character of the set, the first one in particular, is found in
      * such a string; that presumes the set has a character, so the empty
-     * set is asked first. (For both empty the manual does not say; README,
-     * "Differences from OpenVMS".) */
+     * set is asked first. (For both empty the manual does not say;
+     * docs/ROUTINES.md, "STR$".) */
     if (m == 0) {
         at = 0;
     } else if (n == 0) {

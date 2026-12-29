@@ -1,0 +1,63 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# calls-cluster-windows.txt - every name the farm's sources of VMSRT take
+# from outside the library on Windows beyond what the core takes
+# (calls-windows.txt), each with its reason
+#
+# The counterpart of calls-cluster.txt, which says what the cluster's
+# sources are held to. Of them Windows has the farm - farm.c, farm_lock.c,
+# farm_net.c, farm_crypto.c - and not ast.c, enq.c and cmode.c: ASTs, $ENQ
+# on a lock manager of the system and changes of mode are not ported to it.
+# The farm needs what the core does not: threads of its own with their
+# conditions, a clock that never goes back, and sockets (Winsock,
+# ws2_32.dll). Like the core it calls no routine of the C library that
+# formats, parses, searches, copies or allocates.
+#
+# The farm also calls names that are on the core's list, for work of its
+# own: the SRW lock is a node's lock, InitOnceExecuteOnce starts Winsock
+# once, BCryptGenRandom gives the incarnation of a node, the random bytes of
+# a circuit's hello and a new farm's group number and password, and _errno
+# is how the lock manager's calls say what was wrong, as those of libdlm
+# do. They have their lines there and none here.
+#
+# getaddrinfo is no single call into the system on Windows either: Winsock
+# answers it from files and servers, and what it returns is Winsock's
+# memory, read and given back at once.
+#
+# A new call needs a line here, where a review sees it.
+#
+#   name   reason      one name a line; # starts a comment
+
+# ---- threads and their conditions (vrt_sys.h; farm.c, farm_lock.c, farm_net.c)
+CreateThread                 a thread of the farm's own: the dispatch thread, which hands a node's events to the program (farm_lock.c), and the network thread (farm_net.c)
+CloseHandle                  the handle of such a thread, closed as soon as the thread is started: it is never joined
+InitializeConditionVariable  the two conditions of a node: one for what changes in it, one for the events its dispatch thread delivers
+SleepConditionVariableSRW    a thread waits for an event to deliver, or for a thread of the farm to end
+WakeAllConditionVariable     the threads that wait are told
+WakeConditionVariable        one of them is told
+GetTickCount64               the clock of the farm's timeouts, heartbeats and leases: milliseconds that never go back and do not follow the time of day
+Sleep                        the network thread lets a tick pass when it got no memory for its table of sockets, and tries again
+
+# ---- the end of a node (farm.c)
+TerminateProcess             a node that was removed from the farm ends at once (CLUEXIT), without the C library's exit handlers
+GetCurrentProcess            the process that call ends: this one
+
+# ---- the farm's circuits (farm_net.c; Winsock)
+WSAStartup                   Winsock is started, once in a process, before the first socket
+WSAGetLastError              why a socket call failed: one that would block, or a connect that is under way, is waited for; any other error gives the circuit up
+WSAPoll                      the thread waits for all its sockets at once; a query waits for its one socket until its deadline
+socket                       a circuit to another node, the listening socket, the wake-up socket
+bind                         the address a node listens on; the loopback address of the wake-up socket
+listen                       the address a node listens on
+accept                       a circuit another node opens
+connect                      a circuit this node opens; the wake-up socket connected to itself
+send                         a message to a node; the byte that wakes the network thread
+recv                         a message from a node; the bytes that woke the thread
+closesocket                  a circuit, a listening socket or a wake-up socket given back
+ioctlsocket                  a socket does not block (FIONBIO)
+setsockopt                   no delay of small messages (TCP_NODELAY); the listening address exclusively, so that no other program binds it over the farm (SO_EXCLUSIVEADDRUSE)
+getsockopt                   whether a connect that was begun has succeeded (SO_ERROR)
+getsockname                  the port the system gave the wake-up socket
+getaddrinfo                  Winsock's resolver: the address of a node from the name or number in the configuration (see above)
+freeaddrinfo                 its list given back, as soon as the socket is made

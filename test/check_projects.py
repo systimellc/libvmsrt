@@ -29,7 +29,21 @@
 #        src/vrt_version.h                   the version resource of vmsrt.dll
 #        projects/version.xcconfig           the version of the framework
 #      They are in the repository, not made by the build, so that Visual
-#      Studio and Xcode need nothing but themselves.
+#      Studio and Xcode need nothing but themselves;
+#   6. every list of what the library may take from outside (calls-*.txt,
+#      toolchain.txt) that a description hands to test/check_syms.py
+#      exists, spelt as it is named, and every such list is handed to it by
+#      one of them: a list that no build reads is wrong the first time a
+#      call is added;
+#   7. vmsrt.dll is signed after its build (projects/common.props, target
+#      VmsrtSign, calls tools/sign-files.ps1), and the script asks for what a
+#      signature has to have: the certificate known by its whole SHA-256
+#      hash, SHA-256 for the file, and always a timestamp;
+#   8. the PowerShell scripts, which cannot be run where the tests of Linux
+#      run, as far as their text shows it: brackets and quotes balance, and
+#      every variable that is read is assigned somewhere. PowerShell reads a
+#      misspelt variable as empty without a word - in a script nobody has
+#      run here that is the likeliest mistake and the hardest to see.
 import os
 import posixpath
 import re
@@ -249,6 +263,125 @@ def xcode(core, heads):
     same('tools/copy-headers.sh', heads, ['include/' + h.strip("'") for h in listed.replace('\\\n', ' ').split()])
 
 
+# ---- the lists of what the library may take from outside --------------------
+def call_lists():
+    readers = ('test/tests.cmake', 'projects/check.vcxproj', 'tools/run-tests.sh')
+    a_list = r'calls-[\w-]+\.txt|toolchain\.txt'
+    named = set()
+    for r in readers:
+        # whatever case a name is written in: it has to be the file's
+        for n in sorted(set(re.findall(r'(?<![\w$.-])(%s)' % a_list, text(r), re.I))):
+            named.add(n)
+            if not exact(n):
+                fault('%s: %s does not exist' % (r, n))
+    for n in sorted(f for f in os.listdir(ROOT) if re.fullmatch(a_list, f) and f not in named):
+        fault('%s: none of %s hands it to test/check_syms.py' % (n, ', '.join(readers)))
+
+
+# ---- code signing -----------------------------------------------------------
+SIGN = 'tools/sign-files.ps1'
+
+
+def signing():
+    t = re.search(r'<Target Name="VmsrtSign" AfterTargets="PostBuildEvent" Condition="([^"]*)">\s*'
+                  r'<Exec Command="([^"]*)" />\s*</Target>', text('projects/common.props'))
+    call = ('powershell -NoProfile -ExecutionPolicy Bypass -File "$(MSBuildThisFileDirectory)..\\%s" '
+            '-Configuration "$(Configuration)" -Path "$(TargetPath)"' % SIGN.replace('/', '\\'))
+    if not t or t.group(1) != "'$(ConfigurationType)' == 'DynamicLibrary'" or t.group(2).replace('&quot;', '"') != call:
+        fault('projects/common.props: the target VmsrtSign does not sign the DLL after its build with %s' % SIGN)
+    if not exact(SIGN):
+        fault('%s does not exist' % SIGN)
+        return
+    s = text(SIGN)
+
+    def holds(what, *found):
+        if not all(found):
+            fault('%s: %s' % (SIGN, what))
+    servers = re.search(r"(?m)^\$DefaultTimestampUrls = @\(('https?://[^']+'(?:, 'https?://[^']+')*)\)$", s)
+    holds('the certificate is not named by its whole SHA-256 hash, or there is no timestamp server',
+          re.search(r"(?m)^\$DefaultCertificateHash = '[0-9A-F]{64}'$", s), servers,
+          'if ($certHash.Length -ne 64) {' in s)
+    # The certificate is known by its SHA-256 hash everywhere: it is found
+    # by it, and a signature counts only if its signer has it. signtool
+    # selects by SHA-1 alone; what it gets is the found certificate's own.
+    holds('the certificate is not found by its SHA-256 hash and the signer not checked by it',
+          '$digest = $sha.ComputeHash($Certificate.RawData)' in s,
+          'Where-Object { (Get-CertificateHash $_) -eq $Hash })' in s,
+          '$signer = Get-CertificateHash $signature.SignerCertificate' in s, 'if ($signer -ne $Hash) {' in s,
+          '$selector = [string]$certificate.Certificate.Thumbprint' in s,
+          '.Thumbprint' not in s.replace('$certificate.Certificate.Thumbprint', ''))
+    # /td has to follow /tr, or signtool asks for a SHA-1 timestamp; and
+    # there must be no way through the script that signs without /tr
+    args = re.findall(r'(?m)^\s*\$arguments \+?= @\(([^)]*)\)', s)
+    holds('a file is not signed with SHA-256, or can be signed without an RFC 3161 timestamp',
+          len(args) == 2, "'/sha1', $Thumbprint" in ' '.join(args[:1]),
+          "'/fd', 'SHA256', '/tr', $url, '/td', 'SHA256'" in ' '.join(args[1:]),
+          ' '.join(args).count("'/tr'") == 1, "'/t'" not in ' '.join(args), s.count('& $Tool') == 1)
+    # A key on a USB token: a failure of the token ends the signing at
+    # once - every further attempt would ask for the PIN again, and wrong
+    # PINs lock a token
+    holds('a USB token that cannot be used is asked again',
+          "if ($key) { return @{ Said = $said; Key = $true } }" in s and
+          s.index('if ($key) { return') < s.index('Start-Sleep -Seconds 3'))
+
+
+# ---- PowerShell, read as text -----------------------------------------------
+def powershell(path):
+    s = text(path)
+    code, i, n = [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == '#':                       # a comment, to the end of its line
+            i = s.find('\n', i) if '\n' in s[i:] else n
+        elif c == '`':                     # an escaped character
+            i += 2
+        elif c == "'":                     # '...': nothing in it is read; '' is a quote
+            j = i + 1
+            while j < n and (s[j] != "'" or s[j + 1:j + 2] == "'"):
+                j += 2 if s[j] == "'" else 1
+            if j >= n or '\n' in s[i:j]:
+                fault('%s: line %d: a quote is not closed' % (path, s.count('\n', 0, i) + 1))
+                return
+            code.append("''")
+            i = j + 1
+        elif c == '"':                     # "...": its variables are read
+            j = i + 1
+            while j < n and s[j] != '"':
+                j += 2 if s[j] == '`' else 1
+            if j >= n or '\n' in s[i:j]:
+                fault('%s: line %d: a quote is not closed' % (path, s.count('\n', 0, i) + 1))
+                return
+            code.append(' ' + ' '.join('$' + v for v in re.findall(r'(?<!`)\$\{?(\w+:?)', s[i:j])) + ' ')
+            i = j + 1
+        else:
+            code.append(c)
+            i += 1
+    code = ''.join(code)
+    opened = []
+    for i, c in enumerate(code):
+        if c in '([{':
+            opened.append((c, code.count('\n', 0, i) + 1))
+        elif c in ')]}':
+            if not opened or opened.pop()[0] != '([{'[')]}'.index(c)]:
+                fault('%s: line %d: a %s closes nothing' % (path, code.count('\n', 0, i) + 1, c))
+                return
+    if opened:
+        fault('%s: line %d: a %s is not closed' % (path, opened[-1][1], opened[-1][0]))
+        return
+    # what PowerShell sets itself, and names of drives and scopes ($env:X)
+    known = {'_', 'null', 'true', 'false', 'LASTEXITCODE', 'Matches', 'args', 'input', 'PSItem'}
+    known |= set(re.findall(r'\$(\w+)\s*[+-]?=(?!=)', code))
+    known |= set(re.findall(r'\bforeach\s*\(\s*\$(\w+)\s+in\b', code))
+    for m in re.finditer(r'\b(?:param|function\s+[\w-]+)\s*\(', code):   # parameters
+        depth, j = 1, m.end()
+        while depth:
+            depth += {'(': 1, ')': -1}.get(code[j], 0)
+            j += 1
+        known |= set(re.findall(r'\$(\w+)', code[m.end():j]))
+    for name in sorted(set(re.findall(r'\$\{?(\w+)(?![\w:])', code)) - known):
+        fault('%s: $%s is read and assigned nowhere' % (path, name))
+
+
 def main():
     if sys.argv[1:] == ['--write']:
         for p, s in generated().items():
@@ -263,6 +396,11 @@ def main():
     core, heads, farm = cmake()
     visual_studio(core, heads, farm)
     xcode(core, heads)
+    call_lists()
+    signing()
+    for script in (SIGN, 'standards/tools/check-syms.ps1'):
+        if exact(script):
+            powershell(script)
     for b in bad:
         print('check_projects: error: ' + b)
     if not bad:

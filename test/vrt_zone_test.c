@@ -136,7 +136,7 @@ static void test_zones(void)
     int sz[600];
     uint64_t mapped, inuse, blocks;
     char show[SHOWBUF] = "";
-    $DESCRIPTOR(name, "SYSPACK$WORK");
+    $DESCRIPTOR(name, "EXAMPLE$WORK");
 
     printf("== LIB$ zones (mmap, NX)\n");
     st = lib$create_vm_zone(&zid, &alg, NULL, &flags, &ext, NULL, NULL, NULL,
@@ -178,13 +178,13 @@ static void test_zones(void)
 
     /* NX: maps entry rw-p, named, and executing in the zone faults */
     CHECK(vrt$zone_check_nx(&zid) == SS$_NORMAL,
-          "/proc/self/maps: zone areas rw-p (no x) with name VMS:SYSPACK_WORK");
+          "/proc/self/maps: zone areas rw-p (no x) with name VMS:EXAMPLE_WORK");
     {
         FILE *f = fopen("/proc/self/maps", "r");
         char line[512];
         int seen = 0;
         while (f && fgets(line, sizeof line, f))
-            if (strstr(line, "VMS:SYSPACK_WORK") && line[strcspn(line, " ") + 3] == '-') {
+            if (strstr(line, "VMS:EXAMPLE_WORK") && line[strcspn(line, " ") + 3] == '-') {
                 if (!seen) printf("       %s", line);
                 seen++;
             }
@@ -199,7 +199,7 @@ static void test_zones(void)
         unsigned long lo = 0, hi = 0, guard = 0;
         long ps = sysconf(_SC_PAGESIZE);
         while (f && fgets(line, sizeof line, f))
-            if (strstr(line, "VMS:SYSPACK_WORK") && !strstr(line, ":CTL") &&
+            if (strstr(line, "VMS:EXAMPLE_WORK") && !strstr(line, ":CTL") &&
                 sscanf(line, "%lx-%lx", &lo, &hi) == 2) {
                 guard = hi;
                 break;
@@ -278,7 +278,7 @@ static void test_zones(void)
     }
     show[0] = 0;
     lib$show_vm_zone(&zid, (int[]) { 2 }, collect_line, show);
-    CHECK(strstr(show, "SYSPACK$WORK") && strstr(show, "no execute"),
+    CHECK(strstr(show, "EXAMPLE$WORK") && strstr(show, "no execute"),
           "LIB$SHOW_VM_ZONE via action routine");
 
     /* QUICK_FIT, FIXED, FREQ_SIZES */
@@ -486,8 +486,8 @@ static void test_str(void)
     $DESCRIPTOR(pad, "abc   \t ");
     $DESCRIPTOR(csv, "A,B,,D");
     $DESCRIPTOR(comma, ",");
-    $DESCRIPTOR(pat, "S*P%CK");
-    $DESCRIPTOR(name, "SYSPACK");
+    $DESCRIPTOR(pat, "E*M%LE");
+    $DESCRIPTOR(name, "EXAMPLE");
     $DESCRIPTOR(abc, "abc");
     $DESCRIPTOR(abcx, "abc  ");
     unsigned short tl;

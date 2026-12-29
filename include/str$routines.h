@@ -38,7 +38,7 @@
  * no program error - no memory (STR$_INSVIRMEM), a string that is too long
  * (STR$_STRTOOLON): VMSRT has no condition handling yet, and returns them.
  * Test a status by its low bit ($VMS_STATUS_SUCCESS), not by its value.
- * The README has the list of differences ("STR$").
+ * docs/ROUTINES.md has the list of differences ("STR$").
  *
  * Descriptor width: every routine here takes 32-bit descriptors. The
  * 64-bit (DSC64$) form is read by STR$ANALYZE_SDESC_64 alone, whose

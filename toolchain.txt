@@ -15,6 +15,9 @@ __stack_chk_fail             the stack protector (-fstack-protector): called whe
 __tls_get_addr               the address of a thread's own variable in position-independent code (the status of a thread's last allocation)
 _GLOBAL_OFFSET_TABLE_        position-independent code: the linker's table of addresses, not a call
 
+# Linux on arm64, GCC
+__aarch64_swp4_acq_rel       the atomic exchange that decides which thread reports a program error (fatal.c): GCC calls its own helper for it, which takes the processor's one instruction where it has one (-moutline-atomics, GCC's default)
+
 # macOS, iOS
 __stack_chk_guard            the stack protector's canary, a variable of the system's library
 _tlv_bootstrap               the address of a thread's own variable (Mach-O)

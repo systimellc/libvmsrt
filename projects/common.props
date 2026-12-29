@@ -2,8 +2,7 @@
 <!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!--
   common.props - settings shared by the projects of libvmsrt.sln, imported by
-  each .vcxproj after Microsoft.Cpp.props. They are the settings vmsrt has in
-  the projects of the Open Office Online Server.
+  each .vcxproj after Microsoft.Cpp.props.
 
   Toolset: ClangCL ("C++ Clang tools for Windows" in the Visual Studio
   installer). cl.exe does not compile vmsrt: the sources use the atomic
@@ -73,12 +72,11 @@
     </Link>
   </ItemDefinitionGroup>
   <!--
-    The linker: link.exe, with /DEPENDENTLOADFLAG:0x800, as in the projects of
-    the Open Office Online Server (its projects\common.props has the whole
-    account). lld-link reads the debug records of Microsoft's static C runtime
-    only in part and warns for each it skips; and the flag makes Windows look
-    for the DLLs this one imports in System32 and nowhere else, so that a
-    bcrypt.dll lying beside the program is never the one that is loaded.
+    The linker: link.exe, with /DEPENDENTLOADFLAG:0x800. lld-link reads the
+    debug records of Microsoft's static C runtime only in part and warns for
+    each it skips; and the flag makes Windows look for the DLLs this one
+    imports in System32 and nowhere else, so that a bcrypt.dll lying beside
+    the program is never the one that is loaded.
 
     A target and not a property: Visual Studio's ClangCL toolset puts lld-link
     into LinkToolExe itself, and what is set immediately before the target
@@ -95,5 +93,30 @@
         <AdditionalOptions>/DEPENDENTLOADFLAG:0x800 %(Link.AdditionalOptions)</AdditionalOptions>
       </Link>
     </ItemGroup>
+  </Target>
+  <!--
+    Code signing. vmsrt.dll is signed when its project has been built: with
+    the code-signing certificate, SHA-256, and a timestamp of an RFC 3161
+    server. tools\sign-files.ps1 does it and holds everything there is to
+    set: the hash of the certificate, the timestamp servers, and the rule for
+    when to sign (VMSRT_SIGN; without it a Release build is signed if the
+    certificate is on the machine, a Debug build is not). A static library
+    cannot carry a signature, and the test programs are not shipped: the
+    condition leaves both out.
+
+    The script is found from this sheet's own directory, like the other
+    paths in it, so that the library is signed in the solution of a program
+    as well.
+
+    AfterTargets="PostBuildEvent": that is the last step of a project's
+    build that deals with the file. A signature covers the file as it is;
+    whatever is written into it afterwards breaks the signature, so signing
+    comes last. The target has no Inputs and Outputs on purpose: the script
+    looks at the file and leaves one alone that already carries the
+    signature and its timestamp, which also holds for a build that linked
+    nothing.
+  -->
+  <Target Name="VmsrtSign" AfterTargets="PostBuildEvent" Condition="'$(ConfigurationType)' == 'DynamicLibrary'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\tools\sign-files.ps1&quot; -Configuration &quot;$(Configuration)&quot; -Path &quot;$(TargetPath)&quot;" />
   </Target>
 </Project>

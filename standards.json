@@ -38,6 +38,10 @@
         "returns": 0,
         "why": "the report of a program error: it has no early return at all"
       }
+    },
+    "readme": {
+      "file": "CODING-STANDARDS.md",
+      "passage": "How far the code is:(.*?)\\*\\*18\\."
     }
   }
 }

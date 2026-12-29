@@ -28,9 +28,8 @@
  * to the farm with the farm key, a secret all of them hold, and every
  * message between them is encrypted and authenticated with keys derived
  * from it for that one connection. The lock manager's messages carry
- * resource names and value blocks; what the WOPI server exchanges over the
- * same links (sessions, their access tokens) must not be readable on the
- * wire either.
+ * resource names and value blocks - a program's data, which must not be
+ * readable on the wire.
  * ChaCha20-Poly1305 needs no hardware support and no tables (so no
  * cache-timing side channel), its RFC has test vectors for every part
  * (test/farm_test.c checks them), and it is small enough to be read in

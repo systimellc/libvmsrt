@@ -3834,15 +3834,15 @@ unsigned int vrt$farm_show(struct dsc$descriptor *text)
 /*
 * Function: vrt$farm_query
 *
-* Description: The view of the farm of another process's node - a WOPI server's
-*              service, asked by its command line - as text into text
-*              (VRT$FARM_QUERY; vrt$farm_show has the lines): of the node named
-*              node, or, with node empty, of the first node of config that
-*              answers, over a circuit authenticated with the cluster group
-*              number of config and the cluster password. A node answers
-*              whatever its state - without quorum too. SS$_NOLISTENER: no node
-*              answered; SS$_NOSUCHNODE: node is not in config; SS$_NOPRIV:
-*              wrong password.
+* Description: The view of the farm of another process's node - a service,
+*              asked by a command line - as text into text (VRT$FARM_QUERY;
+*              vrt$farm_show has the lines): of the node named node, or, with
+*              node empty, of the first node of config that answers, over a
+*              circuit authenticated with the cluster group number of config
+*              and the cluster password. A node answers whatever its state -
+*              without quorum too. SS$_NOLISTENER: no node answered;
+*              SS$_NOSUCHNODE: node is not in config; SS$_NOPRIV: wrong
+*              password.
 *
 * Parameters:
 *

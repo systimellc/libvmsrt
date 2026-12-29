@@ -24,30 +24,29 @@
  * A source of its own, not a part of vm_zone.c: every routine that finds a
  * program error (movc.c's LIB$MOVC5_64, str.c, descrip.c, enq.c) calls
  * vrt$$fatal, and a program that links one of them must not have to link
- * the zone allocator for it. The setup wizard links movc.c alone, for
- * LIB$MOVC5_64 (installer/wrapper/wopisetup.c, zero_out); with the report
- * in vm_zone.c it did not link at all. This source needs nothing of
- * VMSRT's other sources but the byte moves of movc.c - the report is built
- * in fixed buffers and allocates nothing (below) - and nothing of the
- * system but a write to the standard error stream, the call stack (Linux)
- * and the way the process ends.
+ * the zone allocator for it. A program that links movc.c alone, for
+ * LIB$MOVC5_64, would not link at all with the report in vm_zone.c. This
+ * source needs nothing of VMSRT's other sources but the byte moves of
+ * movc.c - the report is built in fixed buffers and allocates nothing
+ * (below) - and nothing of the system but a write to the standard error
+ * stream, the call stack (Linux, macOS, iOS) and the way the process ends.
  *
  * The lines of text. A message is put together here, byte by byte, in a
  * line of fixed size (vrt$$line: its text, its numbers in decimal or
  * hexadecimal), and handed to the system as it stands (write; WriteFile on
  * Windows). No routine of the C library formats, parses or buffers
- * anything for VMSRT's core. Up to the server's 1.0.1900 the line went out
- * through fprintf, and vm_zone.c formatted its own messages with snprintf
- * and vsnprintf - string routines of exactly the kind this library exists
- * to replace, with the C library's stream, its lock and its buffer between
- * VMSRT and the system. vm_zone.c builds its lines with the routines
- * below as well, and since the server's 1.0.1920 so do the cluster's
- * sources - the names of resources (enq.c), the farm's configuration, its
- * listing and its messages (farm.c, farm_lock.c) - so there is one place
- * where a number becomes text. Every call into the system that is left
- * stands on a list with its reason: calls-linux.txt, calls-apple.txt,
- * calls-windows.txt and calls-cluster.txt, which test/check_syms.py holds
- * every object to.
+ * anything for VMSRT's core. At first the line went out through fprintf,
+ * and vm_zone.c formatted its own messages with snprintf and vsnprintf -
+ * string routines of exactly the kind this library exists to replace, with
+ * the C library's stream, its lock and its buffer between VMSRT and the
+ * system. vm_zone.c builds its lines with the routines below as well, and
+ * so do the cluster's sources - the names of resources (enq.c), the farm's
+ * configuration, its listing and its messages (farm.c, farm_lock.c) - so
+ * there is one place where a number becomes text. Every call into the
+ * system that is left stands on a list with its reason: calls-linux.txt,
+ * calls-apple.txt and calls-windows.txt, and for the cluster's sources
+ * calls-cluster.txt and calls-cluster-windows.txt, which test/check_syms.py
+ * holds every object to.
  */
 #if !defined(_WIN32) && !defined(_GNU_SOURCE)
 #define _GNU_SOURCE        /* dladdr (dlfcn.h): the names in the call stack of a report */

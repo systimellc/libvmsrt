@@ -329,7 +329,7 @@ static void test_movc5_64(void)
 }
 
 /* What vrt$$movc_asm must answer in this build, worked out here a second
- * time (movc.c: MOVC_X64) from how this file is compiled - the library and
+ * time (movc.c: MOVC_X64, MOVC_ARM64) from how this file is compiled - the library and
  * its test are built with the same compiler and the same options. Both
  * ways of moving leave the same bytes, so a build that had lost the block
  * instructions without anyone noticing would pass every other check. */
@@ -341,11 +341,17 @@ static void test_movc5_64(void)
 #endif
 #endif
 #ifndef EXPECT_BLOCKS
-#if defined(__x86_64__) && !defined(__ILP32__) && (defined(__GNUC__) || defined(__clang__))
+#if (defined(__x86_64__) || defined(__aarch64__)) && !defined(__ILP32__) && (defined(__GNUC__) || defined(__clang__))
 #define EXPECT_BLOCKS 1
 #else
 #define EXPECT_BLOCKS 0
 #endif
+#endif
+/* what the block instructions of this processor are (movc.c, block_move) */
+#ifdef __aarch64__
+#define BLOCKS_NAME "steps of 32 bytes, LDP / STP"
+#else
+#define BLOCKS_NAME "REP MOVSB / REP STOSB"
 #endif
 
 /* the processor's direction flag (bit 10 of its flags register) where the
@@ -360,18 +366,19 @@ static void test_movc5_64(void)
  * the highest byte first when the destination begins inside the source;
  * otherwise the lowest byte first - by the processor's block instruction
  * when the block has 32 bytes or more and lies 64 bytes or more from its
- * source, by a loop when not; and the same choice of instruction or loop
- * for the fill. The checks below go through every one of these ways and
- * across both limits. The expected bytes are worked out as the VAX defines
- * MOVC5: the whole source is read first (into tmp), then the destination
- * is written, the copied part first and the fill behind it. */
+ * source (arm64: in steps of 32 bytes, at any distance), by a loop when
+ * not; and the same choice of instruction or loop for the fill. The checks
+ * below go through every one of these ways and across both limits. The
+ * expected bytes are worked out as the VAX defines MOVC5: the whole source
+ * is read first (into tmp), then the destination is written, the copied
+ * part first and the fill behind it. */
 static void test_movc_ways(void)
 {
     printf("== the ways LIB$MOVC5_64 moves and fills\n");
-    printf("       long blocks in this build: %s\n", vrt$$movc_asm() ? "REP MOVSB / REP STOSB" : "C loops");
+    printf("       long blocks in this build: %s\n", vrt$$movc_asm() ? BLOCKS_NAME : "C loops");
     CHECK(vrt$$movc_asm() == EXPECT_BLOCKS,
           EXPECT_BLOCKS ? "this build has the processor's block instructions"
-                        : "this build has the C loops alone (no x86-64 inline assembler, or a sanitizer)");
+                        : "this build has the C loops alone (no inline assembler for this processor, or a sanitizer)");
     {
         /* every distance from 72 bytes below the source to 72 above it,
          * every length from 0 to 80, no fill, a short one and a long one;
@@ -1036,9 +1043,9 @@ static void test_zone_lists(void)
 /* ================================================================== */
 /* The number of dimensions of an array descriptor. OpenVMS names no limit
  * but the one the field has: DSC$B_DIMCT is a byte, so a descriptor has 1
- * to 255 dimensions. VMSRT took 31 at most up to the server's 1.0.1930 -
- * one fewer than OpenVMS BASIC allows an array, and what it did not take
- * ended the process as a program error. */
+ * to 255 dimensions. VMSRT took 31 at most before - one fewer than OpenVMS
+ * BASIC allows an array - and what it did not take ended the process as a
+ * program error. */
 #define T_DIMS 255
 typedef DSC$DESCRIPTOR_A_TYPE(T_DIMS) dsc_a255;
 
@@ -1662,11 +1669,11 @@ static void test_lines(void)
  * What the STR$ routines and vmsrt's own byte routines answer, case by case.
  *
  * Written when these routines were brought to one exit and to loops that
- * end by their condition (the product's README, "Coding standards", rule
- * 17): a form that reads differently has to answer the same. Planting a
- * mistake in each routine showed which answers no test asked for - the
- * order of a comparison, the place of an empty substring, a pattern with
- * something left over, a refusal with its status.
+ * end by their condition (CODING-STANDARDS.md, rule 17): a form that reads
+ * differently has to answer the same. Planting a mistake in each routine
+ * showed which answers no test asked for - the order of a comparison, the
+ * place of an empty substring, a pattern with something left over, a
+ * refusal with its status.
  *
  * The answers asked for are the ones of the OpenVMS RTL String Manipulation
  * (STR$) Manual, not the ones the routines happened to give: where the two
@@ -1872,7 +1879,7 @@ static void test_str_answers(void)
     }
     {
         /* into the string it comes from: the part is copied before the
-         * destination is stored (the WOPI server shortens strings so) */
+         * destination is stored (a program shortens a string so) */
         $DESCRIPTOR_D(self);
         int a = 1, b = 3;
         CHECK(str$copy_dx(&self, &hello) == SS$_NORMAL && str$len_extr(&self, &self, &a, &b) == SS$_NORMAL &&
@@ -2351,7 +2358,7 @@ static int run_probe(int k, char *self)
 /* Moves and fills whose last byte is the last one in front of a guard
  * page. However many bytes a routine moves in one step, nothing behind a
  * range may be read or written; one byte too far is a fault here, and the
- * test ends as a process of the product would. Each case also checks the
+ * test ends as a process of a program would. Each case also checks the
  * destination against bytes worked out as MOVC5 is defined. */
 static int fenced(unsigned char *dst, size_t dl, const unsigned char *src, size_t sl, unsigned char fill)
 {

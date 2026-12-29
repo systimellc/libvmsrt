@@ -3,26 +3,28 @@
 # SPDX-License-Identifier: GPL-3.0-only
 #
 # fnheader.py - the function headers of coding standard 3 and the descriptor
-# checks of coding standard 15 (README, "Coding standards")
+# checks of coding standard 15 (CODING-STANDARDS.md)
 #
-#   python3 -I tools/fnheader.py --check            (make check)
-#   python3 -I tools/fnheader.py --write [--descriptions FILE.json]
-#   python3 -I base/tools/fnheader.py --config standards.json --check
-#                                                   (a program that uses the
-#                                                   base library, from its root)
+#   python3 -I standards/tools/fnheader.py --config standards.json --check
+#                                           (from the root; the test
+#                                           check_headers)
+#   python3 -I standards/tools/fnheader.py --config standards.json --write
+#                                           [--descriptions FILE.json]
 #
-# The script belongs to the base library and is used by every program built
-# on it. Which directories it looks at, which functions are the fault report,
-# and what is the program's and what the library's, is in the program's
-# standards.json (tools/standards.py; the "fnheader" section):
+# The script is written for more than this library: for a program built on
+# vmsrt as well, whose own functions get the descriptor checks vmsrt's do
+# not. Which directories it looks at, which functions are the fault report,
+# and what is the program's and what the library's, is in the tree's
+# standards.json (tools/standards.py; the "fnheader" section). libvmsrt
+# itself has only the directories of vmsrt in it:
 #
 #   product        the program's own directories: every function there gets
 #                  its header and its checks
 #   product_files  single files of the program besides those directories
 #   vmsrt          the directories of vmsrt: their functions get headers,
 #                  but no descriptor checks (vmsrt has rules of its own)
-#   context        directories that are read, never written: the library a
-#                  program builds on (the base, for the WOPI server). They
+#   context        directories that are read, never written: a library the
+#                  program builds on, which has a run of its own. They
 #                  are part of the analysis - the side effects of a library
 #                  function, the signatures of its prototypes, its control
 #                  block types -, and the library's own run keeps their
@@ -36,16 +38,13 @@
 #                  outside its tree, so a check already written as _OPT is
 #                  the interface's statement that NULL is allowed (below)
 #   copy_ok        functions besides mem_move that copy a whole block into
-#                  the place their first argument points to (the WOPI
-#                  server's arr_get: an element copied out of its table),
-#                  with why: a function whose first use of a block
-#                  parameter hands it to one of them, with the block's
-#                  whole size (sizeof *p), makes the block - as
-#                  check_dsc.py's setting of the same name says for a
-#                  local
+#                  the place their first argument points to (an element
+#                  copied out of its table), with why: a function whose
+#                  first use of a block parameter hands it to one of them,
+#                  with the block's whole size (sizeof *p), makes the block
 #   writes_through functions that write the memory their first argument
 #                  describes although they take it as a pointer to const
-#                  (the WOPI server's wr_le32, arr_set_ptr, ...: the
+#                  (an accessor that stores through a descriptor: the
 #                  descriptor is only read, what it describes is written),
 #                  with why: a function that hands &g of a file-scope g to
 #                  one of them changes g
@@ -68,12 +67,12 @@
 #                 one the function makes, into an uninitialised variable of
 #                 the caller - is not checked: it has nothing to be valid yet.
 #                 BLK_IN / BLK_IN_OPT for each control block it is given
-#                 (dsc.h, "control blocks": a structure whose first member is
-#                 a blk_head), except where the function makes the block:
-#                 its first use of the parameter - after a mem_fill of the
-#                 whole block, if there is one - is blk_init(&p->blk, ...),
-#                 or passes it to a function that makes it (to a fixed
-#                 point). In parameter order, descriptors and blocks alike
+#                 (a structure whose first member is a blk_head), except
+#                 where the function makes the block: its first use of the
+#                 parameter - after a mem_fill of the whole block, if there
+#                 is one - is blk_init(&p->blk, ...), or passes it to a
+#                 function that makes it (to a fixed point). In parameter
+#                 order, descriptors and blocks alike
 #
 # --write regenerates the derived parts and keeps what was written by hand;
 # --check fails (exit 1) if --write would change a file, and so finds a
@@ -85,13 +84,13 @@
 # NULL where that call is made (to a fixed point). "Where that call is
 # made" is the point: a caller that has left on NULL before the call, has
 # replaced the NULL, or makes the call only in a branch that needs the
-# parameter, does not hand on a NULL (guarded() names the forms). Up to
-# 0.53.1090 any nullable parameter of a caller made the callee's optional,
-# and 77 of 127 optional checks stood in functions that never ask - 31 of
-# them read the parameter straight away. Two things keep that from coming
-# back: the forms above, and --check, which fails on an optional parameter
-# that its function reads without a test ("may be NULL ... and is read
-# without a test") - that is a NULL dereference waiting for its caller.
+# parameter, does not hand on a NULL (guarded() names the forms). Were any
+# nullable parameter of a caller to make the callee's optional, most
+# optional checks would stand in functions that never ask, and some of
+# those read the parameter straight away. Two things keep that out: the
+# forms above, and --check, which fails on an optional parameter that its
+# function reads without a test ("may be NULL ... and is read without a
+# test") - that is a NULL dereference waiting for its caller.
 #
 # Direction. A parameter passed by value, or a pointer to const, is IN. A
 # pointer to something writable is OUT when the first thing the body does
@@ -102,14 +101,13 @@
 #
 # Side effects. Listed are: stores into file-scope variables (by name), the
 # memory of a parameter given back, files, pipes and sockets written,
-# processes started or ended, the registry, services, certificates and the
-# HTTP.sys configuration changed, the Event Log written, LibreOfficeKit
-# called, callbacks called, the process stopped on an invalid descriptor -
-# directly, and "through" the program's functions it calls. Not listed: what
-# the function writes into its own parameters (the Parameters table says
-# which), and memory taken from and given back to a vmsrt zone - that is the
-# library's state, the same for every caller. vmsrt's own functions are
-# described the same way, within vmsrt.
+# processes and threads started or ended, the environment changed, events
+# signalled, libraries loaded, callbacks called, the process stopped on an
+# invalid descriptor - directly, and "through" the functions it calls. Not
+# listed: what the function writes into its own parameters (the Parameters
+# table says which), and memory taken from and given back to a vmsrt zone -
+# that is the library's state, the same for every caller. vmsrt's own
+# functions are described the same way, within vmsrt.
 import argparse, datetime, json, os, re, sys
 
 # standards.py beside this file: -I keeps the script's own directory off the
@@ -117,8 +115,8 @@ import argparse, datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import standards  # noqa: E402
 
-# the tree being looked at, and what is in it: from the program's
-# standards.json (main)
+# the tree being looked at, and what is in it: from its standards.json
+# (main)
 ROOT = None
 # The change history has four columns: the date, the designer - who
 # designed the change -, the coder - who wrote the code -, and what was
@@ -132,9 +130,7 @@ ROOT = None
 # (the defaults: the project's designer and the one who codes it); the date
 # is the day the header is written. A header that exists keeps its history:
 # --check never depends on the date, but it does check that every line of a
-# history has the four columns (HIST_LINE). (Up to 2026-12-08 the two
-# columns were called Author and Implementor; their widths are those of
-# then, so no line of a history had to move.)
+# history has the four columns (HIST_LINE).
 DESIGNER = 'Bruli'
 CODER = 'Claude'
 DESIGNER_W = 10          # the width of the designer's column
@@ -166,7 +162,7 @@ WRITES_THROUGH = set()
 
 
 def settings(path):
-    """the tree and its settings, from the program's standards.json"""
+    """the tree and its settings, from its standards.json"""
     global ROOT, PRODUCT_DIRS, PRODUCT_EXTRA, VMSRT_DIRS, CONTEXT_DIRS, SKIP, NO_CHECK, NO_CHECK_FILES, \
         CALLERS_OUTSIDE, COPY_OK, WRITES_THROUGH
     root, s = standards.load(path, 'fnheader')
@@ -405,7 +401,7 @@ def pointee_const(p):
 
 def control_blocks():
     """the names of the types that are control blocks: a typedef'd structure
-    whose first member is "blk_head blk;" (dsc.h, "control blocks"),
+    whose first member is "blk_head blk;" (a control block),
     anywhere in the product's sources"""
     out = set()
     for d in PRODUCT_DIRS + [c for c in CONTEXT_DIRS if c not in VMSRT_DIRS]:
@@ -769,63 +765,40 @@ def written_first(body, name, at):
 
 # --------------------------------------------------------- effect sources ---
 
-# Windows and POSIX interfaces by what calling them changes
+# Windows and POSIX interfaces by what calling them changes. What is not in
+# this table is not left unseen: every name the objects take from outside
+# the library has to stand on a list with its reason (test/check_syms.py),
+# so a new call is seen there, and gets its line here if it changes
+# something.
 OS_EFFECTS = [
     ('writes files, pipes or devices', r'WriteFile|write|WriteConsoleW|FlushFileBuffers|SetEndOfFile|'
                                        r'SetFilePointerEx'),
     ('creates, moves or deletes files and directories', r'DeleteFileW|MoveFileExW|MoveFileW|CopyFileW|'
                                                          r'CreateDirectoryW|RemoveDirectoryW|SetFileAttributesW|'
                                                          r'unlink|rename|mkdir|rmdir|SetFileInformationByHandle|'
-                                                         r'ReplaceFileW|CreateHardLinkW|DeviceIoControl'),
+                                                         r'ReplaceFileW|CreateHardLinkW'),
     ('opens or creates files', r'CreateFileW|open'),
-    ('changes the registry', r'RegSetValueExW|RegDeleteValueW|RegDeleteKeyW|RegDeleteKeyExW|RegDeleteTreeW|'
-                             r'RegCreateKeyExW|RegSetKeySecurity'),
-    ('starts, ends or controls processes and jobs', r'CreateProcessW|CreateProcessAsUserW|TerminateProcess|'
-                                                    r'ExitProcess|_exit|exit|fork|execv|execve|execvp|kill|'
-                                                    r'TerminateJobObject|AssignProcessToJobObject|ResumeThread|'
-                                                    r'CreateJobObjectW|SetInformationJobObject|waitpid'),
+    ('starts, ends or controls processes and jobs', r'CreateProcessW|TerminateProcess|ExitProcess|_exit|exit|'
+                                                    r'fork|execv|execve|execvp|kill|waitpid'),
     ('starts threads', r'CreateThread|_beginthreadex|pthread_create'),
-    ('changes services or the service status', r'CreateServiceW|ChangeServiceConfigW|ChangeServiceConfig2W|'
-                                               r'DeleteService|StartServiceW|ControlService|SetServiceStatus|'
-                                               r'StartServiceCtrlDispatcherW|RegisterServiceCtrlHandlerExW'),
-    ('changes the HTTP.sys configuration', r'HttpSetServiceConfiguration|HttpDeleteServiceConfiguration|'
-                                           r'HttpAddUrlToUrlGroup|HttpRemoveUrlFromUrlGroup|HttpSetUrlGroupProperty|'
-                                           r'HttpCreateUrlGroup|HttpCloseUrlGroup|HttpCreateServerSession|'
-                                           r'HttpCloseServerSession|HttpCreateRequestQueue|HttpCloseRequestQueue|'
-                                           r'HttpSetRequestQueueProperty|HttpShutdownRequestQueue|HttpInitialize|'
-                                           r'HttpTerminate'),
-    ('sends on the network', r'HttpSendHttpResponse|HttpSendResponseEntityBody|WinHttpSendRequest|'
-                             r'WinHttpWriteData|send|sendto|connect|WinHttpReceiveResponse'),
-    ('changes certificate stores or keys', r'CertAddCertificateContextToStore|CertDeleteCertificateFromStore|'
-                                           r'CertSetCertificateContextProperty|NCryptFinalizeKey|NCryptDeleteKey|'
-                                           r'NCryptCreatePersistedKey|NCryptSetProperty|PFXImportCertStore|'
-                                           r'CertAddEncodedCertificateToStore'),
-    ('changes security settings of objects', r'SetSecurityInfo|SetNamedSecurityInfoW|SetFileSecurityW|'
-                                             r'SetKernelObjectSecurity|CreateAppContainerProfile|'
-                                             r'DeleteAppContainerProfile|AddAccessAllowedAceEx|SetTokenInformation'),
-    ('writes the Event Log', r'ReportEventW|RegisterEventSourceW|DeregisterEventSource'),
-    ('changes the console, the desktop or windows', r'CreateDesktopW|SetThreadDesktop|CloseDesktop|'
-                                                    r'CreateWindowExW|DestroyWindow|ShowWindow|SetWindowTextW|'
-                                                    r'EnableWindow|SendMessageW|PostMessageW|PostQuitMessage|'
-                                                    r'SetConsoleCtrlHandler|InvalidateRect|SetFocus'),
-    ('changes fonts of the system', r'AddFontResourceExW|RemoveFontResourceExW'),
+    ('sends on the network', r'send|sendto|connect'),
     ('changes the environment or the current directory', r'SetEnvironmentVariableW|SetCurrentDirectoryW|'
                                                          r'setenv|chdir'),
     ('signals events or other threads', r'SetEvent|ResetEvent|ReleaseSemaphore|WakeAllConditionVariable|'
                                         r'WakeConditionVariable|PostQueuedCompletionStatus|QueueUserAPC|'
                                         r'pthread_cond_signal|pthread_cond_broadcast'),
-    ('changes the firewall', r'INetFwRules_Add|INetFwRules_Remove'),
     ('loads libraries into the process', r'LoadLibraryExW|LoadLibraryW|dlopen'),
 ]
 OS_RE = [(cat, re.compile(r'^(' + names + r')$')) for cat, names in OS_EFFECTS]
-# routines and macros that write what they are given at these argument
-# positions before reading it (dsc.c, onestore.h)
-INIT_CALLS = {'mem_fill': {0}, 'mem_move': {0}, 'dsc64_get': {0}, 'dsc_copy_out': {0}, 'ONE_WHY': {0}}
+# routines that write what they are given at these argument positions
+# before reading it (a program's descriptor module)
+INIT_CALLS = {'mem_fill': {0}, 'mem_move': {0}, 'dsc64_get': {0}, 'dsc_copy_out': {0}}
 # routines that give back the memory of the argument at this position
 FREE_ARG = {'str$free1_dx': 0, 'dsc64_free1': 0, 'buf_free': 0, 'dsc_wipe': 0, 'zfree': 1, 'lib$free_vm': 1,
             'lib$free_vm_64': 1}
-# macros that only read what they are given (winutil.h, dsc.h, stsdef.h)
-READ_MACROS = {'sizeof', 'W', 'WZ', 'DSC_IN', 'DSC_IN_OPT', 'DSC64_IN', 'DSC64_IN_OPT', 'BLK_IN', 'BLK_IN_OPT',
+# macros that only read what they are given (stsdef.h, and the checks a
+# program's descriptor module has)
+READ_MACROS = {'sizeof', 'DSC_IN', 'DSC_IN_OPT', 'DSC64_IN', 'DSC64_IN_OPT', 'BLK_IN', 'BLK_IN_OPT',
                '$VMS_STATUS_SUCCESS', 'ARRAY_SIZE', 'offsetof'}
 STOP_PROCESS = re.compile(r'^(TerminateProcess|ExitProcess|_exit|exit|RaiseFailFastException|abort)$')
 
@@ -885,9 +858,9 @@ class Project:
         same = [c for c in cands if c.file == caller.file]
         if same:
             return same
-        # a static function of a header (crypto/cr_int.h's static inline
-        # primitives) belongs to every file that includes it, so a call to it
-        # resolves like a call within the file
+        # a static function of a header (static inline primitives) belongs
+        # to every file that includes it, so a call to it resolves like a
+        # call within the file
         return [c for c in cands if (not c.static or c.file.endswith('.h')) and self.library(c) == self.library(caller)]
 
     def analyse(self):
@@ -920,7 +893,7 @@ class Project:
         # pointer parameter is OUT if every use of it initialises it, or if
         # an initialising use always runs and every use before it
         # initialises too (a branch that fails early may make the result
-        # empty first, as take() in wframe.c does)
+        # empty first)
         out_of = {fn: set() for fn in self.all}
         changed = True
         while changed:
@@ -944,13 +917,13 @@ class Project:
         # Parameters that may be NULL: tested for NULL in the body, or given
         # NULL by a caller - directly, or a parameter of the caller that may
         # be NULL itself where the caller hands it on (to a fixed point)
-        # In the base library a third source counts: a parameter whose check
-        # is already written as DSC_IN_OPT / DSC64_IN_OPT / BLK_IN_OPT. The
-        # callers that pass NULL are in the programs that use the library
-        # (the WOPI server, the mail client), not in this tree, so the scan
-        # of the callers below cannot find them; the _OPT check is how the
-        # library's interface says that NULL is allowed, and --write must not
-        # tighten it into a check that would stop those programs.
+        # In a library a third source counts: a parameter whose check is
+        # already written as DSC_IN_OPT / DSC64_IN_OPT / BLK_IN_OPT. The
+        # callers that pass NULL are in the programs that use the library,
+        # not in this tree, so the scan of the callers below cannot find
+        # them; the _OPT check is how the library's interface says that NULL
+        # is allowed, and --write must not tighten it into a check that
+        # would stop those programs.
         # (A program's own functions do not count it: all their callers are
         # in view, and a check written as _OPT that no caller needs is made
         # strict. The functions of its context - the library - do: their
@@ -1160,7 +1133,7 @@ class Project:
         return True
 
     def direct_effects(self, fn):
-        e = {'globals': set(), 'os': set(), 'os_api': {}, 'stop': False, 'lo': set(), 'cb': set(), 'free': set()}
+        e = {'globals': set(), 'os': set(), 'os_api': {}, 'stop': False, 'cb': set(), 'free': set()}
         file_vars = self.vars[fn.file] | self.extern_names
         locks = set().union(*self.locks.values())
         body = fn.body
@@ -1222,10 +1195,8 @@ class Project:
                 a = args[FREE_ARG[callee]].strip().lstrip('&').strip()
                 if a in params:
                     e['free'].add(a)
-        for mm in re.finditer(r'(?:->|\.)\s*pClass\s*->\s*(\w+)\s*\(|\bpClass\s*->\s*(\w+)\s*\(', body):
-            e['lo'].add(mm.group(1) or mm.group(2))
         for mm in re.finditer(r'(?<![\w$])(\w+)\s*->\s*(\w+)\s*\(', body):
-            if mm.group(1) in params and mm.group(2) != 'pClass':
+            if mm.group(1) in params:
                 e['cb'].add(mm.group(1) + '->' + mm.group(2))
         return e
 
@@ -1240,23 +1211,22 @@ class Project:
                         cs.append(c)
             callees[fn] = cs
         # what each function changes, all the way down (fixed point): the
-        # globals, the categories, and whether LibreOffice is called
-        tot = {fn: (set(direct[fn]['globals']), set(direct[fn]['os']), bool(direct[fn]['lo']),
+        # globals, the categories, and whether the process may be ended
+        tot = {fn: (set(direct[fn]['globals']), set(direct[fn]['os']),
                     bool(direct[fn]['stop'])) for fn in self.all}
         changed = True
         while changed:
             changed = False
             for fn in self.all:
-                g, o, lo, stop = tot[fn]
-                g2, o2, lo2, stop2 = set(g), set(o), lo, stop
+                g, o, stop = tot[fn]
+                g2, o2, stop2 = set(g), set(o), stop
                 for c in callees[fn]:
-                    cg, co, clo, cstop = tot[c]
+                    cg, co, cstop = tot[c]
                     g2 |= cg
                     o2 |= co
-                    lo2 = lo2 or clo
                     stop2 = stop2 or cstop
-                if (g2, o2, lo2, stop2) != (g, o, lo, stop):
-                    tot[fn] = (g2, o2, lo2, stop2)
+                if (g2, o2, stop2) != (g, o, stop):
+                    tot[fn] = (g2, o2, stop2)
                     changed = True
         for fn in self.all:
             d = direct[fn]
@@ -1279,26 +1249,21 @@ class Project:
             for cat, _ in OS_EFFECTS:
                 if cat in d['os']:
                     fn.effect_lines.append(cat[0].upper() + cat[1:] + ' (' + ', '.join(sorted(d['os_api'][cat])) + ').')
-            if d['lo']:
-                fn.effect_lines.append('Calls LibreOfficeKit (' + ', '.join(sorted(d['lo'])) + '), which changes '
-                                       'the document or LibreOffice\'s state.')
             if d['cb']:
                 fn.effect_lines.append('Calls ' + join_and(sorted(d['cb'])) + ', which the caller passed: what ' +
                                        ('that does' if len(d['cb']) == 1 else 'they do') + ' is the caller\'s.')
             # through the functions it calls
-            ig, io, ilo, istop = set(), set(), False, False
+            ig, io, istop = set(), set(), False
             via = []
             for c in callees[fn]:
-                cg, co, clo, cstop = tot[c]
-                if cg or co or clo or cstop:
+                cg, co, cstop = tot[c]
+                if cg or co or cstop:
                     via.append(c.name)
                 ig |= cg
                 io |= co
-                ilo = ilo or clo
                 istop = istop or cstop
             ig -= d['globals']
             io -= d['os']
-            ilo = ilo and not d['lo']
             istop = istop and not d['stop']
             parts = []
             if ig:
@@ -1308,8 +1273,6 @@ class Project:
             for cat, _ in OS_EFFECTS:
                 if cat in io:
                     parts.append(cat)
-            if ilo:
-                parts.append('calls LibreOfficeKit')
             if istop:
                 parts.append('may end the process')
             if parts:
@@ -1624,7 +1587,7 @@ def generate(project, descriptions, protos, missing):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--config', default='',
-                    help="the program's standards.json (default: the base library's own)")
+                    help="the tree's standards.json (default: the one of the tree this script is in)")
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--descriptions')

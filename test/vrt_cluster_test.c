@@ -126,8 +126,8 @@ static void test_zone_links(void)
     lib$free_vm(&n, &x, &zq);                    /* parked on a lookaside list */
     *(void **) ((char *) x - 16) = (void *) 16;  /* its link: wild             */
     /* the block whose link is wild is not handed out either: its keyed sum
-     * holds the link (up to the server's 1.0.1920 it was taken, and the
-     * call after it came to the wild address) */
+     * holds the link (at first it was taken, and the call after it came
+     * to the wild address) */
     CHECK(lib$get_vm(&n, &y, &zq) == LIB$_BADTAGVAL &&
           lib$get_vm(&n, &y, &zq) == LIB$_BADTAGVAL,
           "LIB$GET_VM: wild lookaside link -> LIB$_BADTAGVAL, the block is not taken; no fault");
@@ -143,7 +143,7 @@ static void test_zones(void)
     int sz[600];
     uint64_t mapped, inuse, blocks;
     char show[SHOWBUF] = "";
-    $DESCRIPTOR(name, "SYSPACK$WORK");
+    $DESCRIPTOR(name, "EXAMPLE$WORK");
 
     printf("== LIB$ zones (mmap, NX)\n");
     st = lib$create_vm_zone(&zid, &alg, NULL, &flags, &ext, NULL, NULL, NULL,
@@ -185,13 +185,13 @@ static void test_zones(void)
 
     /* NX: maps entry rw-p, named, and executing in the zone faults */
     CHECK(vrt$zone_check_nx(&zid) == SS$_NORMAL,
-          "/proc/self/maps: zone areas rw-p (no x) with name VMS:SYSPACK_WORK");
+          "/proc/self/maps: zone areas rw-p (no x) with name VMS:EXAMPLE_WORK");
     {
         FILE *f = fopen("/proc/self/maps", "r");
         char line[512];
         int seen = 0;
         while (f && fgets(line, sizeof line, f))
-            if (strstr(line, "VMS:SYSPACK_WORK") && line[strcspn(line, " ") + 3] == '-') {
+            if (strstr(line, "VMS:EXAMPLE_WORK") && line[strcspn(line, " ") + 3] == '-') {
                 if (!seen) printf("       %s", line);
                 seen++;
             }
@@ -206,7 +206,7 @@ static void test_zones(void)
         unsigned long lo = 0, hi = 0, guard = 0;
         long ps = sysconf(_SC_PAGESIZE);
         while (f && fgets(line, sizeof line, f))
-            if (strstr(line, "VMS:SYSPACK_WORK") && !strstr(line, ":CTL") &&
+            if (strstr(line, "VMS:EXAMPLE_WORK") && !strstr(line, ":CTL") &&
                 sscanf(line, "%lx-%lx", &lo, &hi) == 2) {
                 guard = hi;
                 break;
@@ -285,7 +285,7 @@ static void test_zones(void)
     }
     show[0] = 0;
     lib$show_vm_zone(&zid, (int[]) { 2 }, collect_line, show);
-    CHECK(strstr(show, "SYSPACK$WORK") && strstr(show, "no execute"),
+    CHECK(strstr(show, "EXAMPLE$WORK") && strstr(show, "no execute"),
           "LIB$SHOW_VM_ZONE via action routine");
 
     /* QUICK_FIT, FIXED, FREQ_SIZES */
@@ -493,8 +493,8 @@ static void test_str(void)
     $DESCRIPTOR(pad, "abc   \t ");
     $DESCRIPTOR(csv, "A,B,,D");
     $DESCRIPTOR(comma, ",");
-    $DESCRIPTOR(pat, "S*P%CK");
-    $DESCRIPTOR(name, "SYSPACK");
+    $DESCRIPTOR(pat, "E*M%LE");
+    $DESCRIPTOR(name, "EXAMPLE");
     $DESCRIPTOR(abc, "abc");
     $DESCRIPTOR(abcx, "abc  ");
     unsigned short tl;
@@ -625,7 +625,7 @@ static int wait_for(volatile int *v, int val, int ms)
 
 /* access modes of locks */
 static struct _lksb g_xl;
-static struct dsc$descriptor g_mres = { 12, DSC$K_DTYPE_T, DSC$K_CLASS_S, "SYSPACK$MODE" };
+static struct dsc$descriptor g_mres = { 12, DSC$K_DTYPE_T, DSC$K_CLASS_S, "EXAMPLE$MODE" };
 
 static int e_enq_mode(void)
 {
@@ -715,7 +715,7 @@ static void rl_ast(vms_arg_t prm)
 
 /* ---- $DEQ of a request another thread waits for in $ENQW ----------- */
 static struct _lksb g_wq;
-static struct dsc$descriptor g_wres = { 9, DSC$K_DTYPE_T, DSC$K_CLASS_S, "SYSPACK$W" };
+static struct dsc$descriptor g_wres = { 9, DSC$K_DTYPE_T, DSC$K_CLASS_S, "EXAMPLE$W" };
 static unsigned int g_wq_st;
 static void *enqw_thread(void *a)
 {
@@ -732,8 +732,8 @@ static void cv_blk(vms_arg_t prm) { (void) prm; if (!g_cv_blk) g_cv_blk = ++g_cv
 static void test_enq_races(void)
 {
     struct _lksb h, a, b, c;
-    $DESCRIPTOR(rres, "SYSPACK$RACE");
-    $DESCRIPTOR(cres, "SYSPACK$CONV");
+    $DESCRIPTOR(rres, "EXAMPLE$RACE");
+    $DESCRIPTOR(cres, "EXAMPLE$CONV");
     unsigned int st;
     int before;
 
@@ -787,7 +787,7 @@ static void test_enq_races(void)
 static void test_enq(void)
 {
     struct _lksb a, b, c, p, s1, s2;
-    $DESCRIPTOR(res, "SYSPACK$CUSTOMER_FILE");
+    $DESCRIPTOR(res, "EXAMPLE$CUSTOMER_FILE");
     $DESCRIPTOR(res2, "REC_00042");
     $DESCRIPTOR(toolong, "THIS_RESOURCE_NAME_IS_LONGER_THAN_31");
     unsigned int st, state;
@@ -1299,11 +1299,11 @@ static void test_astlm_env(const char *self)
  * the lock space. The DLM mock records both (the farm's lock manager is
  * not asked through it, so these tests are the mock's alone).
  *
- * The names of resources were formed by snprintf up to the server's
- * 1.0.1910 and are put together by VMSRT's own line routines since. The
- * processes of a lock space know a resource by its name, so the name has
- * to be what it was, letter for letter: the oracle is the C library's
- * snprintf with the formats enq.c had. */
+ * The names of resources were formed by snprintf at first and are put
+ * together by VMSRT's own line routines now. The processes of a lock space
+ * know a resource by its name, so the name has to be what it was, letter
+ * for letter: the oracle is the C library's snprintf with the formats
+ * enq.c had. */
 
 /* the hash enq.c puts into the name of a sub-lock: FNV-1a, 64 bits */
 static uint64_t name_hash(const char *p, size_t n)

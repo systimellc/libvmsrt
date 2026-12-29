@@ -84,16 +84,47 @@ A loop in C takes what the block instructions are slow at: fewer than 32
 bytes (`MOVC_SHORT`), a source and a destination less than a cache line
 apart (`MOVC_NEAR`, 64 bytes), and the move that has to begin with the
 highest byte. `movc.c` records the measurements behind each limit next to
-it. A build without the two instructions uses the loops for everything: a
-processor other than x86-64, a compiler without GNU inline assembler
-(`cl.exe`), a build with AddressSanitizer, ThreadSanitizer or
+it.
+
+The arm64 processor - Linux on arm64, a Mac with Apple silicon, an iPhone,
+an iPad - has no instruction that is a whole loop. There `block_move` and
+`block_fill` go in steps of 32 bytes: the loop is C, and a step is two
+instructions of inline assembler, again with no label and no jump. A move
+loads 32 bytes into two vector registers and stores them (`LDP`, `STP` of
+`Q0` and `Q1`); a fill stores a register that holds the fill byte eight
+times, four times over (`STP`, twice). Neither asks for an aligned address.
+What is left after the last whole step goes a byte at a time, so no byte
+outside the block is read or written. A step has read its 32 bytes before
+it writes, which makes the lowest byte first right at any distance: on
+arm64 `MOVC_NEAR` is no limit, and every block of 32 bytes or more that is
+moved lowest byte first goes in steps. The move that begins with the
+highest byte is a loop there as well. These limits follow from what a step
+is; they are not measured - see below.
+
+The six lines of assembler are explained in `src/movc.c` for a reader who
+has never seen machine code: what an instruction and a register are, how a
+statement of inline assembler is read ("Reading the assembler in this
+file"), and then each instruction with the C it stands for and with what
+the compiler is told about it (`block_move`, `block_fill`).
+
+A build without these instructions uses the loops for everything: a
+processor that is neither x86-64 nor arm64, a compiler without GNU inline
+assembler (`cl.exe`), a build with AddressSanitizer, ThreadSanitizer or
 MemorySanitizer (they have to see every access to memory), and
 `-DVRT_MOVC_PORTABLE`. `vrt$$movc_asm` tells the tests which of the two
 they run, and the tests run the core test both ways.
 
-What it does to the time of a call, in time-stamp ticks on the one
+What the steps of arm64 gain has not been measured: no such processor was
+at hand, and the emulator the tests run in says nothing about time. A loop
+that goes a byte at a time takes 32 turns for what a step does in one; what
+a compiler makes of that loop by itself differs (GCC leaves it a byte at a
+time, clang at -O2 moves 16 bytes where it has checked that the result is
+the same).
+
+What it does to the time of a call on x86-64, in time-stamp ticks on the one
 processor it was measured on (a Xeon with enhanced `REP MOVSB`/`STOSB`,
-fast short `REP MOV` and fast short `REP STOSB`); "before" is 0.53.0:
+fast short `REP MOV` and fast short `REP STOSB`); "before" is the loop in C
+for every length:
 
 | one call                     | GCC before | GCC now | clang before | clang now |
 |------------------------------|-----------:|--------:|-------------:|----------:|
@@ -166,9 +197,10 @@ no routine that formats, parses, searches, copies or allocates.
   else: no blank and no sign.
 - **The check is a list of what is allowed.** `calls-linux.txt`,
   `calls-apple.txt` and `calls-windows.txt` have every name the core takes
-  from outside itself, each with its reason; `calls-cluster.txt` what the
-  cluster's part takes beyond it, `toolchain.txt` what the compiler adds. The
-  test `check_calls` fails for any other name in any object.
+  from outside itself, each with its reason; `calls-cluster.txt` (Linux) and
+  `calls-cluster-windows.txt` what the cluster's part takes beyond it,
+  `toolchain.txt` what the compiler adds. The test `check_calls` fails for
+  any other name in any object.
 
 ## Named zones
 

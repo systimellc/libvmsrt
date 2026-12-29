@@ -5,9 +5,11 @@
 # Windows, each with its reason
 #
 # The counterpart of calls-linux.txt, which says why there is a list of what
-# is allowed. The reasons are those of the WOPI server's test/os_calls.txt,
-# which lists the same calls object by object. An object of clang-cl refers
-# to errno and the clock by the names of the Universal C Runtime.
+# is allowed. An object of clang-cl refers to errno and the clock by the
+# names of the Universal C Runtime.
+#
+# The farm is held to this list and to what it needs beyond it - threads,
+# a clock, sockets: calls-cluster-windows.txt.
 #
 #   name   reason      one name a line; # starts a comment
 

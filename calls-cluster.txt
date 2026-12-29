@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # calls-cluster.txt - every name the cluster's sources of VMSRT take from
-# outside the library on Linux beyond what the core takes (calls-linux.txt), each
-# with its reason
+# outside the library on Linux beyond what the core takes (calls-linux.txt),
+# each with its reason
+#
+# Windows, which has the farm of them: calls-cluster-windows.txt.
 #
 # The cluster's sources are ast.c (ASTs), enq.c ($ENQ on the Linux DLM),
 # cmode.c (access modes and privileges) and the farm: farm.c, farm_lock.c,
@@ -13,13 +15,13 @@
 # or allocates. test/check_syms.py fails for every undefined name of any
 # object of the library that is neither VMSRT's own nor on a list.
 #
-# Up to the server's 1.0.1910 these sources were checked against a list of
-# forbidden names alone, and called snprintf (the name of a resource, the
-# farm's configuration and its listing, a message), fprintf and fflush (a
-# message to the standard error stream) and getenv with strtoul and strtol
-# (VRT_ASTLM, VRT_LOCKSPACE, VRT_SYNCSTS_USEC). 1.0.1920 replaced them with
-# the routines the core has for it (fatal.c, "the lines of text";
-# vm_zone.c, vrt$$env_value and vrt$$env_number).
+# At first these sources were checked against a list of forbidden names
+# alone, and called snprintf (the name of a resource, the farm's
+# configuration and its listing, a message), fprintf and fflush (a message
+# to the standard error stream) and getenv with strtoul and strtol
+# (VRT_ASTLM, VRT_LOCKSPACE, VRT_SYNCSTS_USEC). They have the routines the
+# core has for it now (fatal.c, "the lines of text"; vm_zone.c,
+# vrt$$env_value and vrt$$env_number).
 #
 # Two names here are services of the system that the C library answers
 # from files and servers, not single system calls: getgrnam (the group

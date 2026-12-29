@@ -19,13 +19,14 @@
 # sscanf, snprintf, vsnprintf, fprintf and getenv, which the core did call,
 # were none of them. VMSRT 0.5.1 replaced those calls (fatal.c, "the lines
 # of text"; vm_zone.c, vrt$$env_value and "the kernel's table") and turned the
-# check round; the server took that over with 1.0.1910.
+# check round.
 #
 # macOS and iOS: calls-apple.txt. Windows: calls-windows.txt.
 #
 # The cluster's sources (ast.c, enq.c, cmode.c, farm*.c) are held to this
 # list and to what they need beyond it - threads, signals, the lock
-# manager, sockets: calls-cluster.txt. The core is held to this list
+# manager, sockets: calls-cluster.txt (on Windows, where the farm is the
+# cluster's part: calls-cluster-windows.txt). The core is held to this list
 # alone, so that it does not grow by what only the cluster needs.
 #
 # A new call needs a line here, where a review sees it.

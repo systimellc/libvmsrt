@@ -1,23 +1,19 @@
 # Copyright (C) Bruli, 2026
 # SPDX-License-Identifier: GPL-3.0-only
 #
-# standards.py - the settings of the coding-standard checks for one program
+# standards.py - the settings of the coding-standard checks
 #
-# The checks of the coding standards - tools/fnheader.py, test/check_dsc.py
-# and test/check_jumps.py - belong to the base library, which the WOPI
-# server and the mail client share, and are used by both. What differs from
-# one program to the other is not how a rule is checked but where: which
-# directories are the program's own, which are the library it builds on,
-# which functions are the fault report, which sources are held to the whole
-# of rule 17, and which exceptions a program has with their reasons. That
-# is data, and it is kept with the program it describes: a file
-# standards.json at the root of the program's tree (the base library has
-# its own, base/standards.json). Every path in it is relative to the
+# The checks of the coding standards - tools/fnheader.py and
+# test/check_jumps.py - do not differ from one tree to another in how a rule
+# is checked but in where: which directories hold the sources, which of them
+# are held to the whole of rule 17, and which exceptions there are, with
+# their reasons. That is data, and it is kept with the tree it describes: a
+# file standards.json at its root. Every path in it is relative to the
 # directory the file is in.
 #
 # JSON, not a module of Python: the settings are read, never run. A tool
-# is told which file to read with --config; without it, it checks the tree
-# it lives in - the base library.
+# is told which file to read with --config; without it, it reads the one of
+# the tree it lives in.
 #
 # A list of exceptions is an object whose keys are the names and whose
 # values say why, so that no exception stands without its reason; a name
@@ -27,13 +23,14 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE_CONFIG = os.path.join(os.path.dirname(HERE), 'standards.json')
+# this file is in standards/tools/ of the tree
+OWN_CONFIG = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'standards.json')
 
 
 def load(path, tool):
     """the root of the tree and the settings of one tool, from the file at
-    path (the base library's own if path is empty)"""
-    path = os.path.abspath(path or BASE_CONFIG)
+    path (this tree's own if path is empty)"""
+    path = os.path.abspath(path or OWN_CONFIG)
     try:
         with open(path, encoding='utf-8') as f:
             cfg = json.load(f)
