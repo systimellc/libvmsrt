@@ -1,0 +1,1015 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		1B0000000000000000000081 /* check */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 1B0000000000000000000078 /* Build configuration list for PBXAggregateTarget "check" */;
+			buildPhases = (
+				1B0000000000000000000065 /* Run the tests */,
+			);
+			dependencies = (
+				1B0000000000000000000067 /* PBXTargetDependency */,
+				1B0000000000000000000069 /* PBXTargetDependency */,
+				1B000000000000000000006C /* PBXTargetDependency */,
+				1B000000000000000000006F /* PBXTargetDependency */,
+				1B0000000000000000000072 /* PBXTargetDependency */,
+				1B0000000000000000000075 /* PBXTargetDependency */,
+			);
+			name = check;
+			productName = check;
+		};
+		1B0000000000000000000082 /* xcframework */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 1B000000000000000000007C /* Build configuration list for PBXAggregateTarget "xcframework" */;
+			buildPhases = (
+				1B0000000000000000000079 /* Build vmsrt.xcframework */,
+			);
+			dependencies = (
+			);
+			name = xcframework;
+			productName = xcframework;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		1B0000000000000000000027 /* movc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000C /* movc.c */; };
+		1B0000000000000000000028 /* ots.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000D /* ots.c */; };
+		1B0000000000000000000029 /* vm_zone.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000E /* vm_zone.c */; };
+		1B000000000000000000002A /* fatal.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000F /* fatal.c */; };
+		1B000000000000000000002B /* descrip.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000010 /* descrip.c */; };
+		1B000000000000000000002C /* str.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000011 /* str.c */; };
+		1B0000000000000000000033 /* movc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000C /* movc.c */; };
+		1B0000000000000000000034 /* ots.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000D /* ots.c */; };
+		1B0000000000000000000035 /* vm_zone.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000E /* vm_zone.c */; };
+		1B0000000000000000000036 /* fatal.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000000F /* fatal.c */; };
+		1B0000000000000000000037 /* descrip.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000010 /* descrip.c */; };
+		1B0000000000000000000038 /* str.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000011 /* str.c */; };
+		1B000000000000000000003E /* vrt_core_test.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000017 /* vrt_core_test.c */; };
+		1B0000000000000000000040 /* libvmsrt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000022 /* libvmsrt.a */; };
+		1B0000000000000000000049 /* vrt_lists_test.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000018 /* vrt_lists_test.c */; };
+		1B000000000000000000004B /* libvmsrt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000022 /* libvmsrt.a */; };
+		1B0000000000000000000052 /* ots_sdesc64_test.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000019 /* ots_sdesc64_test.c */; };
+		1B0000000000000000000054 /* libvmsrt.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000022 /* libvmsrt.a */; };
+		1B000000000000000000005B /* vrt_shared_test.c in Sources */ = {isa = PBXBuildFile; fileRef = 1B000000000000000000001A /* vrt_shared_test.c */; };
+		1B000000000000000000005D /* vmsrt.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B0000000000000000000021 /* vmsrt.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1B0000000000000000000044 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000043;
+			remoteInfo = vmsrt_static;
+		};
+		1B000000000000000000004D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000043;
+			remoteInfo = vmsrt_static;
+		};
+		1B0000000000000000000056 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000043;
+			remoteInfo = vmsrt_static;
+		};
+		1B0000000000000000000060 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B000000000000000000005F;
+			remoteInfo = vmsrt;
+		};
+		1B0000000000000000000066 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B000000000000000000005F;
+			remoteInfo = vmsrt;
+		};
+		1B0000000000000000000068 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000043;
+			remoteInfo = vmsrt_static;
+		};
+		1B000000000000000000006B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B000000000000000000006A;
+			remoteInfo = vrt_core_test;
+		};
+		1B000000000000000000006E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B000000000000000000006D;
+			remoteInfo = vrt_lists_test;
+		};
+		1B0000000000000000000071 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000070;
+			remoteInfo = ots_sdesc64_test;
+		};
+		1B0000000000000000000074 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B0000000000000000000042 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B0000000000000000000073;
+			remoteInfo = vrt_shared_test;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1B0000000000000000000001 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		1B0000000000000000000002 /* CODING-STANDARDS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "CODING-STANDARDS.md"; sourceTree = "<group>"; };
+		1B0000000000000000000003 /* COPYING.LESSER */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING.LESSER; sourceTree = "<group>"; };
+		1B0000000000000000000004 /* include */ = {isa = PBXFileReference; lastKnownFileType = folder; path = include; sourceTree = "<group>"; };
+		1B000000000000000000000A /* calls-apple.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "calls-apple.txt"; sourceTree = "<group>"; };
+		1B000000000000000000000C /* movc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = movc.c; sourceTree = "<group>"; };
+		1B000000000000000000000D /* ots.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ots.c; sourceTree = "<group>"; };
+		1B000000000000000000000E /* vm_zone.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vm_zone.c; sourceTree = "<group>"; };
+		1B000000000000000000000F /* fatal.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = fatal.c; sourceTree = "<group>"; };
+		1B0000000000000000000010 /* descrip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = descrip.c; sourceTree = "<group>"; };
+		1B0000000000000000000011 /* str.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = str.c; sourceTree = "<group>"; };
+		1B0000000000000000000012 /* vrt_int.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vrt_int.h; sourceTree = "<group>"; };
+		1B0000000000000000000013 /* vrt_plat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vrt_plat.h; sourceTree = "<group>"; };
+		1B0000000000000000000014 /* vrt_version.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vrt_version.h; sourceTree = "<group>"; };
+		1B0000000000000000000015 /* core.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = core.txt; sourceTree = "<group>"; };
+		1B0000000000000000000016 /* vmsrt.exp */ = {isa = PBXFileReference; lastKnownFileType = text; path = vmsrt.exp; sourceTree = "<group>"; };
+		1B0000000000000000000017 /* vrt_core_test.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vrt_core_test.c; sourceTree = "<group>"; };
+		1B0000000000000000000018 /* vrt_lists_test.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vrt_lists_test.c; sourceTree = "<group>"; };
+		1B0000000000000000000019 /* ots_sdesc64_test.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ots_sdesc64_test.c; sourceTree = "<group>"; };
+		1B000000000000000000001A /* vrt_shared_test.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vrt_shared_test.c; sourceTree = "<group>"; };
+		1B000000000000000000001B /* check_syms.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = check_syms.py; sourceTree = "<group>"; };
+		1B000000000000000000001C /* check_projects.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = check_projects.py; sourceTree = "<group>"; };
+		1B000000000000000000001D /* build-xcframework.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "build-xcframework.sh"; sourceTree = "<group>"; };
+		1B000000000000000000001E /* copy-headers.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "copy-headers.sh"; sourceTree = "<group>"; };
+		1B000000000000000000001F /* run-tests.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "run-tests.sh"; sourceTree = "<group>"; };
+		1B0000000000000000000020 /* version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = version.xcconfig; sourceTree = "<group>"; };
+		1B0000000000000000000021 /* vmsrt.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = vmsrt.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B0000000000000000000022 /* libvmsrt.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libvmsrt.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B0000000000000000000023 /* vrt_core_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = vrt_core_test; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B0000000000000000000024 /* vrt_lists_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = vrt_lists_test; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B0000000000000000000025 /* ots_sdesc64_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = ots_sdesc64_test; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B0000000000000000000026 /* vrt_shared_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = vrt_shared_test; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1B000000000000000000002E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000003A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B0000000000000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000040 /* libvmsrt.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000004C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B000000000000000000004B /* libvmsrt.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B0000000000000000000055 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000054 /* libvmsrt.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000005E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B000000000000000000005D /* vmsrt.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1B0000000000000000000005 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				1B000000000000000000000C /* movc.c */,
+				1B000000000000000000000D /* ots.c */,
+				1B000000000000000000000E /* vm_zone.c */,
+				1B000000000000000000000F /* fatal.c */,
+				1B0000000000000000000010 /* descrip.c */,
+				1B0000000000000000000011 /* str.c */,
+				1B0000000000000000000012 /* vrt_int.h */,
+				1B0000000000000000000013 /* vrt_plat.h */,
+				1B0000000000000000000014 /* vrt_version.h */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		1B0000000000000000000006 /* exports */ = {
+			isa = PBXGroup;
+			children = (
+				1B0000000000000000000015 /* core.txt */,
+				1B0000000000000000000016 /* vmsrt.exp */,
+			);
+			path = exports;
+			sourceTree = "<group>";
+		};
+		1B0000000000000000000007 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				1B0000000000000000000017 /* vrt_core_test.c */,
+				1B0000000000000000000018 /* vrt_lists_test.c */,
+				1B0000000000000000000019 /* ots_sdesc64_test.c */,
+				1B000000000000000000001A /* vrt_shared_test.c */,
+				1B000000000000000000001B /* check_syms.py */,
+				1B000000000000000000001C /* check_projects.py */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		1B0000000000000000000008 /* tools */ = {
+			isa = PBXGroup;
+			children = (
+				1B000000000000000000001D /* build-xcframework.sh */,
+				1B000000000000000000001E /* copy-headers.sh */,
+				1B000000000000000000001F /* run-tests.sh */,
+			);
+			path = tools;
+			sourceTree = "<group>";
+		};
+		1B0000000000000000000009 /* projects */ = {
+			isa = PBXGroup;
+			children = (
+				1B0000000000000000000020 /* version.xcconfig */,
+			);
+			path = projects;
+			sourceTree = "<group>";
+		};
+		1B000000000000000000000B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1B0000000000000000000021 /* vmsrt.framework */,
+				1B0000000000000000000022 /* libvmsrt.a */,
+				1B0000000000000000000023 /* vrt_core_test */,
+				1B0000000000000000000024 /* vrt_lists_test */,
+				1B0000000000000000000025 /* ots_sdesc64_test */,
+				1B0000000000000000000026 /* vrt_shared_test */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1B0000000000000000000080 = {
+			isa = PBXGroup;
+			children = (
+				1B0000000000000000000001 /* README.md */,
+				1B0000000000000000000002 /* CODING-STANDARDS.md */,
+				1B0000000000000000000003 /* COPYING.LESSER */,
+				1B0000000000000000000004 /* include */,
+				1B0000000000000000000005 /* src */,
+				1B0000000000000000000006 /* exports */,
+				1B0000000000000000000007 /* test */,
+				1B0000000000000000000008 /* tools */,
+				1B0000000000000000000009 /* projects */,
+				1B000000000000000000000A /* calls-apple.txt */,
+				1B000000000000000000000B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1B0000000000000000000043 /* vmsrt_static */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B000000000000000000003D /* Build configuration list for PBXNativeTarget "vmsrt_static" */;
+			buildPhases = (
+				1B0000000000000000000039 /* Sources */,
+				1B000000000000000000003A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = vmsrt_static;
+			productName = vmsrt_static;
+			productReference = 1B0000000000000000000022 /* libvmsrt.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		1B000000000000000000005F /* vmsrt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B0000000000000000000032 /* Build configuration list for PBXNativeTarget "vmsrt" */;
+			buildPhases = (
+				1B000000000000000000002D /* Sources */,
+				1B000000000000000000002E /* Frameworks */,
+				1B000000000000000000002F /* Copy the public headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = vmsrt;
+			productName = vmsrt;
+			productReference = 1B0000000000000000000021 /* vmsrt.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		1B000000000000000000006A /* vrt_core_test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B0000000000000000000048 /* Build configuration list for PBXNativeTarget "vrt_core_test" */;
+			buildPhases = (
+				1B000000000000000000003F /* Sources */,
+				1B0000000000000000000041 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B0000000000000000000045 /* PBXTargetDependency */,
+			);
+			name = vrt_core_test;
+			productName = vrt_core_test;
+			productReference = 1B0000000000000000000023 /* vrt_core_test */;
+			productType = "com.apple.product-type.tool";
+		};
+		1B000000000000000000006D /* vrt_lists_test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B0000000000000000000051 /* Build configuration list for PBXNativeTarget "vrt_lists_test" */;
+			buildPhases = (
+				1B000000000000000000004A /* Sources */,
+				1B000000000000000000004C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B000000000000000000004E /* PBXTargetDependency */,
+			);
+			name = vrt_lists_test;
+			productName = vrt_lists_test;
+			productReference = 1B0000000000000000000024 /* vrt_lists_test */;
+			productType = "com.apple.product-type.tool";
+		};
+		1B0000000000000000000070 /* ots_sdesc64_test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B000000000000000000005A /* Build configuration list for PBXNativeTarget "ots_sdesc64_test" */;
+			buildPhases = (
+				1B0000000000000000000053 /* Sources */,
+				1B0000000000000000000055 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B0000000000000000000057 /* PBXTargetDependency */,
+			);
+			name = ots_sdesc64_test;
+			productName = ots_sdesc64_test;
+			productReference = 1B0000000000000000000025 /* ots_sdesc64_test */;
+			productType = "com.apple.product-type.tool";
+		};
+		1B0000000000000000000073 /* vrt_shared_test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B0000000000000000000064 /* Build configuration list for PBXNativeTarget "vrt_shared_test" */;
+			buildPhases = (
+				1B000000000000000000005C /* Sources */,
+				1B000000000000000000005E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B0000000000000000000061 /* PBXTargetDependency */,
+			);
+			name = vrt_shared_test;
+			productName = vrt_shared_test;
+			productReference = 1B0000000000000000000026 /* vrt_shared_test */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1B0000000000000000000042 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = 1B000000000000000000007F /* Build configuration list for PBXProject "libvmsrt" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1B0000000000000000000080;
+			productRefGroup = 1B000000000000000000000B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1B000000000000000000005F /* vmsrt */,
+				1B0000000000000000000043 /* vmsrt_static */,
+				1B000000000000000000006A /* vrt_core_test */,
+				1B000000000000000000006D /* vrt_lists_test */,
+				1B0000000000000000000070 /* ots_sdesc64_test */,
+				1B0000000000000000000073 /* vrt_shared_test */,
+				1B0000000000000000000081 /* check */,
+				1B0000000000000000000082 /* xcframework */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1B000000000000000000002F /* Copy the public headers */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy the public headers";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/tools/copy-headers.sh\"\n";
+		};
+		1B0000000000000000000065 /* Run the tests */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Run the tests";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/tools/run-tests.sh\"\n";
+		};
+		1B0000000000000000000079 /* Build vmsrt.xcframework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Build vmsrt.xcframework";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/tools/build-xcframework.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B000000000000000000002D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000027 /* movc.c in Sources */,
+				1B0000000000000000000028 /* ots.c in Sources */,
+				1B0000000000000000000029 /* vm_zone.c in Sources */,
+				1B000000000000000000002A /* fatal.c in Sources */,
+				1B000000000000000000002B /* descrip.c in Sources */,
+				1B000000000000000000002C /* str.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B0000000000000000000039 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000033 /* movc.c in Sources */,
+				1B0000000000000000000034 /* ots.c in Sources */,
+				1B0000000000000000000035 /* vm_zone.c in Sources */,
+				1B0000000000000000000036 /* fatal.c in Sources */,
+				1B0000000000000000000037 /* descrip.c in Sources */,
+				1B0000000000000000000038 /* str.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000003F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B000000000000000000003E /* vrt_core_test.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000004A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000049 /* vrt_lists_test.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B0000000000000000000053 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B0000000000000000000052 /* ots_sdesc64_test.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B000000000000000000005C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B000000000000000000005B /* vrt_shared_test.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1B0000000000000000000045 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000043 /* vmsrt_static */;
+			targetProxy = 1B0000000000000000000044 /* PBXContainerItemProxy */;
+		};
+		1B000000000000000000004E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000043 /* vmsrt_static */;
+			targetProxy = 1B000000000000000000004D /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000057 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000043 /* vmsrt_static */;
+			targetProxy = 1B0000000000000000000056 /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B000000000000000000005F /* vmsrt */;
+			targetProxy = 1B0000000000000000000060 /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000067 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B000000000000000000005F /* vmsrt */;
+			targetProxy = 1B0000000000000000000066 /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000069 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000043 /* vmsrt_static */;
+			targetProxy = 1B0000000000000000000068 /* PBXContainerItemProxy */;
+		};
+		1B000000000000000000006C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B000000000000000000006A /* vrt_core_test */;
+			targetProxy = 1B000000000000000000006B /* PBXContainerItemProxy */;
+		};
+		1B000000000000000000006F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B000000000000000000006D /* vrt_lists_test */;
+			targetProxy = 1B000000000000000000006E /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000072 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000070 /* ots_sdesc64_test */;
+			targetProxy = 1B0000000000000000000071 /* PBXContainerItemProxy */;
+		};
+		1B0000000000000000000075 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B0000000000000000000073 /* vrt_shared_test */;
+			targetProxy = 1B0000000000000000000074 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B0000000000000000000030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
+				DEFINES_MODULE = NO;
+				DYLIB_COMPATIBILITY_VERSION = "$(VMSRT_INTERFACE_VERSION)";
+				DYLIB_CURRENT_VERSION = "$(MARKETING_VERSION)";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/exports/vmsrt.exp";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = ch.systime.vmsrt;
+				PRODUCT_NAME = vmsrt;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "";
+			};
+			name = Debug;
+		};
+		1B0000000000000000000031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
+				DEFINES_MODULE = NO;
+				DYLIB_COMPATIBILITY_VERSION = "$(VMSRT_INTERFACE_VERSION)";
+				DYLIB_CURRENT_VERSION = "$(MARKETING_VERSION)";
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/exports/vmsrt.exp";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = ch.systime.vmsrt;
+				PRODUCT_NAME = vmsrt;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "";
+			};
+			name = Release;
+		};
+		1B000000000000000000003B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = vmsrt;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1B000000000000000000003C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = vmsrt;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1B0000000000000000000046 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B0000000000000000000047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B000000000000000000004F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B0000000000000000000050 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B0000000000000000000058 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B0000000000000000000059 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B0000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B0000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B0000000000000000000076 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B0000000000000000000077 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B000000000000000000007A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Debug;
+		};
+		1B000000000000000000007B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+			};
+			name = Release;
+		};
+		1B000000000000000000007D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B0000000000000000000020 /* version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/include",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"-fno-builtin",
+				);
+				WARNING_CFLAGS = (
+					"-Wall",
+					"-Wextra",
+					"-Wno-unused-parameter",
+				);
+			};
+			name = Debug;
+		};
+		1B000000000000000000007E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1B0000000000000000000020 /* version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/include",
+					"$(SRCROOT)/src",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = NO;
+				OTHER_CFLAGS = (
+					"-fno-builtin",
+				);
+				VALIDATE_PRODUCT = YES;
+				WARNING_CFLAGS = (
+					"-Wall",
+					"-Wextra",
+					"-Wno-unused-parameter",
+				);
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B0000000000000000000032 /* Build configuration list for PBXNativeTarget "vmsrt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B0000000000000000000030 /* Debug */,
+				1B0000000000000000000031 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B000000000000000000003D /* Build configuration list for PBXNativeTarget "vmsrt_static" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B000000000000000000003B /* Debug */,
+				1B000000000000000000003C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B0000000000000000000048 /* Build configuration list for PBXNativeTarget "vrt_core_test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B0000000000000000000046 /* Debug */,
+				1B0000000000000000000047 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B0000000000000000000051 /* Build configuration list for PBXNativeTarget "vrt_lists_test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B000000000000000000004F /* Debug */,
+				1B0000000000000000000050 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B000000000000000000005A /* Build configuration list for PBXNativeTarget "ots_sdesc64_test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B0000000000000000000058 /* Debug */,
+				1B0000000000000000000059 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B0000000000000000000064 /* Build configuration list for PBXNativeTarget "vrt_shared_test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B0000000000000000000062 /* Debug */,
+				1B0000000000000000000063 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B0000000000000000000078 /* Build configuration list for PBXAggregateTarget "check" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B0000000000000000000076 /* Debug */,
+				1B0000000000000000000077 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B000000000000000000007C /* Build configuration list for PBXAggregateTarget "xcframework" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B000000000000000000007A /* Debug */,
+				1B000000000000000000007B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1B000000000000000000007F /* Build configuration list for PBXProject "libvmsrt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B000000000000000000007D /* Debug */,
+				1B000000000000000000007E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1B0000000000000000000042 /* Project object */;
+}

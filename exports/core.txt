@@ -1,0 +1,79 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# core.txt - the routines libvmsrt exports, on every platform
+#
+# One list for the three forms an export list has: the version script of
+# Linux, the exported-symbols list of macOS and iOS and the module definition
+# file of Windows are made of it by CMakeLists.txt. A routine that is not
+# here is not in the shared library's interface, whatever the sources say;
+# test/check_syms.py holds the finished library and the prototypes of the
+# public headers to this list, in both directions.
+#
+# The lower-case name alone: the upper-case one (LIB$GET_VM) is exported with
+# it. Taking a line away breaks programs that are linked already.
+
+# memory zones, block moves (lib$routines.h)
+lib$create_vm_zone
+lib$delete_vm_zone
+lib$find_vm_zone
+lib$free_vm
+lib$free_vm_64
+lib$free_vm_page
+lib$get_vm
+lib$get_vm_64
+lib$get_vm_page
+lib$movc3
+lib$movc5
+lib$movc5_64
+lib$reset_vm_zone
+lib$show_vm_zone
+lib$verify_vm_zone
+
+# strings (str$routines.h)
+str$analyze_sdesc
+str$analyze_sdesc_64
+str$append
+str$case_blind_compare
+str$compare
+str$compare_eql
+str$concat
+str$copy_dx
+str$copy_r
+str$dupl_char
+str$element
+str$find_first_in_set
+str$find_first_not_in_set
+str$free1_dx
+str$get1_dx
+str$left
+str$len_extr
+str$match_wild
+str$pos_extr
+str$position
+str$prefix
+str$replace
+str$right
+str$translate
+str$trim
+str$upcase
+
+# block moves (ots$routines.h)
+ots$move3
+ots$move5
+
+# VMSRT extensions (vrt$routines.h)
+vrt$array_alloc
+vrt$array_bounds
+vrt$array_copy
+vrt$array_count
+vrt$array_elem
+vrt$array_free
+vrt$array_init
+vrt$array_iterate
+vrt$array_section
+vrt$set_fatal_handler
+vrt$str_check
+vrt$vm_check
+vrt$zone_check_nx
+vrt$zone_stats

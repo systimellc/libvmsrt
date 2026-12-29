@@ -1,0 +1,29 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# toolchain.txt - names that the compiler and the linker put into an
+# object of VMSRT's core by themselves, each with its reason
+#
+# No line of the sources calls one of these. They are listed so that the
+# check of what the core takes from outside itself (calls-*.txt,
+# test/check_syms.py) can be a check of everything: a name that is on no list
+# fails it, whoever asked for it.
+#
+#   name   reason      one name a line; # starts a comment
+
+__stack_chk_fail             the stack protector (-fstack-protector): called when a canary was overwritten; the process ends
+__tls_get_addr               the address of a thread's own variable in position-independent code (the status of a thread's last allocation)
+_GLOBAL_OFFSET_TABLE_        position-independent code: the linker's table of addresses, not a call
+
+# macOS, iOS
+__stack_chk_guard            the stack protector's canary, a variable of the system's library
+_tlv_bootstrap               the address of a thread's own variable (Mach-O)
+
+# Windows
+__guard_dispatch_icall_fptr  Control Flow Guard (/guard:cf): the check in front of a call through a pointer - an action routine, a page routine of the caller
+_tls_index                   the address of a thread's own variable (COFF)
+__chkstk                     the probe of the stack in front of a routine with more than a page of local variables (clang-cl)
+___chkstk_ms                 the same (MinGW)
+__security_cookie            the stack protector's canary (/GS)
+__security_check_cookie      the stack protector: called at the end of a routine; the process ends if the canary was overwritten
+__GSHandlerCheck             the same while an exception unwinds such a routine

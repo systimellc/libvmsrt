@@ -1,0 +1,40 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# calls-apple.txt - every name VMSRT's core takes from outside itself on
+# macOS and iOS, each with its reason
+#
+# The counterpart of calls-linux.txt, which says why there is a list of what
+# is allowed. All of it is in libSystem, and all of it is public interface:
+# the App Store takes no program that calls anything else.
+#
+#   name   reason      one name a line; # starts a comment
+
+# ---- memory: a zone's areas and their guard pages (vm_zone.c)
+mmap                   system call: a zone's area and its control block, marked with a number for vmmap (ZONE_TAG)
+munmap                 system call: an area or a control block given back
+mprotect               system call: the area in front of the guard page is made read/write
+sysconf                the page size of the system (_SC_PAGESIZE): 16 KiB on Apple's processors, 4 KiB on Intel's
+arc4random_buf         the secret of a zone, with which its block headers and trailers are keyed
+
+# ---- the kernel's view of this process's memory (VRT$ZONE_CHECK_NX)
+vm_region_64           Mach call: the protection of the mapping an address is in
+mach_task_self_        the process itself, as the name of the task that call asks about
+
+# ---- threads
+pthread_mutex_init     the lock of a zone, and of the list of zones
+pthread_mutex_lock     the same
+pthread_mutex_unlock   the same
+pthread_mutex_destroy  the lock of a zone that is deleted
+pthread_once           what is set up once in a process: the default zone, STR$'s zone, the probe of the naming
+__error                errno of the system calls above (a function, in a C library with threads)
+
+# ---- the environment
+_NSGetEnviron          where the process keeps its list of NAME=value strings: a shared library cannot refer to environ itself - no getenv
+
+# ---- what VMSRT says, and the end of the process (fatal.c)
+write                  system call: a line VMSRT put together itself - the report of a program error, the message about a damaged block, a line of LIB$SHOW_VM_ZONE
+_Unwind_Backtrace      the call stack in the report of a program error (the system's unwinder)
+_Unwind_GetIP          the return address of one frame of it
+dladdr                 module and symbol of a return address, from the loader's own tables; nothing is allocated, and the process ends after the report
+abort                  ends the process after the report: SIGABRT, a crash report where the system keeps one

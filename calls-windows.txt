@@ -1,0 +1,36 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# calls-windows.txt - every name VMSRT's core takes from outside itself on
+# Windows, each with its reason
+#
+# The counterpart of calls-linux.txt, which says why there is a list of what
+# is allowed. The reasons are those of the WOPI server's test/os_calls.txt,
+# which lists the same calls object by object. An object of clang-cl refers
+# to errno and the clock by the names of the Universal C Runtime.
+#
+#   name   reason      one name a line; # starts a comment
+
+# ---- memory: a zone's areas and their guard pages (vm_zone.c)
+VirtualAlloc                a zone's area and its guard reserved in one piece, and the area alone committed read/write
+VirtualFree                 the whole reservation given back
+VirtualQuery                the memory manager's view of an area and its guard (VRT$ZONE_CHECK_NX)
+GetSystemInfo               the page size
+BCryptGenRandom             the secret of a zone, with which its block headers and trailers are keyed
+_time64                     the clock, mixed into that secret only where the system gives no random bytes
+
+# ---- threads
+InitializeSRWLock           the lock of a zone
+AcquireSRWLockExclusive     the lock of a zone, and of the list of zones
+ReleaseSRWLockExclusive     the same
+InitOnceExecuteOnce         what is set up once in a process: the default zone, STR$'s zone
+_errno                      errno: how the zone's allocator tells a page limit from a lack of memory (a function, in a C library with threads)
+
+# ---- the environment
+GetEnvironmentVariableA     VRT_VM_CHECK, from the system's own table of the process - no getenv
+
+# ---- what VMSRT says, and the end of the process (fatal.c)
+GetStdHandle                the standard error or output stream; a service has none, and nothing is written
+WriteFile                   a line VMSRT put together itself
+RaiseFailFastException      ends the process after the report: Windows Error Reporting, a crash dump where one is configured
+abort                       the end of the process if that came back, and of one whose zone was found damaged (VRT_VM_CHECK=abort)

@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+# the static library needs the threads of the system
+if(NOT WIN32)
+    find_dependency(Threads)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/vmsrtTargets.cmake")
+check_required_components(vmsrt)

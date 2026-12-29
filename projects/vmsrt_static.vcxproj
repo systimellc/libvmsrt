@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- vmsrt_static.vcxproj - vmsrt_static.lib: all of the library. A program links it to have its own
+     copy; vmsrt.vcxproj makes vmsrt.dll of it, so the sources are compiled once and named once.
+     After the build check-syms.ps1 looks for calls of the C library's memory and string functions.
+     VmsrtCluster=FARM (common.props) adds the farm. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{744EB32A-BA35-541A-8D4A-F3C12B072C85}</ProjectGuid>
+    <RootNamespace>vmsrt_static</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>ClangCL</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="common.props" />
+  </ImportGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\movc.c" />
+    <ClCompile Include="..\src\ots.c" />
+    <ClCompile Include="..\src\vm_zone.c" />
+    <ClCompile Include="..\src\fatal.c" />
+    <ClCompile Include="..\src\descrip.c" />
+    <ClCompile Include="..\src\str.c" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VmsrtCluster)' == 'FARM'">
+    <ClCompile Include="..\src\farm.c" />
+    <ClCompile Include="..\src\farm_lock.c" />
+    <ClCompile Include="..\src\farm_net.c" />
+    <ClCompile Include="..\src\farm_crypto.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\include\vmsrt.h" />
+    <ClInclude Include="..\include\descrip.h" />
+    <ClInclude Include="..\include\libdef.h" />
+    <ClInclude Include="..\include\libvmdef.h" />
+    <ClInclude Include="..\include\ssdef.h" />
+    <ClInclude Include="..\include\stsdef.h" />
+    <ClInclude Include="..\include\strdef.h" />
+    <ClInclude Include="..\include\vrtdef.h" />
+    <ClInclude Include="..\include\lib$routines.h" />
+    <ClInclude Include="..\include\ots$routines.h" />
+    <ClInclude Include="..\include\str$routines.h" />
+    <ClInclude Include="..\include\vrt$routines.h" />
+    <ClInclude Include="..\src\vrt_int.h" />
+    <ClInclude Include="..\src\vrt_plat.h" />
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <PostBuildEvent>
+      <Command>powershell -NoProfile -ExecutionPolicy Bypass -File "$(MSBuildThisFileDirectory)..\standards\tools\check-syms.ps1" -Nm "$(LLVMInstallDir)\bin\llvm-nm.exe" -Path "$(TargetPath)"</Command>
+      <Message>check-syms: no C library memory/string functions in $(TargetFileName)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!--
+  common.props - settings shared by the projects of libvmsrt.sln, imported by
+  each .vcxproj after Microsoft.Cpp.props. They are the settings vmsrt has in
+  the projects of the Open Office Online Server.
+
+  Toolset: ClangCL ("C++ Clang tools for Windows" in the Visual Studio
+  installer). cl.exe does not compile vmsrt: the sources use the atomic
+  operations and the aliases of GCC and clang.
+
+  The paths are named from this file's own place ($(MSBuildThisFileDirectory)),
+  not from the solution's, so that vmsrt.vcxproj can be added to the solution
+  of a program. The output goes where that solution puts it.
+
+  /p:VmsrtCluster=FARM builds the library with the farm (README, "The
+  cluster's part").
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- a project built by itself, without a solution: this repository's root -->
+    <SolutionDir Condition="'$(SolutionDir)' == '' or '$(SolutionDir)' == '*Undefined*'">$(MSBuildThisFileDirectory)..\</SolutionDir>
+    <!-- link.exe, not lld-link: the target VmsrtLinkWithLinkExe below -->
+    <UseLldLink>false</UseLldLink>
+    <!-- link.exe links incrementally with debug information unless it is
+         told not to: an image with padding and jump thunks. What is shipped
+         is linked in one piece. -->
+    <LinkIncremental Condition="'$(Configuration)'=='Release'">false</LinkIncremental>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <WarningLevel>Level4</WarningLevel>
+      <!-- Warnings as errors when asked for: /p:VmsrtWarningsAsErrors=true.
+           Off otherwise: a new Windows SDK may bring a warning, and a build
+           that worked yesterday should not stop on it. -->
+      <TreatWarningAsError Condition="'$(VmsrtWarningsAsErrors)' == 'true'">true</TreatWarningAsError>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0A00;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(VmsrtCluster)' == 'FARM'">VRT_FARM_DLM;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\include;$(MSBuildThisFileDirectory)..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- -fno-builtin: without it the compiler turns byte loops into calls
+           of memset and memcpy, the very functions vmsrt replaces.
+           check-syms.ps1 looks at the result after every build. -->
+      <AdditionalOptions>/clang:-fno-builtin -Wno-unused-parameter %(AdditionalOptions)</AdditionalOptions>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <!-- The C runtime in the DLL itself: vmsrt.dll then needs nothing on
+           the machine that is not part of Windows. vmsrt hands no memory and
+           no stream of that runtime to its caller, so it does not matter
+           which one the program has. -->
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <CETCompat>true</CETCompat>
+      <!-- BCryptGenRandom: the key of a zone; the farm: its sockets -->
+      <AdditionalDependencies>bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(VmsrtCluster)' == 'FARM'">ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/HIGHENTROPYVA %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <!--
+    The linker: link.exe, with /DEPENDENTLOADFLAG:0x800, as in the projects of
+    the Open Office Online Server (its projects\common.props has the whole
+    account). lld-link reads the debug records of Microsoft's static C runtime
+    only in part and warns for each it skips; and the flag makes Windows look
+    for the DLLs this one imports in System32 and nowhere else, so that a
+    bcrypt.dll lying beside the program is never the one that is loaded.
+
+    A target and not a property: Visual Studio's ClangCL toolset puts lld-link
+    into LinkToolExe itself, and what is set immediately before the target
+    Link holds whatever was read before. To link with lld-link all the same:
+    /p:VmsrtLinker=lld.
+  -->
+  <Target Name="VmsrtLinkWithLinkExe" BeforeTargets="Link"
+          Condition="'$(VmsrtLinker)' != 'lld' and ('$(ConfigurationType)' == 'Application' or '$(ConfigurationType)' == 'DynamicLibrary')">
+    <PropertyGroup>
+      <LinkToolExe>link.exe</LinkToolExe>
+    </PropertyGroup>
+    <ItemGroup>
+      <Link>
+        <AdditionalOptions>/DEPENDENTLOADFLAG:0x800 %(Link.AdditionalOptions)</AdditionalOptions>
+      </Link>
+    </ItemGroup>
+  </Target>
+</Project>

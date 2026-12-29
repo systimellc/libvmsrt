@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- vmsrt.vcxproj - vmsrt.dll and its import library vmsrt.lib. The code is vmsrt_static.lib; what
+     is exported is exports\vmsrt.def, made of exports\core.txt (test/check_projects.py), and link.exe
+     takes from the static library what the exports need. The version resource is src\vmsrt.rc. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{4AD40A07-A8E1-5F4C-9F51-5BF45E4D8267}</ProjectGuid>
+    <RootNamespace>vmsrt</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>ClangCL</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="common.props" />
+  </ImportGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\src\vmsrt.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\vrt_version.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\exports\core.txt" />
+    <None Include="..\exports\vmsrt.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="vmsrt_static.vcxproj">
+      <Project>{744EB32A-BA35-541A-8D4A-F3C12B072C85}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <ModuleDefinitionFile>$(MSBuildThisFileDirectory)..\exports\vmsrt.def</ModuleDefinitionFile>
+      <ModuleDefinitionFile Condition="'$(VmsrtCluster)' == 'FARM'">$(MSBuildThisFileDirectory)..\exports\vmsrt_farm.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

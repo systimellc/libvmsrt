@@ -1,0 +1,31 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# services.txt - the system services of the cluster's part: ASTs, event
+# flags, $ENQ/$DEQ, changes of mode (VMSRT_CLUSTER=FARM or LIBDLM; Linux
+# alone, because ast.c, enq.c and cmode.c are not ported to Windows)
+
+sys$clref
+sys$cmexec
+sys$cmexec_64
+sys$cmkrnl
+sys$cmkrnl_64
+sys$dclast
+sys$deq
+sys$enq
+sys$enqw
+sys$hiber
+sys$readef
+sys$setast
+sys$setef
+sys$setprv
+sys$waitfr
+sys$wake
+sys$wfland
+sys$wflor
+vrt$arg_count
+vrt$get_mode
+vrt$get_privs
+vrt$last_fault
+vrt$set_astlm
+vrt$set_lockspace

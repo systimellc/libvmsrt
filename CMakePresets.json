@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "configurePresets": [
+    { "name": "base", "hidden": true, "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" } },
+    { "name": "windows-x64", "inherits": "base", "displayName": "Windows x64 (Visual Studio 2022, clang-cl)",
+      "generator": "Visual Studio 17 2022", "architecture": "x64", "toolset": "ClangCL",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" } },
+    { "name": "macos", "inherits": "base", "displayName": "macOS, Intel and Apple silicon",
+      "generator": "Unix Makefiles",
+      "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64", "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" } },
+    { "name": "linux", "inherits": "base", "displayName": "Linux", "generator": "Unix Makefiles",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" } },
+    { "name": "linux-farm", "inherits": "linux", "displayName": "Linux, with the cluster's part on the farm",
+      "cacheVariables": { "VMSRT_CLUSTER": "FARM" } }
+  ],
+  "buildPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64", "configuration": "RelWithDebInfo" },
+    { "name": "macos", "configurePreset": "macos" },
+    { "name": "linux", "configurePreset": "linux" },
+    { "name": "linux-farm", "configurePreset": "linux-farm" }
+  ],
+  "testPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64", "configuration": "RelWithDebInfo",
+      "output": { "outputOnFailure": true } },
+    { "name": "macos", "configurePreset": "macos", "output": { "outputOnFailure": true } },
+    { "name": "linux", "configurePreset": "linux", "output": { "outputOnFailure": true } },
+    { "name": "linux-farm", "configurePreset": "linux-farm", "output": { "outputOnFailure": true } }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "about": "The settings of the coding-standard checks for libvmsrt (standards/tools/standards.py says what this file is; CODING-STANDARDS.md has the rules). Paths are relative to this directory.",
+  "fnheader": {
+    "product": [],
+    "product_files": [],
+    "vmsrt": [
+      "src",
+      "include"
+    ],
+    "context": [],
+    "skip": {},
+    "no_check": {},
+    "no_check_files": [],
+    "callers_outside": true
+  },
+  "check_jumps": {
+    "sources": [
+      "src"
+    ],
+    "strict": {
+      "src/movc.c": {
+        "returns": 7,
+        "why": "LIB$MOVC3/5 and their 64-bit forms: an argument that is missing (LIB$_WRONUMARG, SS$_ACCVIO), a length the address space cannot hold (LIB$_INVARG, SS$_ACCVIO)"
+      },
+      "src/ots.c": {
+        "returns": 5,
+        "why": "the OTS$ moves: a length below zero (LIB$_INVARG), an argument that is missing (LIB$_WRONUMARG, SS$_ACCVIO)"
+      },
+      "src/descrip.c": {
+        "returns": 31,
+        "why": "the descriptor routines: a failed status of a call handed on, no memory, a result longer than a string can be (STR$_STRTOOLON), a bound or an argument that does not fit (SS$_BADPARAM, SS$_ACCVIO, SS$_UNSUPPORTED), an element that is not there (STR$_NOELEM, STR$_INVDELIM)"
+      },
+      "src/str.c": {
+        "returns": 23,
+        "why": "the STR$ routines: a failed status of a call handed on, no memory, a result longer than a string can be (STR$_STRTOOLON), a bound or an argument that does not fit (SS$_BADPARAM, SS$_ACCVIO, SS$_UNSUPPORTED), an element that is not there (STR$_NOELEM, STR$_INVDELIM)"
+      },
+      "src/fatal.c": {
+        "returns": 0,
+        "why": "the report of a program error: it has no early return at all"
+      }
+    }
+  }
+}

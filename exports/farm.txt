@@ -1,0 +1,14 @@
+# Copyright (C) Bruli, 2026
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# farm.txt - what a library built with the farm exports beyond core.txt
+# (VMSRT_CLUSTER=FARM; Linux and Windows)
+
+vrt$farm_create
+vrt$farm_join
+vrt$farm_leave
+vrt$farm_query
+vrt$farm_show
+vrt$farm_start
+vrt$farm_stop
+vrt$farm_watch

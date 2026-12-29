@@ -1,0 +1,9 @@
+/build/
+/bin/
+/obj/
+.DS_Store
+__pycache__/
+*.pyc
+.vs/
+*.vcxproj.user
+xcuserdata/
