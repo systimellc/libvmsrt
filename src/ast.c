@@ -186,8 +186,8 @@ static void acb_uncharge(vrt$$acb *a)
 *       a          vrt$$acb *  -               IN/OUT
 *
 * Side effects: Through acb_uncharge, vrt$$zfree: changes g_astcnt,
-*               g_default_once and g_reg; writes files, pipes or devices; may
-*               end the process.
+*               g_default_once, g_fatal_entered and g_reg; writes files, pipes
+*               or devices; may end the process.
 *
 * Change history:
 *
@@ -225,8 +225,8 @@ static void acb_free_locked(vrt$$acb *a)
 * Side effects: Changes g_active, g_head, g_tail, t_ast_mode and t_in_ast.
 *               Signals events or other threads (pthread_cond_broadcast).
 *               Through acb_free_locked, acb_uncharge, vrt$$set_thread_mode:
-*               changes g_astcnt, g_default_once, g_reg and t_mode; writes
-*               files, pipes or devices; may end the process.
+*               changes g_astcnt, g_default_once, g_fatal_entered, g_reg and
+*               t_mode; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -349,8 +349,9 @@ static void ast_init(void)
 *       out        vrt$$acb **  -               OUT
 *
 * Side effects: Changes g_astcnt.
-*               Through vrt$$zalloc: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; may end the process.
+*               Through vrt$$zalloc: changes g_default_once, g_fatal_entered,
+*               g_reg and t_zstatus; writes files, pipes or devices; may end
+*               the process.
 *
 * Change history:
 *
@@ -452,8 +453,9 @@ void vrt$$acb_queue(vrt$$acb *a, vrt$ast_rtn rtn, vms_arg_t prm,
 *       a          vrt$$acb *  -               IN/OUT
 *       cancel     int         -               IN
 *
-* Side effects: Through acb_free_locked: changes g_astcnt, g_default_once and
-*               g_reg; writes files, pipes or devices; may end the process.
+* Side effects: Through acb_free_locked: changes g_astcnt, g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
@@ -491,9 +493,9 @@ void vrt$$acb_release(vrt$$acb *a, int cancel)
 *       mode       unsigned int  -               IN
 *
 * Side effects: Through vrt$$acb_alloc, vrt$$acb_queue: changes g_astcnt,
-*               g_default_once, g_reg, g_tail and t_zstatus; writes files,
-*               pipes or devices; signals events or other threads; may end the
-*               process.
+*               g_default_once, g_fatal_entered, g_reg, g_tail and t_zstatus;
+*               writes files, pipes or devices; signals events or other
+*               threads; may end the process.
 *
 * Change history:
 *
@@ -674,8 +676,9 @@ void vrt$$mode_leave(unsigned int mode)
 *       acmode     unsigned int  -               IN
 *
 * Side effects: Through vrt$$ast_queue: changes g_astcnt, g_default_once,
-*               g_reg, g_tail and t_zstatus; writes files, pipes or devices;
-*               signals events or other threads; may end the process.
+*               g_fatal_entered, g_reg, g_tail and t_zstatus; writes files,
+*               pipes or devices; signals events or other threads; may end the
+*               process.
 *
 * Change history:
 *

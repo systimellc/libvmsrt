@@ -321,8 +321,8 @@ static int lk_unused(const vlock *v)
 *       v          vlock *   -               IN/OUT
 *
 * Side effects: Through vrt$$acb_release, vrt$$zfree: changes g_astcnt,
-*               g_default_once and g_reg; writes files, pipes or devices; may
-*               end the process.
+*               g_default_once, g_fatal_entered and g_reg; writes files, pipes
+*               or devices; may end the process.
 *
 * Change history:
 *
@@ -651,9 +651,9 @@ static void bast_release(vlock *v)
 *
 * Side effects: Signals events or other threads (pthread_cond_broadcast).
 *               Through bast_release, lk_register, sys$setef, vl_free,
-*               vrt$$acb_queue: changes g_astcnt, g_default_once, g_ef, g_reg,
-*               g_tab and g_tail; writes files, pipes or devices; may end the
-*               process.
+*               vrt$$acb_queue: changes g_astcnt, g_default_once, g_ef,
+*               g_fatal_entered, g_reg, g_tab and g_tail; writes files, pipes
+*               or devices; may end the process.
 *
 * Change history:
 *
@@ -1331,8 +1331,9 @@ unsigned int sys$enqw(unsigned int efn, unsigned int lkmode, struct _lksb *lksb,
 *       mode       unsigned int  -               IN
 *
 * Side effects: Signals events or other threads (pthread_cond_broadcast).
-*               Through vl_free: changes g_astcnt, g_default_once and g_reg;
-*               writes files, pipes or devices; may end the process.
+*               Through vl_free: changes g_astcnt, g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
@@ -1465,9 +1466,9 @@ static int is_descendant(vlock *v, uint32_t root)
 *       flags      unsigned int  -               IN
 *       mode       unsigned int  -               IN
 *
-* Side effects: Through deq_one: changes g_astcnt, g_default_once and g_reg;
-*               writes files, pipes or devices; signals events or other
-*               threads; may end the process.
+* Side effects: Through deq_one: changes g_astcnt, g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices;
+*               signals events or other threads; may end the process.
 *
 * Change history:
 *
@@ -1561,9 +1562,9 @@ static unsigned int deq_cancel(uint32_t lkid, unsigned int mode)
 *       acmode     unsigned int  -               IN
 *       flags      unsigned int  -               IN
 *
-* Side effects: Through deq_all, deq_one: changes g_astcnt, g_default_once and
-*               g_reg; writes files, pipes or devices; signals events or other
-*               threads; may end the process.
+* Side effects: Through deq_all, deq_one: changes g_astcnt, g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices;
+*               signals events or other threads; may end the process.
 *
 * Change history:
 *

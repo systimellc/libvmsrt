@@ -82,12 +82,18 @@
  * first is moved by a loop in C instead; the limits, and the measurements
  * behind them, are at MOVC_SHORT and MOVC_NEAR.
  *
- * The arm64 processor - Linux on arm64, and Apple's own processors in a
- * Mac, an iPhone and an iPad - has no instruction that is a whole loop.
- * (The newest ones have, CPYF and SET of Armv8.8; a program that uses
- * them does not run on any processor before that, and none of Apple's has
- * them.) What it has is a pair of instructions that loads 32 bytes into
- * two of its vector registers and a pair that stores them, at any address.
+ * The arm64 processor has no instruction that is a whole loop. arm64 is
+ * what a computer with an ARM processor of 64 bits runs - Linux on such a
+ * machine - and it is what Apple's own processors are: the M series (M1,
+ * M2, ... in a Mac and an iPad) and the A series (in an iPhone and an
+ * iPad). There is no assembler for "the M architecture" beside it: an M
+ * processor carries out arm64 instructions, the compiler says __aarch64__
+ * when it compiles for one, and the code for arm64 below is the code it
+ * gets. (Armv8.8, a later edition of the architecture, adds instructions
+ * that are a whole loop, CPYF and SET. A program that uses them runs on
+ * no processor without them, so they are not used here.) What every arm64
+ * processor has is an instruction that loads 32 bytes into two of its
+ * vector registers and one that stores them, at any address.
  * block_move and block_fill therefore go in steps of 32 bytes there: the
  * loop is C, a step is two instructions of inline assembler, again with no
  * label and no jump, and what is left of a block after its last whole step
@@ -145,6 +151,8 @@
     !defined(MOVC_SANITIZED) && !defined(VRT_MOVC_PORTABLE)
 #define MOVC_X64 1
 #endif
+/* __aarch64__ is the compiler's name for arm64, on Linux and for Apple's M
+ * and A processors alike (Apple's compiler says __arm64__ as well) */
 #if defined(__aarch64__) && !defined(__ILP32__) && (defined(__GNUC__) || defined(__clang__)) && \
     !defined(MOVC_SANITIZED) && !defined(VRT_MOVC_PORTABLE)
 #define MOVC_ARM64 1
@@ -228,9 +236,9 @@
  * other. Assembler is that row written for people: one line for one
  * instruction, first the instruction's name, then what it works on. This
  * file contains six such lines in all - two for x86-64 (the processor of a
- * PC and of a Mac with an Intel processor), four for arm64 (Linux on
- * arm64, a Mac with Apple silicon, an iPhone, an iPad). Everything else in
- * it is C.
+ * PC and of a Mac with an Intel processor), four for arm64 (Linux on an
+ * ARM processor of 64 bits, and Apple's M and A processors: a Mac with
+ * Apple silicon, an iPad, an iPhone). Everything else in it is C.
  *
  * Registers. An instruction works on numbers, and it finds them in one of
  * two places. Memory is the one C knows: bytes, each with an address. The

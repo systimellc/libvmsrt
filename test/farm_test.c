@@ -763,7 +763,17 @@ static void test_join_leave(void)
         if (!VRT$OK(st)) printf("     join status %u (0x%x)\n", st, st);
     }
     CHECK(VRT$OK(st) && strstr(c2, ",N2,"), "N2 joins through N1 (password in lower case)");
-    CHECK(g_n[1].saved && strstr(g_n[1].cfg, ",N2,"), "N1 was told to keep the new configuration");
+    {
+        /* N1 hands the text to its save routine from a thread of its own,
+         * which may run after the join was answered: wait for it, as for
+         * N4 further down (seen to fail once on a machine under load) */
+        const uint64_t until = now_ms() + 5000;
+        while (now_ms() < until &&
+               !(__atomic_load_n(&g_n[1].saved, __ATOMIC_ACQUIRE) && strstr(g_n[1].cfg, ",N2,")))
+            sleep_ms(50);
+    }
+    CHECK(__atomic_load_n(&g_n[1].saved, __ATOMIC_ACQUIRE) && strstr(g_n[1].cfg, ",N2,"),
+          "N1 was told to keep the new configuration");
     start(2, c2);
     CHECK(wait_formed(FARM_BIT(1) | FARM_BIT(2), 15000), "N1 and N2 form");
     CHECK(votes_of(1, 1, &e) == 1 && votes_of(1, 2, NULL) == 0 && e == 1,

@@ -49,6 +49,20 @@
 #include "vrt$routines.h"
 #include "vrt_int.h"      /* vrt$$fill: VMSRT's fill, not the C library's memset */
 
+/* A block that is given back waits in its zone's quarantine before it lies on
+ * one of the zone's lists again (vm_zone.c, F_QUAR). Most of these tests are
+ * about the lists - what is on them after a free, and what happens when one
+ * of them is damaged - so here every free is followed by letting the
+ * quarantine go (vrt$$zone_flush). The tests of the quarantine itself call
+ * the routine in parentheses, which the macro does not catch. */
+unsigned int vrt$$zone_flush(const unsigned int *zone_id);
+static unsigned int free_listed(const int *n, const void *p, const unsigned int *z)
+{
+    const unsigned int st = (lib$free_vm)(n, p, z), fl = vrt$$zone_flush(z);
+    return (st & 1) ? fl : st;
+}
+#define lib$free_vm(n, p, z) free_listed(n, p, z)
+
 static int g_checks, g_fails;
 #define CHECK(c, msg) do { g_checks++; if (c) printf("  ok   %s\n", msg); \
     else { g_fails++; printf("  FAIL %s  (%s:%d)\n", msg, __FILE__, __LINE__); } } while (0)
@@ -941,7 +955,10 @@ static void test_lines(void)
         snprintf(want, sizeof want, "  Block header %zu bytes, trailer %d bytes, damaged blocks detected = %llu", hdr, trailer, bad);
         CHECK(i == 3 && !strcmp(line, want) && hdr >= 16 && trailer == 16 && bad == 0, "line 5: header, trailer, no damage");
     }
-    CHECK(nth_line(show, 5, line, sizeof line)[0] == 0, "detail 1 of a sound zone is these five lines");
+    CHECK(!strcmp(nth_line(show, 5, line, sizeof line),
+                  "  Freed blocks waiting = 0 (0 bytes), found damaged when they left = 0"),
+          "line 6: the quarantine, nothing waiting and nothing found");
+    CHECK(nth_line(show, 6, line, sizeof line)[0] == 0, "detail 1 of a sound zone is these six lines");
     show[0] = 0;
     lib$show_vm_zone(&z, (int[]) { 0 }, collect_line, show);
     CHECK(nth_line(show, 0, line, sizeof line)[0] == 'Z' && nth_line(show, 1, line, sizeof line)[0] == 0,
@@ -1004,8 +1021,8 @@ static void test_lines(void)
           "an action routine that refuses the second line: its status is returned, and it is given no third");
     g_refuse_at = 0;
     g_lines_seen = 0;
-    CHECK(lib$show_vm_zone(&z, (int[]) { 1 }, refuse_line, NULL) == SS$_NORMAL && g_lines_seen == 5,
-          "one that takes every line: SS$_NORMAL, five lines");
+    CHECK(lib$show_vm_zone(&z, (int[]) { 1 }, refuse_line, NULL) == SS$_NORMAL && g_lines_seen == 6,
+          "one that takes every line: SS$_NORMAL, six lines");
 
     /* ---- without an action routine: the standard output, by the system call ---- */
     fflush(stdout);

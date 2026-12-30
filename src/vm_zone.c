@@ -71,6 +71,28 @@
  * links point. The free list as a whole is held to its form as well: its
  * head has no node before it, and it ends at the last of the nodes the
  * zone counts.
+ *
+ * Memory that was given back holds one value in every zone, the zone's
+ * free fill: 0, or 0xFF for a zone made with LIB$M_VM_FREE_FILL1. A block
+ * is filled when it is freed - nothing of what it held is handed to the
+ * next owner or read through an old pointer - and it does not go back to
+ * the zone's lists at once: it waits in the zone's quarantine (F_QUAR,
+ * below), where a second free of it is LIB$_MEMALRFRE and no request gets
+ * it. When it leaves the quarantine, when memory of it is handed out
+ * again, and when the zone is verified, deleted or reset, its memory is
+ * held against the fill. A byte that differs was written through a
+ * pointer to memory already given back. That is an error of the program,
+ * not of its data, and it is not answered with a status: wherever the
+ * allocator comes across it, it reports it and ends the process
+ * (freed_written) - "%LIB-F-BADTAGVAL, bad tag value - LIB$GET_VM: zone
+ * "NAME": freed memory was written to at 0x..., in the freed block at
+ * 0x...", then the call stack. LIB$VERIFY_VM_ZONE alone, the routine a
+ * program asks about its zone, answers it with LIB$_BADTAGVAL and goes
+ * on. Fill and quarantine are part of every zone and neither can be
+ * switched off; they cost a pass over each block when it is freed, one
+ * when it leaves the quarantine and one when it is handed out, and up to
+ * QUAR_BYTES of memory a zone. Safe comes before fast.
+ *
  * VRT_VM_CHECK=full verifies the whole zone on every LIB$GET/FREE_VM,
  * VRT_VM_CHECK=abort aborts the process on the first damaged block.
  *
@@ -92,6 +114,12 @@
  *    data, a stale copy of a header or a header moved to another address
  *    do not pass; this is detection of accidents, not a cryptographic
  *    protection against an attacker who can already read the process.
+ *  - A block that was freed is not the next one handed out. malloc and
+ *    LIB$GET_VM on OpenVMS give the block freed last to the next request
+ *    of its size: an old pointer then points into somebody else's data,
+ *    and a second free through it frees somebody else's block - with a
+ *    valid header, so that no check of the block can tell. Here the block
+ *    waits first, and what is written into it meanwhile is found.
  *  - Nothing comes from malloc. A program that corrupts the libc heap does
  *    not reach the zone metadata, and zone damage does not corrupt the libc
  *    heap; both fail separately and can be told apart.
@@ -162,6 +190,36 @@ extern char **environ;
 #define F_CINUSE       ((size_t) 1)
 #define F_PINUSE       ((size_t) 2)
 #define F_LOOKASIDE    ((size_t) 4)
+/*
+ * F_QUAR: the block was given back and waits in the zone's quarantine. It
+ * carries F_CINUSE and F_LOOKASIDE as well, so everything that knows a
+ * parked block - no merging with it, LIB$_MEMALRFRE for a second free, no
+ * tags to check - knows this one; it is on no lookaside list.
+ *
+ * The quarantine. A block that was given back is not handed out again at
+ * once. Handed out at once, it has a new owner while an old pointer to it
+ * may still be in use: a write through that pointer changes the new
+ * owner's data, a free through it frees the new owner's block, and no
+ * allocator can tell the two owners apart by the address. So a freed block
+ * waits, filled with the zone's free fill, until QUAR_SLOTS - 1 blocks
+ * were freed after it or the blocks that wait, itself among them, are
+ * more than QUAR_BYTES bytes (a single block larger than that does not
+ * wait: quar_in). While it waits a second free is LIB$_MEMALRFRE, and
+ * when it leaves, the fill is looked at: a byte that changed was written
+ * through a pointer to memory already given back, and the process ends
+ * with a report (freed_written). The two limits are a
+ * matter of memory, not of time - they say how much a zone may hold back.
+ * Which blocks wait is noted in the zone's control block, in a ring of
+ * addresses and sizes; it is no list threaded through the blocks, so a
+ * write into freed memory cannot reach it. A zone that can get no more
+ * memory lets its waiting blocks go before it refuses a request
+ * (ff_alloc).
+ */
+#define F_QUAR         ((size_t) 8)
+#define QUAR_SLOTS     256
+#define QUAR_BYTES     ((size_t) 4 << 20)
+#define QUAR_LINK      0x5155415221ULL            /* "QUAR!": for list_sum, in place of a link */
+#define FILL_STEP      ((size_t) 64)              /* bytes all_fill looks at without a way out */
 #define F_MASK         ((size_t) 15)
 #define MAX_LISTS      128
 #define HDR_MIN        32                 /* header bytes (>= alignment) */
@@ -241,6 +299,12 @@ typedef struct zone {
     uint64_t        mapped, inuse_bytes, inuse_blocks, gets, frees;
     uint64_t        secret;           /* key for header/trailer checks  */
     uint64_t        bad_tags;         /* damaged blocks detected        */
+    unsigned char   ffill;            /* what freed memory is filled with */
+    char           *quar[QUAR_SLOTS]; /* the blocks that wait, a ring    */
+    size_t          qsz[QUAR_SLOTS];  /* ... and the size of each        */
+    unsigned int    qhead, qn;        /* the oldest, and how many        */
+    size_t          qbytes;           /* their sizes together            */
+    uint64_t        qlost;            /* found damaged: never handed out */
     char           *last_bad;
     int             check;            /* CHK_FULL / CHK_ABORT           */
     size_t          ctl_len;
@@ -1059,7 +1123,11 @@ static int tags_bad(const zone *z, const char *b)
 * Description: Damage is counted and remembered, never repaired: a repaired
 *              block would hide the bug. CHK_ABORT (VRT_VM_CHECK=abort) stops
 *              at the moment of detection, so the core dump shows the call that
-*              found it.
+*              found it. kind says what was found damaged at block b: 1 its
+*              header (or the structure around it), 2 its trailer, 3 its
+*              memory, which was free and no longer holds the zone's fill -
+*              reported here only when LIB$VERIFY_VM_ZONE found it; where the
+*              allocator finds it, the process ends (freed_written).
 *
 * Parameters:
 *
@@ -1076,6 +1144,7 @@ static int tags_bad(const zone *z, const char *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the message built in a line of VMSRT's own, not by fprintf
+*   2026-12-29  Bruli       Claude       Kind 3: freed memory that no longer holds its fill
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -1091,12 +1160,80 @@ static void report_bad(zone *z, const char *b, int kind)
         l.n = 0;
         vrt$$line_text(&l, "%VRT-F-BADTAGVAL, zone \"");
         vrt$$line_text(&l, z->name);
-        vrt$$line_text(&l, kind == 2 ? "\": trailer of block " : "\": header of block ");
+        vrt$$line_text(&l, kind == 2 ? "\": trailer of block "
+                           : kind == 3 ? "\": freed memory of block " : "\": header of block ");
         vrt$$line_num(&l, (uint64_t) (uintptr_t) (b + z->hdr), 16);
         vrt$$line_text(&l, " damaged");
         vrt$$line_write(&l, 2);
         abort();
     }
+}
+
+/*
+* Function: freed_written
+*
+* Description: Ends the process: memory of zone z that was given back no longer
+*              holds the zone's fill (z->mtx held). The n bytes at p are the
+*              ones that were looked at, in the block at b; the report names
+*              the first of them that differs and the block, by their
+*              addresses, and the routine of the library in whose course it was
+*              found.
+*
+*              Why the process ends, where a damaged tag is answered with a
+*              status: a byte changed in memory that was given back was written
+*              through a pointer that outlived its block. That is an error of
+*              the program and not of its data, and nothing the caller of this
+*              routine could do with a status would be right
+*              - what else that pointer has reached, in memory that had a new
+*              owner by then, nobody knows. It is the same fault as a write
+*              into a guard page, found a little later, and it ends the same
+*              way: a report, the call stack, the end of the process, so that
+*              the fault is found and fixed. (LIB$VERIFY_VM_ZONE alone, the
+*              routine a program asks, answers it with a status:
+*              verify_locked.)
+*
+*              The zone's lock is released before the report is made: a handler
+*              of the program writes it (VRT$SET_FATAL_HANDLER), and one that
+*              allocates must not wait for this thread, which never comes back.
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       routine    char *    const           IN
+*       z          zone *    -               IN/OUT
+*       b          char *    const           IN
+*       p          char *    const           IN
+*       n          size_t    -               IN
+*
+* Side effects: Through vrt$$fatal: changes g_fatal_entered; writes files,
+*               pipes or devices; may end the process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-30  Bruli       Claude       New: a write into freed memory is a program error and ends the process
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+VRT$NORETURN static void freed_written(const char *routine, zone *z, const char *b,
+                                       const char *p, size_t n)
+{
+    vrt$$line l;
+    char why[sizeof l.b + 1];                          /* the line as a string: it always fits */
+    size_t i = 0;
+    while (i != n && (unsigned char) p[i] == z->ffill) i++;
+    l.n = 0;
+    vrt$$line_text(&l, "zone \"");
+    vrt$$line_text(&l, z->name);
+    vrt$$line_text(&l, "\": freed memory was written to at ");
+    vrt$$line_num(&l, (uint64_t) (uintptr_t) (p + i), 16);
+    vrt$$line_text(&l, ", in the freed block at ");
+    vrt$$line_num(&l, (uint64_t) (uintptr_t) (b + z->hdr), 16);
+    vrt$$line_text(&l, " - a pointer was used after its block was given back");
+    (void) vrt$$line_put(&l, why, sizeof why);
+    vrt$$mutex_unlock(&z->mtx);
+    vrt$$fatal(routine, LIB$_BADTAGVAL, why, NULL, 0);
 }
 
 /*
@@ -1274,6 +1411,7 @@ static size_t block_size_for(zone *z, uint64_t nbytes)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       The area's one free block made by make_free, with its keyed sum
+*   2026-12-29  Bruli       Claude       The free memory of a new area holds the zone's fill (user pages, LIB$M_VM_FREE_FILL1)
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -1316,6 +1454,11 @@ static area *area_new(zone *z, size_t need)
     /* the sentinel at the end looks allocated: free() never merges past
      * the end of the area, and the verifier knows where the walk ends   */
     set_hdr(z, a->end, F_CINUSE);                     /* sentinel        */
+    /* Free memory holds the zone's fill, and it is looked at before a
+     * block is handed out (all_fill). Memory fresh from the system is 0,
+     * the fill of most zones; pages from the caller's own routine may hold
+     * anything, and a zone with LIB$M_VM_FREE_FILL1 wants 0xFF. */
+    if (user || z->ffill != 0) vrt$$fill(a->first, z->ffill, bsz);
     make_free(z, a->first, bsz, F_PINUSE);
     a->next = z->areas;
     z->areas = a;
@@ -1644,6 +1787,10 @@ static unsigned int neighbours_ok(zone *z, char *b)
     return SS$_NORMAL;
 }
 
+/* defined behind release_block, which they need */
+static unsigned int quar_drain(zone *z, int listed, const char *routine);
+static int all_fill(const char *p, size_t n, unsigned char c);
+
 /*
 * Function: ff_alloc
 *
@@ -1660,7 +1807,14 @@ static unsigned int neighbours_ok(zone *z, char *b)
 *              taken out of the list (neighbours_ok). Damage ends the walk and
 *              is reported; NULL is returned with errno EFAULT, which
 *              get_common answers with LIB$_BADTAGVAL. The list is then as it
-*              was.
+*              was. The memory that is handed out must still hold the zone's
+*              fill (all_fill): a byte that changed is a program error and ends
+*              the process (freed_written).
+*
+*              If no block fits and the zone gets no new area, the blocks that
+*              wait in the quarantine are let go and the list is walked again
+*              (quar_drain); NULL without errno EFAULT says the zone has no
+*              memory.
 *
 * Parameters:
 *
@@ -1668,8 +1822,9 @@ static unsigned int neighbours_ok(zone *z, char *b)
 *       z          zone *    -               IN/OUT
 *       bs         size_t    -               IN
 *
-* Side effects: Through neighbours_ok, report_bad: writes files, pipes or
-*               devices; may end the process.
+* Side effects: Through freed_written, neighbours_ok, quar_drain, report_bad:
+*               changes g_fatal_entered; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
@@ -1679,6 +1834,9 @@ static unsigned int neighbours_ok(zone *z, char *b)
 *   2026-12-28  Bruli       Claude       The block that fits examined with its neighbours before it is taken
 *   2026-12-28  Bruli       Claude       The rest of a split block made by make_free; a taken block loses its sum
 *   2026-12-28  Bruli       Claude       A next link of 0 is taken from the last node the zone counts only: a list cut short is found
+*   2026-12-29  Bruli       Claude       Memory is handed out only if it still holds the fill it got when it was freed
+*   2026-12-29  Bruli       Claude       A zone that can get no area lets the quarantine go before it has no memory
+*   2026-12-30  Bruli       Claude       Freed memory that was written to ends the process; it was LIB$_BADTAGVAL
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -1689,7 +1847,7 @@ static char *ff_alloc(zone *z, size_t bs)
         fblk *f;
         uint64_t seen = 0;                             /* nodes of this walk */
         for (f = z->free_head; f; f = f->next) {
-            size_t fs, pin;
+            size_t fs, pin, take;
             char *b = (char *) f;
             seen++;
             /* The node, before its size is believed and its links are
@@ -1715,6 +1873,16 @@ static char *ff_alloc(zone *z, size_t bs)
                 errno = EFAULT;
                 return NULL;
             }
+            /* And the memory itself, as far as it is handed out: it holds
+             * the fill it got when it was freed (or came with from the
+             * system). A byte that differs was written through a pointer
+             * to memory already given back: a program error, which ends
+             * the process here (freed_written).
+             * If the whole block is taken, its last bytes are its sum and
+             * its size, which are looked at by fnode_ok. */
+            take = fs - bs >= z->minblk ? bs : fs - FTAIL;
+            if (!all_fill(b + z->hdr, take - z->hdr, z->ffill))
+                freed_written("LIB$GET_VM", z, b, b + z->hdr, take - z->hdr);
             unlink_free(z, b);
             if (fs - bs >= z->minblk) {
                 /* the rest gets its sum where the whole block had its own */
@@ -1723,15 +1891,29 @@ static char *ff_alloc(zone *z, size_t bs)
             } else {
                 /* the sum goes with the free block it stood for: left
                  * behind, it would vouch for a header that was written
-                 * back to "free" */
-                FSUM(b, fs) = 0;
+                 * back to "free". It and the size behind it get the fill:
+                 * the caller is handed nothing of the list's. */
+                vrt$$fill(b + fs - FTAIL, z->ffill, FTAIL);
                 set_hdr(z, b, fs | pin | F_CINUSE);
                 HEAD(b + fs) |= F_PINUSE;
             }
             return b;
         }
-        if ((z->flags & LIB$M_VM_NO_EXTEND) && z->areas) return NULL;
-        if (!area_new(z, bs)) return NULL;
+        /* Nothing fits. The zone gets another area if it may and can. If
+         * not, the blocks that wait in the quarantine are let go, straight
+         * to this list, and the walk begins again; only a zone that has
+         * none waiting either has no memory. (The other order would spare
+         * memory and give the quarantine up at every tight moment.) */
+        if (!((z->flags & LIB$M_VM_NO_EXTEND) && z->areas) && area_new(z, bs)) {
+            /* a new area: its one block is in the list */
+        } else if (z->qn != 0) {
+            /* a block whose header was found damaged stays out of the
+             * list, reported and counted (quar_out); the request is served
+             * from the rest */
+            (void) quar_drain(z, 0, "LIB$GET_VM");
+        } else {
+            return NULL;
+        }
     }
 }
 
@@ -1742,7 +1924,11 @@ static char *ff_alloc(zone *z, size_t bs)
 *              never adjacent. The verifier relies on this invariant (two
 *              adjacent free blocks mean damage). The caller has examined both
 *              neighbours (neighbours_ok): what is merged with here is taken
-*              out of the free list by its links.
+*              out of the free list by its links. The headers, the sum and the
+*              size that come to lie inside the merged block get the zone's
+*              fill: between its header and its sum a free block holds nothing
+*              else, which is what a block is held against before it is handed
+*              out (all_fill).
 *
 * Parameters:
 *
@@ -1757,6 +1943,7 @@ static char *ff_alloc(zone *z, size_t bs)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       The merged block made by make_free; the sum of a block merged in front ends
+*   2026-12-29  Bruli       Claude       What comes to lie inside a merged block gets the fill: headers, sum and size
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -1770,6 +1957,9 @@ static void ff_free(zone *z, char *b)
     if (!(HEAD(n) & F_CINUSE)) {                       /* merge next     */
         unlink_free(z, n);
         sz += BSIZE(n);
+        /* its header comes to lie inside the merged block, and the inside
+         * of a free block holds the fill and nothing else (all_fill) */
+        vrt$$fill(n, z->ffill, sizeof(fblk));
     }
     if (!pin) {                                        /* merge previous */
         size_t psz = *(size_t *) (b - sizeof(size_t));
@@ -1777,8 +1967,11 @@ static void ff_free(zone *z, char *b)
         unlink_free(z, p);
         /* its sum would lie in the middle of the merged block and vouch
          * for a header at p that was written back to the old size (the sum
-         * of a block merged from behind lies where the new one goes) */
-        FSUM(p, psz) = 0;
+         * of a block merged from behind lies where the new one goes). The
+         * sum, the size behind it and the header of b are inside the
+         * merged block now: they get the fill, like the rest of it. */
+        vrt$$fill(b - FTAIL, z->ffill, FTAIL);
+        vrt$$fill(b, z->ffill, sizeof(fblk));
         sz += psz;
         pin = HEAD(p) & F_PINUSE;
         b = p;
@@ -1870,6 +2063,7 @@ static lalist *la_find(zone *z, size_t bs, int create)
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: a parked block examined in one place, with its size and keyed sum
+*   2026-12-30  Bruli       Claude       A block that waits in the quarantine is no entry of a lookaside list
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -1887,7 +2081,7 @@ static int la_ok(zone *z, const lalist *l, const char *b)
     if (ok) {
         bs = h->head & ~F_MASK;
         ok = h->magic == BLK_MAGIC && h->zone == z->id &&
-             (h->head & (F_CINUSE | F_LOOKASIDE)) == (F_CINUSE | F_LOOKASIDE) &&
+             (h->head & (F_CINUSE | F_LOOKASIDE | F_QUAR)) == (F_CINUSE | F_LOOKASIDE) &&
              bs >= l->bsize && !(bs & (z->align - 1)) && bs <= (size_t) (a->end - b) &&
              h->hcheck == list_sum(z, b, (uint64_t) (uintptr_t) *(char *const *) (b + 16));
     }
@@ -2058,6 +2252,7 @@ static void desc_text(const struct dsc$descriptor *d, char *out, size_t n)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: ZONE_<id> built without snprintf; VRT_VM_CHECK by env_value
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: the zone's key on macOS and iOS (arc4random_buf)
 *   2026-12-28  Bruli       Claude       The smallest block holds a free block's keyed sum beside its footer
+*   2026-12-29  Bruli       Claude       The fill of freed memory is set for every zone: 0xFF with LIB$M_VM_FREE_FILL1, else 0
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2150,6 +2345,12 @@ unsigned int lib$create_vm_zone(unsigned int *zone_id,
     z->alg = alg;
     z->alg_arg = arg;
     z->flags = fl;
+    /* Freed memory is filled in every zone, whatever its flags (free_common
+     * says why): with 0xFF if the caller asked for LIB$M_VM_FREE_FILL1,
+     * with 0 otherwise. 0 is what memory fresh from the system holds, so
+     * all the free memory of a zone has one value without a page of a new
+     * area being touched. */
+    z->ffill = (fl & LIB$M_VM_FREE_FILL1) ? 0xFF : 0;
     z->align = align;
     z->hdr = align > HDR_MIN ? align : HDR_MIN;
     z->minblk = VRT$ALIGN_UP(z->hdr + TRAILER_LEN, align);
@@ -2227,6 +2428,7 @@ unsigned int lib$create_vm_zone(unsigned int *zone_id,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       The count of the free list's nodes is cleared with the list
+*   2026-12-29  Bruli       Claude       The quarantine is cleared with the areas its blocks lay in
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2250,13 +2452,25 @@ static void zone_clear(zone *z)
         z->nla = 0;
     }
     z->mapped = z->inuse_bytes = z->inuse_blocks = 0;
+    /* the blocks that waited went with their areas */
+    vrt$$fill(z->quar, 0, sizeof z->quar);
+    vrt$$fill(z->qsz, 0, sizeof z->qsz);
+    z->qhead = z->qn = 0;
+    z->qbytes = 0;
+    z->qlost = 0;
 }
 
 /*
 * Function: lib$delete_vm_zone
 *
 * Description: The zone leaves the registry first, so no new call can find it;
-*              then its areas are released under its own mutex.
+*              then its areas are released under its own mutex. The blocks that
+*              wait in the quarantine are examined before that (quar_drain):
+*              one that was written to after it was given back ends the
+*              process, and LIB$_BADTAGVAL says one of them has a damaged
+*              header or lies next to damage - the zone is deleted all the
+*              same. Else SS$_NORMAL, or LIB$_BADZONE for no zone, the default
+*              zone or an unknown id.
 *
 * Parameters:
 *
@@ -2264,13 +2478,17 @@ static void zone_clear(zone *z)
 *       zone_id    unsigned int *  const           IN
 *
 * Side effects: Changes g_reg and g_zones.
-*               Through zone_get: changes g_default_once.
+*               Through quar_drain, zone_get: changes g_default_once and
+*               g_fatal_entered; writes files, pipes or devices; may end the
+*               process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-08  Bruli       Claude       Unmaps the control block's guard page too
+*   2026-12-30  Bruli       Claude       The blocks that wait in the quarantine are examined before the zone goes
+*   2026-12-30  Bruli       Claude       A waiting block that was written to ends the process; it was LIB$_BADTAGVAL
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2286,11 +2504,16 @@ unsigned int lib$delete_vm_zone(const unsigned int *zone_id)
     g_zones[z->id] = NULL;
     vrt$$mutex_unlock(&g_reg);
     vrt$$mutex_lock(&z->mtx);
+    /* the blocks that wait are looked at a last time: what was written
+     * into one of them after its free would otherwise go with the zone,
+     * never found (it ends the process: quar_out). The zone is deleted
+     * whatever the status. */
+    st = quar_drain(z, 1, "LIB$DELETE_VM_ZONE");
     zone_clear(z);
     vrt$$mutex_unlock(&z->mtx);
     vrt$$mutex_destroy(&z->mtx);
     nx_unmap(z, z->ctl_len + pagesize());              /* + guard */
-    return SS$_NORMAL;
+    return st;
 }
 
 /*
@@ -2298,19 +2521,28 @@ unsigned int lib$delete_vm_zone(const unsigned int *zone_id)
 *
 * Description: LIB$RESET_VM_ZONE: frees every block of the zone at once and
 *              gives its areas back; a zone with an initial size gets a fresh
-*              initial area. SS$_NORMAL, or the status for an unknown zone id.
+*              initial area. The blocks that wait in the quarantine are
+*              examined before that (quar_drain): one that was written to after
+*              it was given back ends the process, and LIB$_BADTAGVAL says one
+*              of them has a damaged header or lies next to damage - the zone
+*              is reset all the same. Else SS$_NORMAL, or the status for an
+*              unknown zone id.
 *
 * Parameters:
 *
 *       Parameter  Datatype        const/volatile  Input/Output/Both
 *       zone_id    unsigned int *  const           IN
 *
-* Side effects: Through zone_get: changes g_default_once and g_reg.
+* Side effects: Through quar_drain, zone_get: changes g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
+*   2026-12-30  Bruli       Claude       The blocks that wait in the quarantine are examined before the zone is reset
+*   2026-12-30  Bruli       Claude       A waiting block that was written to ends the process; it was LIB$_BADTAGVAL
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2321,16 +2553,18 @@ unsigned int lib$reset_vm_zone(const unsigned int *zone_id)
     zone *z = zone_get(zone_id, &st);
     if (!z) return st;
     vrt$$mutex_lock(&z->mtx);
+    /* as LIB$DELETE_VM_ZONE: a last look at the blocks that wait */
+    st = quar_drain(z, 1, "LIB$RESET_VM_ZONE");
     zone_clear(z);
     if (z->initial) area_new(z, z->initial > z->hdr * 4 ? z->initial - z->hdr * 4 : z->hdr);
     vrt$$mutex_unlock(&z->mtx);
-    return SS$_NORMAL;
+    return st;
 }
 
 /* ================================================================== */
 /* allocation                                                         */
 /* ================================================================== */
-static unsigned int verify_locked(zone *z);
+static unsigned int verify_locked(zone *z, const char *found_by);
 
 /*
  * The lookaside link is stored in the header (offset 16, the nbytes slot,
@@ -2379,6 +2613,305 @@ static void release_block(zone *z, char *b)
 }
 
 /*
+* Function: all_fill
+*
+* Description: 1 if each of the n bytes at p is c, 0 if one of them is not:
+*              whether memory that was given back still holds the fill it got
+*              then. Every block is passed through here when it leaves the
+*              quarantine and again when it is handed out, so the loop is
+*              written for the compiler: FILL_STEP bytes at a time, each byte
+*              compared and the differences gathered in one byte, with no way
+*              out in the middle of a step - a loop of a fixed number of
+*              passes, which GCC and clang turn into a few wide compares on
+*              x86-64 and on arm64. A loop that leaves at the first byte that
+*              differs is one they have to run byte by byte. Bytes are read,
+*              never words: nothing is assumed about where the memory begins.
+*
+* Parameters:
+*
+*       Parameter  Datatype       const/volatile  Input/Output/Both
+*       p          char *         const           IN
+*       n          size_t         -               IN
+*       c          unsigned char  -               IN
+*
+* Side effects: None.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New: freed memory is held against its fill
+*   2026-12-30  Bruli       Claude       In steps of FILL_STEP bytes with no way out inside a step, for the compiler to widen
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static int all_fill(const char *p, size_t n, unsigned char c)
+{
+    unsigned char diff = 0;                            /* the bits in which a byte was not c */
+    size_t i = 0, k;
+    for (; n - i >= FILL_STEP && diff == 0; i += FILL_STEP)
+        for (k = 0; k != FILL_STEP; k++) diff |= (unsigned char) ((unsigned char) p[i + k] ^ c);
+    for (; i != n; i++) diff |= (unsigned char) ((unsigned char) p[i] ^ c);
+    return diff == 0;
+}
+
+/*
+* Function: quar_ok
+*
+* Description: 1 if b is a block of zone z that waits in the quarantine with
+*              the size bs noted for it: aligned and inside an area, its header
+*              a block's of this zone with the three flags of a waiting block
+*              and that size, and the keyed sum of address, size and flags that
+*              quar_in gave it (list_sum) - so a header written over from the
+*              block in front is not believed. The memory behind the header is
+*              not looked at here (all_fill).
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       z          zone *    -               IN/OUT
+*       b          char *    const           IN
+*       bs         size_t    -               IN
+*
+* Side effects: None.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New (the quarantine)
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static int quar_ok(zone *z, const char *b, size_t bs)
+{
+    const blkhdr *h = (const blkhdr *) b;
+    const area *a = NULL;
+    int ok = b != NULL && !((uintptr_t) b & (z->align - 1));
+    if (ok) {
+        a = area_of(z, b);
+        ok = a != NULL;
+    }
+    if (ok) {
+        ok = h->magic == BLK_MAGIC && h->zone == z->id &&
+             (h->head & (F_CINUSE | F_LOOKASIDE | F_QUAR)) == (F_CINUSE | F_LOOKASIDE | F_QUAR) &&
+             (h->head & ~F_MASK) == bs && bs >= z->minblk && !(bs & (z->align - 1)) &&
+             bs <= (size_t) (a->end - b) && h->hcheck == list_sum(z, b, QUAR_LINK);
+    }
+    return ok;
+}
+
+/*
+* Function: quar_out
+*
+* Description: The oldest block of zone z's quarantine leaves it (z->mtx held,
+*              at least one block waits). It is examined first: its header
+*              (quar_ok), its memory, which must still hold the fill it got
+*              when it was freed (all_fill), and the blocks at its two ends
+*              (neighbours_ok). A block that passes goes back to the zone's
+*              lists - with listed 0 straight to the free list, for a zone that
+*              is short of memory (ff_alloc). A block whose memory was written
+*              to after it was given back ends the process, with a report that
+*              names routine (freed_written). One whose header does not pass,
+*              or which lies next to damage, is reported, counted (qlost) and
+*              never handed out again, and the status is LIB$_BADTAGVAL.
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       z          zone *    -               IN/OUT
+*       listed     int       -               IN
+*       routine    char *    const           IN
+*
+* Side effects: Through freed_written, neighbours_ok, report_bad: changes
+*               g_fatal_entered; writes files, pipes or devices; may end the
+*               process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New (the quarantine)
+*   2026-12-30  Bruli       Claude       A block that was written to ends the process (routine: who is named in the report)
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static unsigned int quar_out(zone *z, int listed, const char *routine)
+{
+    const unsigned int slot = z->qhead;
+    char *b = z->quar[slot];
+    const size_t bs = z->qsz[slot];
+    unsigned int st = SS$_NORMAL;
+
+    z->quar[slot] = NULL;
+    z->qsz[slot] = 0;
+    z->qhead = (slot + 1) % QUAR_SLOTS;
+    z->qn--;
+    z->qbytes -= bs;
+    if (!quar_ok(z, b, bs)) {
+        report_bad(z, b, 1);
+        st = LIB$_BADTAGVAL;
+    } else if (!all_fill(b + z->hdr, bs - z->hdr, z->ffill)) {
+        /* counted first: until the process has ended the zone is what its
+         * verifier expects, for a thread that looks in the meantime */
+        z->qlost++;
+        freed_written(routine, z, b, b + z->hdr, bs - z->hdr);
+    } else {
+        st = neighbours_ok(z, b);
+    }
+    if (VRT$OK(st)) {
+        HEAD(b) &= ~(F_LOOKASIDE | F_QUAR);
+        ((blkhdr *) b)->hcheck = 0;
+        if (listed) release_block(z, b);
+        else ff_free(z, b);
+    } else {
+        z->qlost++;
+    }
+    return st;
+}
+
+/*
+* Function: quar_drain
+*
+* Description: Every block of zone z's quarantine leaves it (quar_out; z->mtx
+*              held). SS$_NORMAL, or LIB$_BADTAGVAL if the header of one of
+*              them was found damaged - the others leave all the same. routine
+*              is the routine of the library that is named if the process ends
+*              for a block that was written to.
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       z          zone *    -               IN/OUT
+*       listed     int       -               IN
+*       routine    char *    const           IN
+*
+* Side effects: Through quar_out: changes g_fatal_entered; writes files, pipes
+*               or devices; may end the process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New (the quarantine)
+*   2026-12-30  Bruli       Claude       Takes the name of the routine for the report of a block that was written to
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static unsigned int quar_drain(zone *z, int listed, const char *routine)
+{
+    unsigned int st = SS$_NORMAL;
+    while (z->qn != 0) {
+        const unsigned int one = quar_out(z, listed, routine);
+        if (!VRT$OK(one)) st = one;
+    }
+    return st;
+}
+
+/*
+* Function: quar_in
+*
+* Description: The block at b, just given back and filled, enters zone z's
+*              quarantine (z->mtx held): it is marked (F_QUAR, with the flags
+*              of a parked block), gets the keyed sum of its address, size and
+*              flags, and is noted with its size in the control block. Then the
+*              oldest blocks leave while the quarantine holds more than it may
+*              (QUAR_SLOTS, QUAR_BYTES); the status is theirs (quar_out). A
+*              block larger than QUAR_BYTES does not enter: it goes to the
+*              zone's lists at once, and the blocks that wait stay.
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       z          zone *    -               IN/OUT
+*       b          char *    -               IN/OUT
+*       routine    char *    const           IN
+*
+* Side effects: Through quar_out: changes g_fatal_entered; writes files, pipes
+*               or devices; may end the process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New (the quarantine)
+*   2026-12-30  Bruli       Claude       A block larger than QUAR_BYTES does not enter, and pushes no other out
+*   2026-12-30  Bruli       Claude       Takes the name of the routine for the report of a block that was written to
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static unsigned int quar_in(zone *z, char *b, const char *routine)
+{
+    const size_t bs = BSIZE(b);
+    unsigned int st = SS$_NORMAL;
+
+    if (bs > QUAR_BYTES) {
+        /* larger than all the quarantine may hold: it cannot wait, and
+         * every block that waits would have to leave to make room for it
+         * - one free of a large block, and the wait of all the others
+         * was over. It goes to the lists (the caller has examined its
+         * neighbours and filled it); the others stay. */
+        release_block(z, b);
+    } else {
+        /* at most QUAR_SLOTS - 1 blocks stay, so the slot of the next
+         * block that comes is free */
+        const unsigned int slot = (z->qhead + z->qn) % QUAR_SLOTS;
+        HEAD(b) |= F_LOOKASIDE | F_QUAR;
+        ((blkhdr *) b)->hcheck = list_sum(z, b, QUAR_LINK);
+        z->quar[slot] = b;
+        z->qsz[slot] = bs;
+        z->qn++;
+        z->qbytes += bs;
+        /* this block alone is within both limits, so it stays */
+        while (z->qn == QUAR_SLOTS || z->qbytes > QUAR_BYTES) {
+            const unsigned int one = quar_out(z, 1, routine);
+            if (!VRT$OK(one)) st = one;
+        }
+    }
+    return st;
+}
+
+/*
+* Function: vrt$$zone_flush
+*
+* Description: Lets every block of the quarantine of the zone *zone_id (NULL:
+*              the default zone) go back to the zone's lists, examined as
+*              always (quar_drain). For the tests, which have to bring a freed
+*              block onto a list to damage the list on purpose; no routine of
+*              the library calls it and it is not exported. SS$_NORMAL,
+*              LIB$_BADZONE, or LIB$_BADTAGVAL for a block whose header was
+*              found damaged; one that was written to ends the process.
+*
+* Parameters:
+*
+*       Parameter  Datatype        const/volatile  Input/Output/Both
+*       zone_id    unsigned int *  const           IN
+*
+* Side effects: Through quar_drain, zone_get: changes g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New (the quarantine)
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+unsigned int vrt$$zone_flush(const unsigned int *zone_id)
+{
+    unsigned int st = SS$_NORMAL;
+    zone *z = zone_get(zone_id, &st);
+    if (z) {
+        vrt$$mutex_lock(&z->mtx);
+        st = quar_drain(z, 1, "vrt$$zone_flush");
+        vrt$$mutex_unlock(&z->mtx);
+    }
+    return st;
+}
+
+/*
 * Function: get_common
 *
 * Description: The common part of LIB$GET_VM and LIB$GET_VM_64: a block of
@@ -2391,9 +2924,12 @@ static void release_block(zone *z, char *b)
 *              trailer. Whichever list it comes from, the entry and the blocks
 *              at its two ends are examined before it is taken (la_ok,
 *              fnode_ok, neighbours_ok): damage is answered with
-*              LIB$_BADTAGVAL, and the lists are then as they were. SS$_NORMAL
-*              or the failure status (LIB$_BADBLOSIZ, LIB$_BADTAGVAL,
-*              LIB$_PAGLIMEXC, LIB$_INSVIRMEM, the verification's).
+*              LIB$_BADTAGVAL, and the lists are then as they were. The memory
+*              that is handed out must still hold the fill it got when it was
+*              freed (all_fill); if it does not, it was written to after its
+*              free, and the process ends (freed_written). SS$_NORMAL or the
+*              failure status (LIB$_BADBLOSIZ, LIB$_BADTAGVAL, LIB$_PAGLIMEXC,
+*              LIB$_INSVIRMEM, the verification's).
 *
 * Parameters:
 *
@@ -2402,9 +2938,10 @@ static void release_block(zone *z, char *b)
 *       base       void *          -               IN/OUT
 *       zone_id    unsigned int *  const           IN
 *
-* Side effects: Through ff_alloc, neighbours_ok, report_bad, verify_locked,
-*               zone_get: changes g_default_once and g_reg; writes files, pipes
-*               or devices; may end the process.
+* Side effects: Through ff_alloc, freed_written, neighbours_ok, report_bad,
+*               verify_locked, zone_get: changes g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
@@ -2413,6 +2950,8 @@ static void release_block(zone *z, char *b)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.0: a damaged free list is LIB$_BADTAGVAL, not LIB$_INSVIRMEM
 *   2026-12-28  Bruli       Claude       A block is examined before it is taken, not put back after (ff_free merged)
 *   2026-12-28  Bruli       Claude       A parked block examined by la_ok: its zone, its size and its keyed sum too
+*   2026-12-29  Bruli       Claude       A parked block is handed out only if its memory still holds the fill
+*   2026-12-30  Bruli       Claude       Freed memory that was written to ends the process, also when the full check finds it
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2433,7 +2972,7 @@ static unsigned int get_common(uint64_t nbytes, void *base,
     if (z->alg == LIB$K_VM_FIXED && nbytes > (uint64_t) z->alg_arg)
         return LIB$_BADBLOSIZ;
     vrt$$mutex_lock(&z->mtx);
-    if ((z->check & CHK_FULL) && !VRT$OK(st = verify_locked(z))) {
+    if ((z->check & CHK_FULL) && !VRT$OK(st = verify_locked(z, "LIB$GET_VM"))) {
         vrt$$mutex_unlock(&z->mtx);
         return st;
     }
@@ -2453,6 +2992,10 @@ static unsigned int get_common(uint64_t nbytes, void *base,
         } else {
             st = neighbours_ok(z, b);
         }
+        /* and its memory holds the fill, as ff_alloc demands of a block of
+         * the free list - or the process ends, as there */
+        if (VRT$OK(st) && !all_fill(b + z->hdr, BSIZE(b) - z->hdr, z->ffill))
+            freed_written("LIB$GET_VM", z, b, b + z->hdr, BSIZE(b) - z->hdr);
         if (!VRT$OK(st)) {
             vrt$$mutex_unlock(&z->mtx);
             return st;
@@ -2540,30 +3083,43 @@ static unsigned int block_of(zone *z, const char *p, char **pb)
 *              block at base back to its zone. The block's header, trailer,
 *              zone and size are checked against nbytes and zone_id first - a
 *              block that does not match is refused, not freed - and with full
-*              checking the whole zone is verified. SS$_NORMAL, or
-*              LIB$_BADBLOADR, LIB$_BADBLOSIZ, LIB$_WRONUMARG or the
-*              verification's status.
+*              checking the whole zone is verified. given says whether the
+*              caller passed a size at all: without one the block is freed only
+*              in a zone made with LIB$M_VM_BOUNDARY_TAGS, as on OpenVMS, and
+*              refused with LIB$_WRONUMARG in every other. The block is then
+*              filled with the zone's free fill and enters the quarantine
+*              (quar_in); it is on no list of the zone until it leaves that.
+*              SS$_NORMAL, or LIB$_BADBLOADR, LIB$_BADBLOSIZ, LIB$_MEMALRFRE,
+*              LIB$_WRONUMARG or the verification's status for a block that was
+*              not freed; LIB$_BADTAGVAL if this block was freed and a block
+*              freed earlier, which left the quarantine now, was found with a
+*              damaged header or next to damage. If that block was written to
+*              after its free, the process ends (quar_out).
 *
 * Parameters:
 *
 *       Parameter  Datatype        const/volatile  Input/Output/Both
 *       nbytes     uint64_t        -               IN
+*       given      int             -               IN
 *       base       void *          const           IN
 *       zone_id    unsigned int *  const           IN
 *
-* Side effects: Through block_of, neighbours_ok, verify_locked, zone_get:
-*               changes g_default_once and g_reg; writes files, pipes or
-*               devices; may end the process.
+* Side effects: Through block_of, neighbours_ok, quar_in, verify_locked,
+*               zone_get: changes g_default_once, g_fatal_entered and g_reg;
+*               writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
+*   2026-12-29  Bruli       Claude       Freed memory is filled in every zone, and the block waits in the quarantine
+*   2026-12-30  Bruli       Claude       A free without a size only in a zone made with LIB$M_VM_BOUNDARY_TAGS; a size of 0 no longer skips the comparison
+*   2026-12-30  Bruli       Claude       A block leaving the quarantine that was written to ends the process, also when the full check finds it
 *
 * Copyright: (C) Bruli, 2026
 *
 */
-static unsigned int free_common(uint64_t nbytes, const void *base,
+static unsigned int free_common(uint64_t nbytes, int given, const void *base,
                                 const unsigned int *zone_id)
 {
     unsigned int st = SS$_NORMAL;
@@ -2573,8 +3129,19 @@ static unsigned int free_common(uint64_t nbytes, const void *base,
 
     if (!z) return st;
     if (!base) return LIB$_WRONUMARG;
+    /* The size is part of every free: it is what the caller believes the
+     * block to be, held against what the zone knows it is. OpenVMS lets it
+     * be left out in one case, a zone made with LIB$M_VM_BOUNDARY_TAGS
+     * (a note in the LIB$ manual, at LIB$FREE_VM), and so does this
+     * routine - for that zone and for no other, although every zone here
+     * has its tags: a free that is not held against a size is then one the
+     * zone's maker asked for, not one any caller can have by passing
+     * nothing. The default zone has no such flag, as on OpenVMS. (z->flags
+     * is set once, when the zone is made, and read here without the lock
+     * like the algorithm in get_common.) */
+    if (!given && !(z->flags & LIB$M_VM_BOUNDARY_TAGS)) return LIB$_WRONUMARG;
     vrt$$mutex_lock(&z->mtx);
-    if ((z->check & CHK_FULL) && !VRT$OK(st = verify_locked(z))) {
+    if ((z->check & CHK_FULL) && !VRT$OK(st = verify_locked(z, "LIB$FREE_VM"))) {
         vrt$$mutex_unlock(&z->mtx);
         return st;
     }
@@ -2584,26 +3151,35 @@ static unsigned int free_common(uint64_t nbytes, const void *base,
         return st;
     }
     /* as on OpenVMS, the size given to LIB$FREE_VM must be the size that was
-     * allocated; 0 (or no argument) skips the comparison for callers that do
-     * not know it */
-    if (nbytes && nbytes != ((blkhdr *) b)->nbytes) {
+     * allocated. A size of 0 does not come here (the callers answer it with
+     * LIB$_BADBLOSIZ, as OpenVMS does): it is no way around the comparison. */
+    if (given && nbytes != ((blkhdr *) b)->nbytes) {
         vrt$$mutex_unlock(&z->mtx);
         return LIB$_BADBLOSIZ;
     }
     bs = BSIZE(b);
-    /* the free fill covers the whole block including the old trailer, and the
-     * checksum is cleared: a freed block can never verify as allocated again,
-     * so use after free and double free are detected */
-    if (z->flags & LIB$M_VM_FREE_FILL0) vrt$$fill(b + z->hdr, 0, bs - z->hdr);
-    else if (z->flags & LIB$M_VM_FREE_FILL1) vrt$$fill(b + z->hdr, 0xFF, bs - z->hdr);
+    /* The free fill covers the whole block including the old trailer, and
+     * the checksum is cleared: a freed block can never verify as allocated
+     * again, so use after free and double free are detected. The fill is
+     * written in every zone, with or without LIB$M_VM_FREE_FILL0/1: what
+     * the block held is gone from memory - nothing of it is handed to the
+     * next owner or read through an old pointer - and it is the value a
+     * later look holds the memory against (quar_out, ff_alloc, the
+     * verification). It costs a pass over the block; safe comes before
+     * fast. */
+    vrt$$fill(b + z->hdr, z->ffill, bs - z->hdr);
     ((blkhdr *) b)->nbytes = 0;
     ((blkhdr *) b)->hcheck = 0;
     z->frees++;
     z->inuse_blocks--;
     z->inuse_bytes -= bs;
-    release_block(z, b);
+    /* not back to the lists yet: into the quarantine (F_QUAR). Its status
+     * is that of a block freed earlier which left the quarantine now and
+     * did not pass with its header or its neighbours; this block is given
+     * back either way. (A block that was written to ends the process.) */
+    st = quar_in(z, b, "LIB$FREE_VM");
     vrt$$mutex_unlock(&z->mtx);
-    return SS$_NORMAL;
+    return st;
 }
 
 /*
@@ -2761,8 +3337,8 @@ unsigned int vrt$$zcheck_len(unsigned int zone_id, const void *p, uint64_t n)
 *       base_address     void *          -               IN/OUT
 *       zone_id          unsigned int *  const           IN
 *
-* Side effects: Through get_common: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through get_common: changes g_default_once, g_fatal_entered and
+*               g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -2785,7 +3361,10 @@ unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
 *
 * Description: LIB$FREE_VM: gives the block whose address is stored at
 *              base_address back to the zone *zone_id; the size must be the one
-*              it was allocated with (see free_common).
+*              it was allocated with (see free_common). A size of 0 or less is
+*              LIB$_BADBLOSIZ, as on OpenVMS; no size at all (number_of_bytes
+*              NULL) is taken for a zone made with LIB$M_VM_BOUNDARY_TAGS only
+*              and is LIB$_WRONUMARG for any other.
 *
 * Parameters:
 *
@@ -2794,13 +3373,14 @@ unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
 *       base_address     void *          const           IN
 *       zone_id          unsigned int *  const           IN
 *
-* Side effects: Through free_common: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through free_common: changes g_default_once, g_fatal_entered
+*               and g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
+*   2026-12-30  Bruli       Claude       A size of 0 is LIB$_BADBLOSIZ; it was taken as "size not known" and freed the block unchecked
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2808,9 +3388,11 @@ unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
 unsigned int lib$free_vm(const int *number_of_bytes, const void *base_address,
                          const unsigned int *zone_id)
 {
-    if (number_of_bytes && *number_of_bytes < 0) return LIB$_BADBLOSIZ;
+    /* 0 is no size: the LIB$ manual wants a number above zero, and answers
+     * anything else with LIB$_BADBLOSIZ */
+    if (number_of_bytes && *number_of_bytes <= 0) return LIB$_BADBLOSIZ;
     return free_common(number_of_bytes ? (uint64_t) *number_of_bytes : 0,
-                       base_address, zone_id);
+                       number_of_bytes != NULL, base_address, zone_id);
 }
 
 /*
@@ -2825,8 +3407,8 @@ unsigned int lib$free_vm(const int *number_of_bytes, const void *base_address,
 *       base_address     void *          -               IN/OUT
 *       zone_id          unsigned int *  const           IN
 *
-* Side effects: Through get_common: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through get_common: changes g_default_once, g_fatal_entered and
+*               g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -2846,7 +3428,8 @@ unsigned int lib$get_vm_64(const uint64_t *number_of_bytes, void *base_address,
 /*
 * Function: lib$free_vm_64
 *
-* Description: LIB$FREE_VM_64: as LIB$FREE_VM, with a quadword size.
+* Description: LIB$FREE_VM_64: as LIB$FREE_VM, with a quadword size - also in
+*              what it answers a size of 0 and no size with.
 *
 * Parameters:
 *
@@ -2855,13 +3438,14 @@ unsigned int lib$get_vm_64(const uint64_t *number_of_bytes, void *base_address,
 *       base_address     void *          const           IN
 *       zone_id          unsigned int *  const           IN
 *
-* Side effects: Through free_common: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through free_common: changes g_default_once, g_fatal_entered
+*               and g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
+*   2026-12-30  Bruli       Claude       A size of 0 is LIB$_BADBLOSIZ, as for LIB$FREE_VM
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2870,8 +3454,9 @@ unsigned int lib$free_vm_64(const uint64_t *number_of_bytes,
                             const void *base_address,
                             const unsigned int *zone_id)
 {
-    return free_common(number_of_bytes ? *number_of_bytes : 0, base_address,
-                       zone_id);
+    if (number_of_bytes && *number_of_bytes == 0) return LIB$_BADBLOSIZ;
+    return free_common(number_of_bytes ? *number_of_bytes : 0,
+                       number_of_bytes != NULL, base_address, zone_id);
 }
 
 /* ================================================================== */
@@ -3002,23 +3587,33 @@ unsigned int lib$free_vm_page(const unsigned int *number_of_pagelets,
 *                block with the zone's keyed sum, linked both ways (fnode_ok);
 *                lookaside lists hold parked blocks of their size with their
 *                keyed sums (la_ok), counts match;
+*                the quarantine holds waiting blocks of the sizes noted for
+*                them with their keyed sums (quar_ok), and no other block of
+*                the zone is marked as waiting but those found damaged when
+*                they left;
 *                the number of allocated blocks matches the statistics.
 *              Broken structure returns LIB$_BADZONE (the zone cannot be
 *              trusted any more); intact structure with damaged tags returns
-*              LIB$_BADTAGVAL (some block was overrun). The list walks examine
-*              every entry before they read through it - its address first,
-*              then the entry (fnode_ok, la_ok) -, read the link to the next
-*              one only from an entry that passed, and stop after as many
-*              entries as the area walk found blocks, so a damaged link can
-*              neither fault nor loop.
+*              LIB$_BADTAGVAL (some block was overrun). Free, parked or waiting
+*              memory that no longer holds the zone's fill was written to after
+*              it was freed: with found_by - the routine in whose course the
+*              zone is verified, for VRT_VM_CHECK=full - the process ends
+*              (freed_written); without it, for LIB$VERIFY_VM_ZONE, it is
+*              reported and answered with LIB$_BADTAGVAL like a damaged tag.
+*              The list walks examine every entry before they read through it -
+*              its address first, then the entry (fnode_ok, la_ok) -, read the
+*              link to the next one only from an entry that passed, and stop
+*              after as many entries as the area walk found blocks, so a
+*              damaged link can neither fault nor loop.
 *
 * Parameters:
 *
 *       Parameter  Datatype  const/volatile  Input/Output/Both
 *       z          zone *    -               IN/OUT
+*       found_by   char *    const           IN
 *
-* Side effects: Through report_bad: writes files, pipes or devices; may end the
-*               process.
+* Side effects: Through freed_written, report_bad: changes g_fatal_entered;
+*               writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -3026,16 +3621,19 @@ unsigned int lib$free_vm_page(const unsigned int *number_of_pagelets,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.0: a link is read only from an entry that passed (fault at -O0)
 *   2026-12-28  Bruli       Claude       Free blocks are examined with their keyed sum, parked blocks by la_ok
+*   2026-12-29  Bruli       Claude       Free, parked and waiting blocks are held against the fill; the quarantine is examined
+*   2026-12-30  Bruli       Claude       found_by: freed memory that was written to ends the process, unless LIB$VERIFY_VM_ZONE asks
 *
 * Copyright: (C) Bruli, 2026
 *
 */
-static unsigned int verify_locked(zone *z)
+static unsigned int verify_locked(zone *z, const char *found_by)
 {
     unsigned int st = SS$_NORMAL, tag = SS$_NORMAL;
     area *a;
     fblk *f;
-    uint64_t nfree_walk = 0, nfree_list = 0, inuse = 0, nblocks = 0;
+    uint64_t nfree_walk = 0, nfree_list = 0, inuse = 0, nblocks = 0, nquar = 0;
+    unsigned int q;
     int i, k;
 
     for (a = z->areas; a && VRT$OK(st); a = a->next) {
@@ -3059,6 +3657,23 @@ static unsigned int verify_locked(zone *z)
                     report_bad(z, b, k);
                     tag = LIB$_BADTAGVAL;
                 }
+            }
+            /* Free memory holds the fill: a free block between its header
+             * and its sum, a parked one and one in the quarantine behind
+             * the header. A byte that differs was written after the free:
+             * a program error, which ends the process when the zone is
+             * verified in the course of an allocation or a free (found_by
+             * names that routine). Asked by LIB$VERIFY_VM_ZONE, the
+             * verifier answers it - it is the one place a program can ask
+             * about its zone and go on, as VRT$STR_CHECK is for a string. */
+            if (!inuse_b || (HEAD(b) & F_LOOKASIDE)) {
+                const size_t fn = sz - z->hdr - (inuse_b ? 0 : FTAIL);
+                if (!all_fill(b + z->hdr, fn, z->ffill)) {
+                    if (found_by) freed_written(found_by, z, b, b + z->hdr, fn);
+                    report_bad(z, b, 3);
+                    tag = LIB$_BADTAGVAL;
+                }
+                if (HEAD(b) & F_QUAR) nquar++;
             }
             if (!inuse_b) nfree_walk++;
             nblocks++;
@@ -3096,7 +3711,15 @@ static unsigned int verify_locked(zone *z)
         }
         if (n != z->la[i].count) st = LIB$_BADZONE;
     }
-    if (VRT$OK(st) && (nfree_walk != nfree_list || inuse != z->inuse_blocks))
+    /* The quarantine: every block noted in the control block is one (its
+     * header, with the size that was noted), and the zone has as many
+     * blocks marked F_QUAR as wait or were found damaged when they left. */
+    for (q = 0; q < z->qn && VRT$OK(st); q++) {
+        const unsigned int slot = (z->qhead + q) % QUAR_SLOTS;
+        if (!quar_ok(z, z->quar[slot], z->qsz[slot])) st = LIB$_BADZONE;
+    }
+    if (VRT$OK(st) &&
+        (nfree_walk != nfree_list || inuse != z->inuse_blocks || nquar != z->qn + z->qlost))
         st = LIB$_BADZONE;
     return VRT$OK(st) ? tag : st;
 }
@@ -3105,16 +3728,20 @@ static unsigned int verify_locked(zone *z)
 * Function: lib$verify_vm_zone
 *
 * Description: LIB$VERIFY_VM_ZONE: checks every block of the zone (headers,
-*              trailers, free lists) under the zone's lock. SS$_NORMAL, or the
-*              status of the first damage found or of an unknown zone id.
+*              trailers, free lists, the fill of freed memory) under the zone's
+*              lock. SS$_NORMAL, or the status of the first damage found or of
+*              an unknown zone id. This is the routine a program asks about its
+*              zone, so it answers also what ends the process elsewhere: freed
+*              memory that was written to is LIB$_BADTAGVAL here.
 *
 * Parameters:
 *
 *       Parameter  Datatype        const/volatile  Input/Output/Both
 *       zone_id    unsigned int *  const           IN
 *
-* Side effects: Through verify_locked, zone_get: changes g_default_once and
-*               g_reg; writes files, pipes or devices; may end the process.
+* Side effects: Through verify_locked, zone_get: changes g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
@@ -3130,7 +3757,9 @@ unsigned int lib$verify_vm_zone(const unsigned int *zone_id)
     zone *z = zone_get(zone_id, &st);
     if (!z) return st;
     vrt$$mutex_lock(&z->mtx);
-    st = verify_locked(z);
+    /* the routine that is asked: it answers, also what ends the process
+     * where the allocator comes across it by itself (no found_by) */
+    st = verify_locked(z, NULL);
     vrt$$mutex_unlock(&z->mtx);
     return st;
 }
@@ -3292,6 +3921,7 @@ static void show_out(lib$vm_action_rtn act, void *arg, vrt$$line *l, unsigned in
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the lines built without vsnprintf
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the action routine's failure status returned; it ends the listing
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.0: free-list entries examined (fnode_ok) before they are listed
+*   2026-12-30  Bruli       Claude       A line for the quarantine: the blocks that wait, and those found damaged when they left
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -3360,6 +3990,14 @@ unsigned int lib$show_vm_zone(const unsigned int *zone_id,
         vrt$$line_text(&l, " bytes, damaged blocks detected = ");
         vrt$$line_num(&l, z->bad_tags, 10);
         if (z->check & CHK_FULL) vrt$$line_text(&l, " (full check on every call)");
+        show_out(act, arg, &l, &st);
+        /*   Freed blocks waiting = 2 (512 bytes), found damaged when they left = 0 */
+        vrt$$line_text(&l, "  Freed blocks waiting = ");
+        vrt$$line_num(&l, z->qn, 10);
+        vrt$$line_text(&l, " (");
+        vrt$$line_num(&l, z->qbytes, 10);
+        vrt$$line_text(&l, " bytes), found damaged when they left = ");
+        vrt$$line_num(&l, z->qlost, 10);
         show_out(act, arg, &l, &st);
         /* the walk trusts a block size only after magic and bounds, so a
          * damaged zone is reported, never walked out of its area */
@@ -4094,8 +4732,8 @@ unsigned int vrt$$zstatus(void)
 *       n          size_t        -               IN
 *
 * Side effects: Changes t_zstatus.
-*               Through lib$get_vm_64: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+*               Through lib$get_vm_64: changes g_default_once, g_fatal_entered
+*               and g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -4119,7 +4757,9 @@ void *vrt$$zalloc(unsigned int zone_id, size_t n)
 * Function: vrt$$zfree
 *
 * Description: Gives the block p of n bytes (0 counts as 1, as vrt$$zalloc
-*              allocated it) back to zone zone_id; nothing for NULL.
+*              allocated it) back to zone zone_id; nothing for NULL. A block
+*              the zone does not take back - whatever LIB$FREE_VM_64 answers
+*              that is no success - is a program error and ends the process.
 *
 * Parameters:
 *
@@ -4129,13 +4769,15 @@ void *vrt$$zalloc(unsigned int zone_id, size_t n)
 *       n          size_t        -               IN
 *
 * Side effects: Can give the memory of p back (it is empty then).
-*               Through lib$free_vm_64: changes g_default_once and g_reg;
-*               writes files, pipes or devices; may end the process.
+*               Through lib$free_vm_64, vrt$$fatal: changes g_default_once,
+*               g_fatal_entered and g_reg; writes files, pipes or devices; may
+*               end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
+*   2026-12-30  Bruli       Claude       The status of LIB$FREE_VM_64 is no longer dropped: a failed free ends the process
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -4143,7 +4785,21 @@ void *vrt$$zalloc(unsigned int zone_id, size_t n)
 void vrt$$zfree(unsigned int zone_id, void *p, size_t n)
 {
     uint64_t nb = n ? n : 1;
-    if (p) lib$free_vm_64(&nb, &p, &zone_id);
+    if (p) {
+        /* The status was dropped once: a block that was not given back -
+         * another size than it was allocated with, a block given back
+         * before, damage at it or next to it - stayed allocated, and
+         * nobody heard of it; nor of damage the zone found at another
+         * block in the course of the call. Each of these is an error of
+         * the program (of VMSRT itself, or of whoever wrote over the
+         * zone), so it ends the process where it is found. */
+        const unsigned int st = lib$free_vm_64(&nb, &p, &zone_id);
+        if (!VRT$OK(st))
+            vrt$$fatal("vrt$$zfree", st,
+                       "a block VMSRT allocated for itself or for a dynamic string "
+                       "could not be given back",
+                       NULL, 0);
+    }
 }
 
 /*

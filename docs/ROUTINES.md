@@ -86,8 +86,9 @@ apart (`MOVC_NEAR`, 64 bytes), and the move that has to begin with the
 highest byte. `movc.c` records the measurements behind each limit next to
 it.
 
-The arm64 processor - Linux on arm64, a Mac with Apple silicon, an iPhone,
-an iPad - has no instruction that is a whole loop. There `block_move` and
+The arm64 processor - Linux on arm64, and Apple's M and A processors in a
+Mac with Apple silicon, an iPad and an iPhone, which are arm64 processors
+and get the same code - has no instruction that is a whole loop. There `block_move` and
 `block_fill` go in steps of 32 bytes: the loop is C, and a step is two
 instructions of inline assembler, again with no label and no jump. A move
 loads 32 bytes into two vector registers and stores them (`LDP`, `STP` of
@@ -238,7 +239,11 @@ A test jumps into zone memory and gets `SIGSEGV`, as it should.
   coalescing), `QUICK_FIT`, `FREQ_SIZES` and `FIXED` (lookaside lists on
   top).
 - **Flags:** `GET_FILL0/1`, `FREE_FILL0/1`, `NO_EXTEND`, page limit,
-  user-supplied `get_page`/`free_page`.
+  user-supplied `get_page`/`free_page`. `BOUNDARY_TAGS` adds nothing to a
+  block - every block of every zone has its tags - and says one thing:
+  `LIB$FREE_VM` may be called without a size in this zone. Freed memory is filled in every
+  zone, with or without a flag: `FREE_FILL1` chooses 0xFF, everything
+  else 0 (see [Freed memory](#freed-memory-the-fill-and-the-quarantine)).
 - **Sizes:** in pagelets (512 bytes), as on OpenVMS.
 - **No `malloc`:** zone control blocks and all internal structures (AST
   queue, lock table, dynamic strings) also live in named zones of their own
@@ -263,16 +268,26 @@ allocated:
 
 - **`LIB$FREE_VM`:** the block itself and its neighbours. A damaged block is
   *not* freed (`LIB$_BADTAGVAL`); a size that does not match is refused with
-  `LIB$_BADBLOSIZ`.
+  `LIB$_BADBLOSIZ`, a block that was already given back with
+  `LIB$_MEMALRFRE`. The size is the one the block was allocated with. A
+  size of 0 is `LIB$_BADBLOSIZ` too, as on OpenVMS (it was once taken as
+  "size not known" and freed the block without the comparison). No size
+  at all - `number_of_bytes` a null pointer - is taken only in a zone
+  made with `LIB$M_VM_BOUNDARY_TAGS`, where OpenVMS allows it; in every
+  other zone, the default zone among them, it is `LIB$_WRONUMARG`.
 - **`LIB$GET_VM`:** the neighbours of the block it hands out, before it
-  takes the block from its list.
-- **`LIB$VERIFY_VM_ZONE`:** every block (`LIB$_BADTAGVAL` or `LIB$_BADZONE`).
+  takes the block from its list, and the memory it hands out, which must
+  still hold the zone's free fill.
+- **`LIB$VERIFY_VM_ZONE`:** every block (`LIB$_BADTAGVAL` or `LIB$_BADZONE`),
+  and all memory that is not allocated against the free fill.
   Every entry of the free list and of the lookaside lists is examined
   before anything is read through it, and the length of the lists is
   bounded: a damaged entry gives `LIB$_BADZONE`, not a crash and not an
   endless loop.
 - **`LIB$SHOW_VM_ZONE`:** lists damaged blocks, and of the free list the
-  entries up to the first that does not pass.
+  entries up to the first that does not pass. Detail 1 has a line for the
+  quarantine: `Freed blocks waiting = 2 (512 bytes), found damaged when
+  they left = 0`.
 - **`VRT$VM_CHECK`:** checks a single block on request.
 - **STR$ routines:** check every dynamic string (CLASS_D) before reading,
   changing or freeing it; a damaged one ends the process with a report
@@ -287,7 +302,7 @@ An overrun by a single byte is detected (there is a test for it).
 
 ```
  Free block:   | size+flags | zone id | magic | next | previous | ... | keyed sum | size |
- Parked block: | size+flags | zone id | magic | link | keyed sum | the caller's bytes, as left |
+ Parked block: | size+flags | zone id | magic | link | keyed sum | free fill |
 ```
 
 A block that is not allocated has no checksum in its header. Where an
@@ -329,6 +344,84 @@ An entry that does not pass is damage: `LIB$_BADTAGVAL` from
 `LIB$VERIFY_VM_ZONE`. Nothing is read from or written to where its links
 point, and the lists stay as they were.
 
+### Freed memory: the fill and the quarantine
+
+Two things happen to every block that is given back, in every zone, and
+neither can be switched off (coding standard 16: safe before fast).
+
+**It is filled.** The whole block behind its header gets the zone's free
+fill: 0, or 0xFF in a zone made with `LIB$M_VM_FREE_FILL1`. Nothing of
+what it held is handed to the next owner or can be read through an old
+pointer, and all memory of a zone that is not allocated holds one known
+value. That value is looked at again:
+
+- when the block leaves the quarantine,
+- when memory of it is handed out by `LIB$GET_VM`,
+- by `LIB$VERIFY_VM_ZONE`, for all free memory of the zone,
+- by `LIB$DELETE_VM_ZONE` and `LIB$RESET_VM_ZONE`, for the blocks that
+  still wait.
+
+A byte that differs was written through a pointer to memory that had been
+given back - a use after free. That is an error of the program, not of
+its data, and no status would make the zone right again: what else the
+pointer reached, in memory that had a new owner by then, nobody knows. So
+the allocator does not answer it. Wherever it comes across it - in
+`LIB$GET_VM`, `LIB$FREE_VM`, `LIB$DELETE_VM_ZONE`, `LIB$RESET_VM_ZONE`,
+and in the full check of `VRT_VM_CHECK=full` - it writes a report and
+**ends the process**, like a write into a guard page (see
+[Program errors](#program-errors)):
+
+```
+%LIB-F-BADTAGVAL, bad tag value - LIB$FREE_VM: zone "NAME": freed memory was written to at 0x7F66ADEFB0C4, in the freed block at 0x7F66ADEFB060 - a pointer was used after its block was given back
+-VRT-I-FRAME, #0 ...
+```
+
+The first address is the first byte that changed, the second the address
+the block's owner had. The routine named is the one in whose course it
+was found, which is not the one that wrote. One routine answers instead:
+`LIB$VERIFY_VM_ZONE`, which a program calls to ask about its zone,
+returns `LIB$_BADTAGVAL` and goes on - as `VRT$STR_CHECK` does for a
+string.
+
+A waiting block whose *header* does not pass when it leaves the
+quarantine, or which lies next to damage, is a damaged tag like any
+other: it is reported, never goes back to the zone's lists, and the call
+returns `LIB$_BADTAGVAL` - `LIB$FREE_VM` after it has given its own block
+back, `LIB$DELETE_VM_ZONE` and `LIB$RESET_VM_ZONE` after they have
+deleted or reset the zone.
+
+**It waits.** A freed block does not go back to the free list or to a
+lookaside list at once. `malloc`, and `LIB$GET_VM` on OpenVMS, hand the
+block freed last to the next request of its size; an old pointer then
+points into another owner's data, a second free through it frees the
+other owner's block, and no check of the block can tell, for its header
+is valid. Here the block is marked and noted in the zone's control block
+- not in the block, where a write into freed memory would reach the note
+- and stays there until 255 further blocks of the zone were freed, or the
+blocks that wait are more than 4 MB together. (A single block of more
+than 4 MB does not wait; its memory is held against the fill when it is
+handed out, like all other.) While it waits:
+
+- a second `LIB$FREE_VM` of it is `LIB$_MEMALRFRE`,
+- `STR$` ends the process for a dynamic string whose block it is (a
+  copy of a descriptor that was freed), with `%LIB-F-MEMALRFRE, memory
+  already free - STR$APPEND: a dynamic string whose block was already
+  given back`,
+- no request gets it,
+- what is written into it is found, and ends the process, as above.
+
+A zone that can get no more memory - `LIB$M_VM_NO_EXTEND`, a page limit,
+or none left in the system - lets the waiting blocks go before it answers
+`LIB$_INSVIRMEM`: the quarantine holds memory back, it does not take it
+away. In such a zone a block can come back sooner than after 255 frees.
+
+What it costs: one pass over the block when it is freed, one when it
+leaves the quarantine and one when it is handed out, and up to 4 MB of
+memory a zone that is held back. What it does not do: a *read* through an
+old pointer is not found (it sees the fill, not the old data, and after
+the wait the new owner's); and a write that comes after the block was
+handed out again is a write into a live block like any other.
+
 ### The list as a whole
 
 The links of a free block are not in its sum: they change whenever a
@@ -349,8 +442,9 @@ Either is `LIB$_BADTAGVAL`, like any other damage.
 
 A descriptor that is not what a routine takes - a class or a data type it
 does not read, a length without a pointer, a dynamic string whose block is
-damaged or is not STR$'s, a varying string longer than its maximum - and a
-required argument that is missing are errors of the **program**, not of the
+damaged, was already given back or is not STR$'s, a varying string longer
+than its maximum - and a required argument that is missing are errors of
+the **program**, not of the
 data it works on. No status would make the result right, and going on would
 act on memory nobody can vouch for. So VMSRT does not answer them with a
 status: it writes a report and **ends the process** where the error is
@@ -362,7 +456,14 @@ Where: every STR$ routine, `LIB$MOVC5_64` (a descriptor that is no 64-bit
 string descriptor; a missing argument is still `LIB$_WRONUMARG`, as LIB$
 returns it on OpenVMS) and the `VRT$ARRAY_*` routines (no descriptor, a
 class that is no array class, a number of dimensions outside 1 to 255, a
-descriptor `VRT$ARRAY_FREE` did not allocate). An address `LIB$MOVC3` or
+descriptor `VRT$ARRAY_FREE` did not allocate, a descriptor whose bounds,
+multipliers, size and origin do not agree, an NCA descriptor without
+bounds). In the zones: memory that was written to after it was given back
+(see [Freed memory](#freed-memory-the-fill-and-the-quarantine)), and a
+block VMSRT allocated for itself or for a dynamic string that its zone
+does not take back - another size than it was allocated with, a second
+free, damage at it or next to it; the status of such a free was dropped
+once. An address `LIB$MOVC3` or
 `LIB$MOVC5` is given is an argument and still answered with a status, and
 so is everything about the data.
 
@@ -412,6 +513,22 @@ initialisation `{len, dtype, class, ptr}` work as usual.
   `A(2:10) = A(1:9)`), the source goes through a temporary block of the
   default zone.
 - **`VRT$ARRAY_ALLOC`:** allocates descriptor and data together in a zone.
+- **A descriptor must agree with itself.** It says the same thing in
+  several places: the bounds give the elements of each dimension, which
+  for class A is the multiplier; their product times the element length
+  is `dsc$l_arsize`; and `dsc$a_a0` is `dsc$a_pointer` less the offset
+  of the element with the lowest subscripts. The routines compute
+  addresses from bounds, multipliers and A0, so a descriptor in which
+  one of them was overwritten - an upper bound raised, a multiplier or A0
+  changed - would lead them outside the array. Every `VRT$ARRAY_*`
+  routine that reads a descriptor with bounds holds these parts against
+  each other first; one that does not agree is a program error and ends
+  the process (see [Program errors](#program-errors)). An NCA descriptor
+  without bounds is one too: VMSRT makes none, and one made elsewhere is
+  not supported. A class A descriptor without bounds has nothing to be
+  held against; for it `VRT$ARRAY_ELEM` holds the element's address
+  against `dsc$a_pointer` and `dsc$l_arsize` and answers `SS$_BADPARAM`
+  for an element outside.
 - **Dimensions:** 1 to 255, as on OpenVMS. `DSC$B_DIMCT` is a byte, and
   neither the calling standard ("number of dimensions, n") nor OpenVMS's
   `<descrip.h>` names a smaller limit; a language may - BASIC allows an
@@ -449,8 +566,9 @@ errors of the program, not of its data (see [Program errors](#program-errors)).
 That is: a class that is no string class (`STR$_ILLSTRCLA`), a data type
 that is not text (`LIB$_INVSTRDES`), a length without a pointer or a string
 past the end of the address space (`SS$_ACCVIO`), a dynamic string whose
-block is damaged or is not STR$'s or whose length is not its block's
-(`LIB$_BADTAGVAL`, `LIB$_BADBLOADR`, `LIB$_BADBLOSIZ`), a varying string
+block is damaged, was already given back or is not STR$'s, or whose length
+is not its block's (`LIB$_BADTAGVAL`, `LIB$_MEMALRFRE`, `LIB$_BADBLOADR`,
+`LIB$_BADBLOSIZ`), a varying string
 whose current length is above its maximum when it is read (`LIB$_INVSTRDES`
 - the manual: it must not exceed it), an array that is not one-dimensional
 with one-byte elements (`LIB$_INVSTRDES`), no descriptor (`SS$_ACCVIO`), a

@@ -92,6 +92,20 @@ void winsim_std_chunk(DWORD most);
 #define RES() 0
 #endif
 
+/* A block that is given back waits in its zone's quarantine before it lies on
+ * one of the zone's lists again (vm_zone.c, F_QUAR). Most of these tests are
+ * about the lists - what is on them after a free, and what happens when one
+ * of them is damaged - so here every free is followed by letting the
+ * quarantine go (vrt$$zone_flush). The tests of the quarantine itself call
+ * the routine in parentheses, which the macro does not catch. */
+unsigned int vrt$$zone_flush(const unsigned int *zone_id);
+static unsigned int free_listed(const int *n, const void *p, const unsigned int *z)
+{
+    const unsigned int st = (lib$free_vm)(n, p, z), fl = vrt$$zone_flush(z);
+    return (st & 1) ? fl : st;
+}
+#define lib$free_vm(n, p, z) free_listed(n, p, z)
+
 static int g_checks, g_fails;
 #define CHECK(c, msg) do { g_checks++; if (c) printf("  ok   %s\n", msg); \
     else { g_fails++; printf("  FAIL %s  (%s:%d)\n", msg, __FILE__, __LINE__); } } while (0)
@@ -875,17 +889,24 @@ static void test_zone_lists(void)
 
     /* ---- the sum of a block that was merged away ------------------------- */
     /* p[1] and p[2] are one free block now. Its header written back to the
-     * size p[1] had alone would find p[1]'s old footer still in place, and
-     * behind it the header p[2] had (made to say "parked" here, so that it
-     * passes as a neighbour) - and must not find p[1]'s old sum. */
+     * size p[1] had alone must not find what p[1] had at its end: a merge
+     * leaves neither the old sum nor the old footer inside the new block,
+     * only the zone's fill. (The header p[2] had is gone as well; one is
+     * written there that says "parked", so that it would pass as a
+     * neighbour.) */
     head0 = word_at(b1);
     word_to(b1, (uintptr_t) T_BLOCK | T_PINUSE);
     word_to(b2, (uintptr_t) T_BLOCK | T_INUSE | T_PARKED);
-    CHECK((head0 & ~(uintptr_t) 15) == 2u * T_BLOCK && word_at(b1 + T_BLOCK - sizeof(uintptr_t)) == T_BLOCK &&
+    CHECK((head0 & ~(uintptr_t) 15) == 2u * T_BLOCK && word_at(b1 + T_BLOCK - sizeof(uintptr_t)) == 0 &&
           word_at(b1 + T_BLOCK - 16u) == 0 && lib$get_vm(&n, &q, &z) == LIB$_BADTAGVAL,
-          "a merged block's header written back to its old size: the old sum is gone -> LIB$_BADTAGVAL");
+          "a merged block's header written back to its old size: the old sum and footer are gone -> LIB$_BADTAGVAL");
     word_to(b1, head0);
-    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL, "with the header put back the zone verifies");
+    /* the header written at b2 lies in the middle of a free block, whose
+     * memory holds the zone's fill and nothing else */
+    CHECK(lib$verify_vm_zone(&z) == LIB$_BADTAGVAL,
+          "with the header put back: the word written into the middle of the free block is found");
+    word_to(b2, 0);
+    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL, "with that word put back as well the zone verifies");
     lib$delete_vm_zone(&z);
 
     /* ---- a block in use whose header says the block in front is free ---- */
@@ -1160,6 +1181,24 @@ static void test_array_dimensions(void)
     int data[12];
 
     printf("== array descriptors: 1 to 255 dimensions, as on OpenVMS\n");
+    {
+        /* A class A descriptor without bounds, as another language may hand
+         * one in: no subscript can be held against a bound, so the address
+         * of the element is held against the array's memory. */
+        static int mem[10];
+        unsigned char desc[DSC$K_A_SIZE(1)];
+        int lb = 0, ub = 9, last = 9, behind = 10, before = -1;
+        char *e = NULL;
+        unsigned char fl = DSC$M_FL_COEFF;
+        vrt$array_init(desc, DSC$K_CLASS_A, DSC$K_DTYPE_L, 4, (char *) mem, 1, &lb, &ub, 0);
+        vrt$$move(&((struct dsc$descriptor_a *) desc)->dsc$b_aflags, &fl, 1);
+        CHECK(vrt$array_elem(desc, &last, &e) == SS$_NORMAL && e == (char *) &mem[9],
+              "an array without bounds: its last element is found");
+        e = NULL;
+        CHECK(vrt$array_elem(desc, &behind, &e) == SS$_BADPARAM && e == NULL &&
+              vrt$array_elem(desc, &before, &e) == SS$_BADPARAM && e == NULL,
+              "an array without bounds: an element behind or in front of its memory is refused");
+    }
     array_of(32);               /* what OpenVMS BASIC allows an array */
     array_of(T_DIMS);           /* all the descriptor's byte holds    */
     dims_bounds(T_DIMS + 1, lb, ub);
@@ -1522,7 +1561,10 @@ static void test_lines(void)
     nth_line(show, 4, line, sizeof line);
     CHECK(contains(line, "  Block header ") && contains(line, " bytes, trailer 16 bytes, damaged blocks detected = 0"),
           "line 5: header, trailer, no damage");
-    CHECK(nth_line(show, 5, line, sizeof line)[0] == 0, "detail 1 of a sound zone is these five lines");
+    CHECK(same_text(nth_line(show, 5, line, sizeof line),
+                    "  Freed blocks waiting = 0 (0 bytes), found damaged when they left = 0"),
+          "line 6: the quarantine, nothing waiting and nothing found");
+    CHECK(nth_line(show, 6, line, sizeof line)[0] == 0, "detail 1 of a sound zone is these six lines");
     show[0] = 0;
     lib$show_vm_zone(&z, (int[]) { 0 }, collect_line, show);
     CHECK(nth_line(show, 0, line, sizeof line)[0] == 'Z' && nth_line(show, 1, line, sizeof line)[0] == 0,
@@ -1562,8 +1604,8 @@ static void test_lines(void)
           "an action routine that refuses the second line: its status is returned, and it is given no third");
     g_refuse_at = 0;
     g_lines_seen = 0;
-    CHECK(lib$show_vm_zone(&z, (int[]) { 1 }, refuse_line, NULL) == SS$_NORMAL && g_lines_seen == 5,
-          "one that takes every line: SS$_NORMAL, five lines");
+    CHECK(lib$show_vm_zone(&z, (int[]) { 1 }, refuse_line, NULL) == SS$_NORMAL && g_lines_seen == 6,
+          "one that takes every line: SS$_NORMAL, six lines");
     lib$delete_vm_zone(&z);
 
     /* ---- the environment, read without getenv ---- */
@@ -2526,6 +2568,100 @@ static void program_error(void)
         vrt$array_count(&arr, &count);
         break;
     }
+    case 27:
+    case 28:
+    case 29:
+    case 30: {
+        /* An array of 10 longwords whose descriptor is changed after it was
+         * made, as an overflow next to it would change it: the upper bound
+         * (27), the multiplier (28), the origin A0 (29); and an NCA
+         * descriptor that lost its bounds (30). With one dimension the
+         * descriptor ends with A0, the multiplier and the two bounds. */
+        static int mem[10];
+        unsigned char desc[DSC$K_A_SIZE(1)];
+        int lb = 1, ub = 10, sub = 5, wrong = 1000;
+        char *e = NULL, *a0 = (char *) mem + 64;
+        uint64_t count = 0;
+        unsigned char fl = DSC$M_FL_COEFF;
+        vrt$array_init(desc, g_case == 30 ? DSC$K_CLASS_NCA : DSC$K_CLASS_A, DSC$K_DTYPE_L, 4, (char *) mem, 1,
+                       &lb, &ub, 0);
+        if (g_case == 27) vrt$$move(desc + sizeof desc - 4, &wrong, 4);
+        if (g_case == 28) vrt$$move(desc + sizeof desc - 12, &wrong, 4);
+        if (g_case == 29) vrt$$move(desc + sizeof desc - 12 - sizeof a0, &a0, sizeof a0);
+        if (g_case == 30) vrt$$move(&((struct dsc$descriptor_a *) desc)->dsc$b_aflags, &fl, 1);
+        if (g_case == 28) vrt$array_count(desc, &count);
+        else vrt$array_elem(desc, &sub, &e);
+        break;
+    }
+    case 31:
+    case 32: {
+        /* A dynamic string is freed, and a copy of its descriptor that was
+         * made before is used (31) or freed (32). The block is not damaged:
+         * it was given back, and waits in the quarantine of STR$'s zone. */
+        struct dsc$descriptor own = { 0, DSC$K_DTYPE_T, DSC$K_CLASS_D, NULL }, copy;
+        str$copy_dx(&own, &hello);
+        copy = own;
+        str$free1_dx(&own);
+        if (g_case == 31) str$append(&copy, &hello);
+        else str$free1_dx(&copy);
+        break;
+    }
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+    case 37:
+    case 38: {
+        /* Freed memory written to: a block of 200 bytes is given back and
+         * a byte is written through the pointer that was kept. The
+         * allocator comes across it when the block leaves the quarantine
+         * at the 255th free after it (33), when it is to be handed out
+         * from the free list (34) or from a lookaside list (37), when its
+         * zone is deleted (35) or reset (36), and with VRT_VM_CHECK=full
+         * at the next call (38) - and ends the process each time. */
+        unsigned int zq = 0, ext = 64;
+        int alg = g_case == 37 ? LIB$K_VM_FIXED : LIB$K_VM_FIRST_FIT, arg = 200, n = 200, small = 64, i;
+        unsigned char *p = NULL, *q = NULL, *r = NULL;
+        if (g_case == 38) env_set("VRT_VM_CHECK", "full");
+        lib$create_vm_zone(&zq, &alg, g_case == 37 ? &arg : NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL,
+                           NULL, NULL);
+        lib$get_vm(&n, &p, &zq);
+        lib$get_vm(&n, &q, &zq);                   /* keeps p apart from the rest of the area */
+        (lib$free_vm)(&n, &p, &zq);
+        if (g_case == 34 || g_case == 37) vrt$$zone_flush(&zq);    /* sound: onto its list */
+        p[100] = 0x41;
+        if (g_case == 33) {
+            for (i = 0; i < 255; i++) {
+                r = NULL;
+                lib$get_vm(&small, &r, &zq);
+                (lib$free_vm)(&small, &r, &zq);
+            }
+        }
+        if (g_case == 34 || g_case == 37 || g_case == 38) lib$get_vm(&n, &r, &zq);
+        if (g_case == 35) lib$delete_vm_zone(&zq);
+        if (g_case == 36) lib$reset_vm_zone(&zq);
+        break;
+    }
+    case 39:
+    case 40:
+    case 41: {
+        /* A free of VMSRT's own that the zone does not take: with another
+         * size than the block was allocated with (39), a second time (40),
+         * into a zone that does not exist (41). The status was dropped
+         * once; it is a program error. */
+        unsigned int zq = 0, ext = 16;
+        int alg = LIB$K_VM_FIRST_FIT;
+        void *p;
+        lib$create_vm_zone(&zq, &alg, NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+        p = vrt$$zalloc(zq, 40);
+        if (g_case == 39) vrt$$zfree(zq, p, 41);
+        if (g_case == 40) {
+            vrt$$zfree(zq, p, 40);
+            vrt$$zfree(zq, p, 40);
+        }
+        if (g_case == 41) vrt$$zfree(1000, p, 40);
+        break;
+    }
     default: break;
     }
 }
@@ -2587,7 +2723,7 @@ static void test_program_errors(void)
 #ifdef PROBE_FORK
     static const struct {
         const char *what;
-        const char *want[4];
+        const char *want[6];
     } k_cases[] = {
         { "a class STR$ does not know, as the source",
           { "%STR-F-ILLSTRCLA, illegal string class - STR$COPY_DX: the class is no string class",
@@ -2649,6 +2785,43 @@ static void test_program_errors(void)
         { "an array descriptor of no dimensions",
           { "%SYSTEM-F-BADPARAM, bad parameter value - VRT$ARRAY_COUNT: the number of dimensions is not 1 to 255",
             NULL } },
+        { "an array descriptor whose upper bound was raised after it was made (it led outside the array)",
+          { "%SYSTEM-F-BADPARAM, bad parameter value - VRT$ARRAY_ELEM: the bounds, multipliers, size and origin of "
+            "the array descriptor do not agree", NULL } },
+        { "an array descriptor whose multiplier was changed",
+          { "VRT$ARRAY_COUNT: the bounds, multipliers, size and origin of the array descriptor do not agree", NULL } },
+        { "an array descriptor whose origin A0 was changed",
+          { "VRT$ARRAY_ELEM: the bounds, multipliers, size and origin of the array descriptor do not agree", NULL } },
+        { "an NCA descriptor without bounds, which VMSRT never makes",
+          { "VRT$ARRAY_ELEM: an NCA descriptor without bounds: not made by VMSRT", NULL } },
+        { "a dynamic string used through a copy of its descriptor after it was freed: the report names the condition",
+          { "%LIB-F-MEMALRFRE, memory already free - STR$APPEND: a dynamic string whose block was already given back",
+            NULL } },
+        { "a dynamic string freed a second time through a copy of its descriptor",
+          { "%LIB-F-MEMALRFRE, memory already free - STR$FREE1_DX: a dynamic string whose block was already given "
+            "back", NULL } },
+        { "freed memory written to: found when the block leaves the quarantine, at the 255th free after it",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$FREE_VM: zone \"", "\": freed memory was written to at 0x",
+            ", in the freed block at 0x", " - a pointer was used after its block was given back", NULL } },
+        { "freed memory written to: found when the block is to be handed out from the free list",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$GET_VM: zone \"", "\": freed memory was written to at 0x", NULL } },
+        { "freed memory written to: found when the zone is deleted",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$DELETE_VM_ZONE: zone \"", "\": freed memory was written to at 0x",
+            NULL } },
+        { "freed memory written to: found when the zone is reset",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$RESET_VM_ZONE: zone \"", "\": freed memory was written to at 0x",
+            NULL } },
+        { "freed memory written to: found when the block is to be handed out from a lookaside list",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$GET_VM: zone \"", "\": freed memory was written to at 0x", NULL } },
+        { "freed memory written to: found by the full check (VRT_VM_CHECK=full) at the next call",
+          { "%LIB-F-BADTAGVAL, bad tag value - LIB$GET_VM: zone \"", "\": freed memory was written to at 0x", NULL } },
+        { "a block of VMSRT's own given back with another size than it was allocated with (the status was dropped)",
+          { "%LIB-F-BADBLOSIZ, bad block size - vrt$$zfree: a block VMSRT allocated for itself or for a dynamic "
+            "string could not be given back", NULL } },
+        { "a block of VMSRT's own given back a second time",
+          { "%LIB-F-MEMALRFRE, memory already free - vrt$$zfree: a block VMSRT allocated", NULL } },
+        { "a block of VMSRT's own given back to a zone that does not exist",
+          { "%LIB-F-BADZONE, invalid zone - vrt$$zfree: a block VMSRT allocated", NULL } },
     };
     char report[8192], text[300];
     size_t k;
@@ -2669,6 +2842,174 @@ static void test_program_errors(void)
     printf("== program errors end the process, with a report\n");
     printf("  (not run on Windows itself: the emulated Windows build runs them on Linux)\n");
 #endif
+}
+
+/* The quarantine, and the fill of freed memory (vm_zone.c, F_QUAR): a block
+ * that is given back is filled and waits before it can be handed out
+ * again, and what is written into it meanwhile is found. These checks call
+ * LIB$FREE_VM itself - in parentheses, past the macro at the top. */
+static void test_quarantine(void)
+{
+    unsigned int z = 0, zl = 0, zf = 0, zs = 0, zd = 0, ext = 16, fill1 = LIB$M_VM_FREE_FILL1;
+    unsigned int noext = LIB$M_VM_NO_EXTEND;
+    static char show[SHOWBUF];
+    char line[512];
+    int alg = LIB$K_VM_FIRST_FIT, n = 200, big = 1000, huge = 5 << 20, i, again = 0, got = 0;
+    unsigned char *p = NULL, *q = NULL, *r = NULL, *held[64], *last = NULL;
+    unsigned int st;
+    printf("== the quarantine: freed memory is filled, waits, and is looked at\n");
+    CHECK(lib$create_vm_zone(&z, &alg, NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL &&
+          lib$create_vm_zone(&zl, &alg, NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL &&
+          lib$create_vm_zone(&zf, &alg, NULL, &fill1, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL &&
+          lib$create_vm_zone(&zs, &alg, NULL, &noext, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL,
+          "four zones");
+
+    /* ---- given back: filled, and not handed out again at once ------------ */
+    lib$get_vm(&n, &p, &z);
+    vrt$$fill(p, 0x55, (size_t) n);
+    st = (lib$free_vm)(&n, &p, &z);
+    CHECK(st == SS$_NORMAL && all_bytes(p, 0, (size_t) n),
+          "a block that is given back is filled: nothing of what it held stays in memory");
+    for (i = 0; i < 64; i++) {
+        held[i] = NULL;
+        lib$get_vm(&n, &held[i], &z);
+        if (held[i] == p) again = 1;
+    }
+    CHECK(!again, "the next 64 allocations of its size do not get it: it waits");
+    CHECK((lib$free_vm)(&n, &p, &z) == LIB$_MEMALRFRE, "a second free while it waits -> LIB$_MEMALRFRE");
+    show[0] = 0;
+    lib$show_vm_zone(&z, (int[]) { 1 }, collect_line, show);
+    CHECK(contains(nth_line(show, 5, line, sizeof line), "  Freed blocks waiting = 1 (") &&
+          contains(line, " bytes), found damaged when they left = 0"),
+          "LIB$SHOW_VM_ZONE: one block waits");
+    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL, "the zone verifies with a block waiting");
+
+    /* ---- written to through the old pointer while it waits --------------- */
+    /* Wherever the allocator comes across such a byte the process ends
+     * (the cases "freed memory written to" among the program errors, each
+     * in a process of its own). The one routine that answers is the one a
+     * program asks about its zone. */
+    p[100] = 0x41;
+    CHECK(lib$verify_vm_zone(&z) == LIB$_BADTAGVAL,
+          "a byte written into it through the old pointer: LIB$VERIFY_VM_ZONE -> LIB$_BADTAGVAL");
+    p[100] = 0;
+    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL && vrt$$zone_flush(&z) == SS$_NORMAL,
+          "with the byte put back the zone verifies, and the block leaves the quarantine");
+
+    /* ---- a zone is deleted or reset with blocks that wait ---------------- */
+    p = NULL;
+    CHECK(lib$create_vm_zone(&zd, &alg, NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL &&
+          lib$get_vm(&n, &p, &zd) == SS$_NORMAL && (lib$free_vm)(&n, &p, &zd) == SS$_NORMAL,
+          "a zone with one block waiting");
+    CHECK(lib$reset_vm_zone(&zd) == SS$_NORMAL && lib$verify_vm_zone(&zd) == SS$_NORMAL,
+          "LIB$RESET_VM_ZONE with a block that waits: SS$_NORMAL, the zone is reset and sound");
+    p = NULL;
+    lib$get_vm(&n, &p, &zd);
+    CHECK((lib$free_vm)(&n, &p, &zd) == SS$_NORMAL && lib$delete_vm_zone(&zd) == SS$_NORMAL &&
+          lib$verify_vm_zone(&zd) == LIB$_BADZONE,
+          "LIB$DELETE_VM_ZONE with a block that waits: SS$_NORMAL, the zone is gone");
+
+    /* ---- out of the quarantine, on the free list ------------------------- */
+    p = q = r = NULL;
+    lib$get_vm(&n, &p, &zl);
+    lib$get_vm(&n, &q, &zl);                       /* keeps p apart from the rest of the area */
+    CHECK(lib$free_vm(&n, &p, &zl) == SS$_NORMAL, "a block given back and let out of the quarantine");
+    p[50] = 0x41;
+    CHECK(lib$verify_vm_zone(&zl) == LIB$_BADTAGVAL,
+          "a byte written into a block on the free list: LIB$VERIFY_VM_ZONE -> LIB$_BADTAGVAL");
+    p[50] = 0;
+    CHECK(lib$get_vm(&n, &r, &zl) == SS$_NORMAL && r == p && all_bytes(r, 0, (size_t) n),
+          "with the byte put back the block is handed out, and holds the fill");
+
+    /* ---- a zone with LIB$M_VM_FREE_FILL1 --------------------------------- */
+    p = q = NULL;
+    lib$get_vm(&n, &p, &zf);
+    CHECK(all_bytes(p, 0xFF, (size_t) n), "LIB$M_VM_FREE_FILL1: memory that was never used holds 0xFF as well");
+    vrt$$fill(p, 0x55, (size_t) n);
+    CHECK((lib$free_vm)(&n, &p, &zf) == SS$_NORMAL && all_bytes(p, 0xFF, (size_t) n) &&
+          lib$verify_vm_zone(&zf) == SS$_NORMAL, "and a block given back is filled with 0xFF");
+
+    /* ---- a block too large to wait --------------------------------------- */
+    /* more than the quarantine may hold (4 MB): it goes to the lists at
+     * once, and the block that waits is not pushed out by it */
+    p = q = r = NULL;
+    lib$get_vm(&n, &p, &zf);
+    lib$get_vm(&huge, &q, &zf);
+    CHECK(p != NULL && q != NULL && (lib$free_vm)(&n, &p, &zf) == SS$_NORMAL &&
+          (lib$free_vm)(&huge, &q, &zf) == SS$_NORMAL && all_bytes(q, 0xFF, (size_t) huge),
+          "a block of 5 MB given back while a small one waits: filled like any other");
+    show[0] = 0;
+    lib$show_vm_zone(&zf, (int[]) { 1 }, collect_line, show);
+    CHECK(contains(nth_line(show, 5, line, sizeof line), "  Freed blocks waiting = 2 (") &&
+          (lib$free_vm)(&n, &p, &zf) == LIB$_MEMALRFRE && (lib$free_vm)(&huge, &q, &zf) == LIB$_MEMALRFRE,
+          "it does not wait, and the blocks that wait stay; a second free of either -> LIB$_MEMALRFRE");
+    CHECK(lib$get_vm(&huge, &r, &zf) == SS$_NORMAL && r == q && lib$verify_vm_zone(&zf) == SS$_NORMAL,
+          "the next request of its size gets it");
+
+    /* ---- a zone that cannot grow lets its waiting blocks go -------------- */
+    do {
+        r = NULL;
+        st = lib$get_vm(&big, &r, &zs);
+        if (st == SS$_NORMAL) {
+            last = r;
+            got++;
+        }
+    } while (st == SS$_NORMAL && got < 1000);
+    CHECK(got > 0 && got < 1000 && st == LIB$_INSVIRMEM, "a zone that may not grow is full");
+    r = NULL;
+    CHECK((lib$free_vm)(&big, &last, &zs) == SS$_NORMAL && lib$get_vm(&big, &r, &zs) == SS$_NORMAL && r != NULL,
+          "one block given back: the next request gets memory, the waiting block is let go for it");
+    lib$delete_vm_zone(&z);
+    lib$delete_vm_zone(&zl);
+    lib$delete_vm_zone(&zf);
+    lib$delete_vm_zone(&zs);
+}
+
+/* The size LIB$FREE_VM is given. It must be the size the block was allocated
+ * with; 0 is no size (the LIB$ manual wants a number above zero), and
+ * leaving the argument out is for a zone made with LIB$M_VM_BOUNDARY_TAGS
+ * alone, as on OpenVMS. Before, 0 and no argument freed any block without
+ * the comparison. */
+static void test_free_size(void)
+{
+    unsigned int z = 0, zt = 0, ext = 16, tags = LIB$M_VM_BOUNDARY_TAGS;
+    int alg = LIB$K_VM_FIRST_FIT, n = 100, zero = 0, minus = -1, other = 99;
+    uint64_t n64 = 100, zero64 = 0;
+    unsigned char *p = NULL, *q = NULL, *d = NULL;
+    printf("== the size given to LIB$FREE_VM\n");
+    CHECK(lib$create_vm_zone(&z, &alg, NULL, NULL, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL &&
+          lib$create_vm_zone(&zt, &alg, NULL, &tags, &ext, &ext, NULL, NULL, NULL, NULL, NULL, NULL, NULL) == SS$_NORMAL,
+          "a zone, and one made with LIB$M_VM_BOUNDARY_TAGS");
+
+    /* ---- a zone without the flag ----------------------------------------- */
+    lib$get_vm(&n, &p, &z);
+    CHECK((lib$free_vm)(&zero, &p, &z) == LIB$_BADBLOSIZ && (lib$free_vm)(&minus, &p, &z) == LIB$_BADBLOSIZ,
+          "a size of 0, and one below -> LIB$_BADBLOSIZ");
+    CHECK((lib$free_vm)(NULL, &p, &z) == LIB$_WRONUMARG, "no size at all -> LIB$_WRONUMARG");
+    CHECK((lib$free_vm_64)(&zero64, &p, &z) == LIB$_BADBLOSIZ && (lib$free_vm_64)(NULL, &p, &z) == LIB$_WRONUMARG,
+          "LIB$FREE_VM_64: the same two answers");
+    CHECK((lib$free_vm)(&other, &p, &z) == LIB$_BADBLOSIZ, "another size than it was allocated with -> LIB$_BADBLOSIZ");
+    CHECK(vrt$vm_check(&p, &z) == SS$_NORMAL && lib$verify_vm_zone(&z) == SS$_NORMAL,
+          "the block is still allocated and sound after the five refusals");
+    CHECK((lib$free_vm)(&n, &p, &z) == SS$_NORMAL, "with its size it is given back");
+
+    /* ---- the default zone has no such flag, as on OpenVMS ---------------- */
+    lib$get_vm(&n, &d, NULL);
+    CHECK((lib$free_vm)(NULL, &d, NULL) == LIB$_WRONUMARG && (lib$free_vm)(&zero, &d, NULL) == LIB$_BADBLOSIZ &&
+          (lib$free_vm)(&n, &d, NULL) == SS$_NORMAL,
+          "the default zone: no size -> LIB$_WRONUMARG, 0 -> LIB$_BADBLOSIZ, its size -> given back");
+
+    /* ---- a zone made with LIB$M_VM_BOUNDARY_TAGS ------------------------- */
+    lib$get_vm(&n, &q, &zt);
+    CHECK((lib$free_vm)(&zero, &q, &zt) == LIB$_BADBLOSIZ && (lib$free_vm)(&other, &q, &zt) == LIB$_BADBLOSIZ,
+          "with the flag: a size of 0 and a wrong size are refused all the same");
+    CHECK((lib$free_vm)(NULL, &q, &zt) == SS$_NORMAL && (lib$free_vm)(NULL, &q, &zt) == LIB$_MEMALRFRE,
+          "with the flag: no size -> the block is given back (a second time: LIB$_MEMALRFRE)");
+    q = NULL;
+    lib$get_vm_64(&n64, &q, &zt);
+    CHECK((lib$free_vm_64)(NULL, &q, &zt) == SS$_NORMAL, "LIB$FREE_VM_64 without a size, in that zone");
+    lib$delete_vm_zone(&z);
+    lib$delete_vm_zone(&zt);
 }
 
 int main(int argc, char **argv)
@@ -2696,6 +3037,8 @@ int main(int argc, char **argv)
     test_move_big();
     test_zones();
     test_zone_lists();
+    test_quarantine();
+    test_free_size();
     test_array_dimensions();
     test_lines();
     test_str();

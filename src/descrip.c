@@ -224,6 +224,9 @@ static size_t elem_bytes(const void *d)
     return bytes;
 }
 
+/* defined behind strides(), which it needs */
+static void agree(const char *routine, const void *d);
+
 /*
 * Function: check
 *
@@ -233,7 +236,10 @@ static size_t elem_bytes(const void *d)
 *              addresses are computed from them; SS$_BADPARAM without) and not
 *              an aligned bit string (SS$_UNSUPPORTED). No descriptor, another
 *              class or another number of dimensions is a program error and
-*              ends the process (vrt$$fatal).
+*              ends the process (vrt$$fatal). So is a descriptor with bounds
+*              whose bounds, multipliers, size and origin do not agree (agree),
+*              and an NCA descriptor without bounds, which this library never
+*              makes.
 *
 * Parameters:
 *
@@ -241,8 +247,8 @@ static size_t elem_bytes(const void *d)
 *       routine    char *    const           IN
 *       d          void *    const           IN
 *
-* Side effects: Through vrt$$fatal: changes g_fatal_entered; writes files,
-*               pipes or devices; may end the process.
+* Side effects: Through agree, vrt$$fatal: changes g_fatal_entered; writes
+*               files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -251,6 +257,7 @@ static size_t elem_bytes(const void *d)
 *   2026-12-11  Bruli       Claude       What no array descriptor can be ends the process, in the routine named
 *   2026-12-28  Bruli       Claude       A descriptor has 1 to 255 dimensions, as on OpenVMS (the limit was 31)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
+*   2026-12-29  Bruli       Claude       A descriptor whose parts do not agree, and an NCA descriptor without bounds, end the process
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -272,6 +279,14 @@ static unsigned int check(const char *routine, const void *d)
         vrt$$fatal(routine, SS$_BADPARAM, "the number of dimensions is not 1 to 255", d, 32);
     if (!(aflags(d) & DSC$M_FL_COEFF)) s = SS$_BADPARAM;
     else if (HDR(d)->dsc$b_dtype == DSC$K_DTYPE_V) s = SS$_UNSUPPORTED;
+    /* An NCA descriptor is made by this library alone (VRT$ARRAY_INIT,
+     * VRT$ARRAY_SECTION), and it gives every one its bounds: one without
+     * them is none of ours, and its strides could lead anywhere. */
+    else if (!(aflags(d) & DSC$M_FL_BOUNDS) && HDR(d)->dsc$b_class == DSC$K_CLASS_NCA)
+        vrt$$fatal(routine, SS$_BADPARAM,
+                   "an NCA descriptor without bounds: not made by VMSRT", d, 32);
+    /* What a descriptor says in more than one place has to agree (agree). */
+    else if (aflags(d) & DSC$M_FL_BOUNDS) agree(routine, d);
     return s;
 }
 
@@ -321,6 +336,88 @@ static void strides(const void *d, int64_t *st)
         st[n - 1] = (int64_t) elem_bytes(d);
         for (k = n - 2; k >= 0; k--) st[k] = st[k + 1] * c[k + 1];
     }
+}
+
+/*
+* Function: agree
+*
+* Description: Ends the process if the parts of the array descriptor d do not
+*              agree. A descriptor says the same thing in several places: the
+*              bounds give the number of elements of each dimension, which for
+*              class A is its multiplier; their product times the element
+*              length is the size; and the origin A0 is the pointer less the
+*              offset of the element with the lowest subscripts. The routines
+*              of this module work out addresses from bounds, multipliers and
+*              A0 alone, so a descriptor in which one of them was overwritten -
+*              an upper bound raised, a multiplier or A0 changed - would lead
+*              them outside the array: a read or a write through memory nobody
+*              gave them. As long as the size and the pointer still say what
+*              the array is, that is found here, and it is a program error like
+*              any other descriptor that is none (the caller has checked class,
+*              dimensions and flags; d has multipliers and bounds).
+*
+* Parameters:
+*
+*       Parameter  Datatype  const/volatile  Input/Output/Both
+*       routine    char *    const           IN
+*       d          void *    const           IN
+*
+* Side effects: Through vrt$$fatal: changes g_fatal_entered; writes files,
+*               pipes or devices; may end the process.
+*
+* Change history:
+*
+*   Date        Designer    Coder        What was changed
+*   2026-12-29  Bruli       Claude       New: bounds, multipliers, size and A0 of a descriptor are held against each other
+*
+* Copyright: (C) Bruli, 2026
+*
+*/
+static void agree(const char *routine, const void *d)
+{
+    const unsigned int n = HDR(d)->dsc$b_dimct;
+    const int class_a = HDR(d)->dsc$b_class == DSC$K_CLASS_A;
+    const int *c = coefp(d), *b = boundp(d);
+    int64_t st[VRT$K_MAX_DIMCT];
+    uint64_t total = elem_bytes(d), off = 0;
+    unsigned int k;
+    int ok = 1;
+
+    for (k = 0; k < n; k++) {
+        /* in 64 bits, as VRT$ARRAY_INIT counts: the difference of two
+         * bounds does not fit an int for every pair of them */
+        const int64_t cnt = (int64_t) b[2 * k + 1] - b[2 * k] + 1;
+        if (cnt < 1 || cnt > INT_MAX || (class_a && c[k] != (int) cnt)) ok = 0;
+        /* a product that has passed 4 GB stays there: it is too large for
+         * dsc$l_arsize whatever follows, and is not multiplied on (it
+         * could leave 64 bits with 255 dimensions) */
+        else if (total <= 0xFFFFFFFFull) total *= (uint64_t) cnt;
+    }
+    /* The size. VRT$ARRAY_INIT refuses an array of more than 4 GB;
+     * VRT$ARRAY_SECTION stores the largest number a longword holds for a
+     * section that is larger - and so does this comparison. An NCA
+     * descriptor of class A's size rule would be the same check. */
+    if (total > 0xFFFFFFFFull) {
+        if (class_a) ok = 0;
+        total = 0xFFFFFFFFull;
+    }
+    if (ok && HDR(d)->dsc$l_arsize != (unsigned int) total) ok = 0;
+    if (ok) {
+        /* The origin: A0 + sum(lower bound * stride) is the first element,
+         * which is where the pointer points. In unsigned 64 bits: the
+         * offset of A0 may be any number, also one whose sum leaves the
+         * signed range, and addresses are compared modulo 2^64 as they are
+         * computed. The strides are those of the descriptor - for class A
+         * made of multipliers that were just held against the bounds. */
+        strides(d, st);
+        for (k = 0; k < n; k++) off += (uint64_t) (int64_t) b[2 * k] * (uint64_t) st[k];
+        if ((uint64_t) (uintptr_t) *a0p(d) + off != (uint64_t) (uintptr_t) HDR(d)->dsc$a_pointer)
+            ok = 0;
+    }
+    if (!ok)
+        vrt$$fatal(routine, SS$_BADPARAM,
+                   "the bounds, multipliers, size and origin of the array descriptor do not agree: it was overwritten",
+                   d, 32);
 }
 
 /*
@@ -510,7 +607,10 @@ unsigned int vrt$array_count(const void *desc, uint64_t *count)
 * Description: The calling standard leaves subscript checking to the language;
 *              here every subscript is checked whenever the descriptor carries
 *              bounds, so an out-of-range subscript returns SS$_BADPARAM
-*              instead of an address outside the array.
+*              instead of an address outside the array. For a class A
+*              descriptor without bounds the element's address is held against
+*              the array's memory, pointer to pointer plus size: outside it is
+*              SS$_BADPARAM as well.
 *
 * Parameters:
 *
@@ -528,6 +628,7 @@ unsigned int vrt$array_count(const void *desc, uint64_t *count)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
+*   2026-12-29  Bruli       Claude       An element outside the memory of a class A array is refused (a descriptor without bounds)
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -536,17 +637,32 @@ unsigned int vrt$array_elem(const void *desc, const int *sub, char **addr)
 {
     unsigned int s = check("VRT$ARRAY_ELEM", desc), k, n;
     int64_t st[VRT$K_MAX_DIMCT], off = 0;
+    uintptr_t at;
+    size_t len;
     if (!VRT$OK(s)) return s;
     if (!sub || !addr) return SS$_ACCVIO;
     n = HDR(desc)->dsc$b_dimct;
+    len = elem_bytes(desc);
     if (aflags(desc) & DSC$M_FL_BOUNDS)
         for (k = 0; k < n; k++)
             if (sub[k] < boundp(desc)[2 * k] || sub[k] > boundp(desc)[2 * k + 1])
                 return SS$_BADPARAM;
     strides(desc, st);
     for (k = 0; k < n; k++) off += (int64_t) sub[k] * st[k];
-    *addr = (char *) ((uintptr_t) *a0p(desc) + (uintptr_t) off);
-    return SS$_NORMAL;
+    at = (uintptr_t) *a0p(desc) + (uintptr_t) off;
+    /* A class A array is one piece of memory, from its pointer on for its
+     * size, and an element lies inside it whole. With bounds that is so by
+     * now (the subscripts were held against them, and check() has held the
+     * bounds against the size). A descriptor without bounds has nothing to
+     * hold a subscript against but this: an element outside is refused. An
+     * NCA section is not one piece; its subscripts are always checked. */
+    if (HDR(desc)->dsc$b_class == DSC$K_CLASS_A &&
+        (HDR(desc)->dsc$l_arsize < len ||
+         at - (uintptr_t) HDR(desc)->dsc$a_pointer > HDR(desc)->dsc$l_arsize - len))
+        s = SS$_BADPARAM;
+    else
+        *addr = (char *) at;
+    return s;
 }
 
 /*
@@ -816,9 +932,9 @@ static char *elem_at(const void *d, const int *sub, const int64_t *st)
 *       dst        void *    -               IN/OUT
 *       src        void *    const           IN
 *
-* Side effects: Through lib$free_vm_64, lib$get_vm_64, vrt$array_count: changes
-*               g_default_once, g_fatal_entered and g_reg; writes files, pipes
-*               or devices; may end the process.
+* Side effects: Through lib$free_vm_64, lib$get_vm_64, vrt$$fatal,
+*               vrt$array_count: changes g_default_once, g_fatal_entered and
+*               g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -826,6 +942,7 @@ static char *elem_at(const void *d, const int *sub, const int64_t *st)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       Overlapping or not are two branches; success has one exit
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
+*   2026-12-30  Bruli       Claude       The free of the temporary block is checked: a failure ends the process
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -864,7 +981,12 @@ unsigned int vrt$array_copy(void *dst, const void *src)
             vrt$$move(tmp + i * len, elem_at(src, ss, sts), len);
         for (i = 0; i < cs; i++, odo_next(dst, sd))
             vrt$$move(elem_at(dst, sd, std), tmp + i * len, len);
-        lib$free_vm_64(&tbytes, &tmp, NULL);
+        /* the block is this routine's own, allocated a few lines up with
+         * this size: a free that fails is no answer about the arrays but
+         * damage in the zone, and a program error */
+        if (!VRT$OK(s = lib$free_vm_64(&tbytes, &tmp, NULL)))
+            vrt$$fatal("VRT$ARRAY_COPY", s,
+                       "the temporary block of an overlapping copy could not be given back", NULL, 0);
     } else {
         for (i = 0; i < cs; i++) {
             vrt$$move(elem_at(dst, sd, std), elem_at(src, ss, sts), len);
@@ -894,8 +1016,8 @@ unsigned int vrt$array_copy(void *dst, const void *src)
 *       column_major    int                  -               IN
 *       out             dsc$descriptor_a **  -               OUT
 *
-* Side effects: Through lib$get_vm_64: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through lib$get_vm_64: changes g_default_once, g_fatal_entered
+*               and g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *

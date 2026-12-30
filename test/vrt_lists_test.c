@@ -64,6 +64,20 @@
  * any address */
 #include "vrt_int.h"
 
+/* A block that is given back waits in its zone's quarantine before it lies on
+ * one of the zone's lists again (vm_zone.c, F_QUAR). Most of these tests are
+ * about the lists - what is on them after a free, and what happens when one
+ * of them is damaged - so here every free is followed by letting the
+ * quarantine go (vrt$$zone_flush). The tests of the quarantine itself call
+ * the routine in parentheses, which the macro does not catch. */
+unsigned int vrt$$zone_flush(const unsigned int *zone_id);
+static unsigned int free_listed(const int *n, const void *p, const unsigned int *z)
+{
+    const unsigned int st = (lib$free_vm)(n, p, z), fl = vrt$$zone_flush(z);
+    return (st & 1) ? fl : st;
+}
+#define lib$free_vm(n, p, z) free_listed(n, p, z)
+
 static int g_checks, g_fails;
 #define CHECK(c, msg) do { g_checks++; if (c) printf("  ok   %s\n", msg); \
     else { g_fails++; printf("  FAIL %s  (%s:%d)\n", msg, __FILE__, __LINE__); } } while (0)
@@ -345,17 +359,24 @@ static void test_zone_lists(void)
 
     /* ---- the sum of a block that was merged away ------------------------- */
     /* p[1] and p[2] are one free block now. Its header written back to the
-     * size p[1] had alone would find p[1]'s old footer still in place, and
-     * behind it the header p[2] had (made to say "parked" here, so that it
-     * passes as a neighbour) - and must not find p[1]'s old sum. */
+     * size p[1] had alone must not find what p[1] had at its end: a merge
+     * leaves neither the old sum nor the old footer inside the new block,
+     * only the zone's fill. (The header p[2] had is gone as well; one is
+     * written there that says "parked", so that it would pass as a
+     * neighbour.) */
     head0 = word_at(b1);
     word_to(b1, (uintptr_t) T_BLOCK | T_PINUSE);
     word_to(b2, (uintptr_t) T_BLOCK | T_INUSE | T_PARKED);
-    CHECK((head0 & ~(uintptr_t) 15) == 2u * T_BLOCK && word_at(b1 + T_BLOCK - sizeof(uintptr_t)) == T_BLOCK &&
+    CHECK((head0 & ~(uintptr_t) 15) == 2u * T_BLOCK && word_at(b1 + T_BLOCK - sizeof(uintptr_t)) == 0 &&
           word_at(b1 + T_BLOCK - 16u) == 0 && lib$get_vm(&n, &q, &z) == LIB$_BADTAGVAL,
-          "a merged block's header written back to its old size: the old sum is gone -> LIB$_BADTAGVAL");
+          "a merged block's header written back to its old size: the old sum and footer are gone -> LIB$_BADTAGVAL");
     word_to(b1, head0);
-    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL, "with the header put back the zone verifies");
+    /* the header written at b2 lies in the middle of a free block, whose
+     * memory holds the zone's fill and nothing else */
+    CHECK(lib$verify_vm_zone(&z) == LIB$_BADTAGVAL,
+          "with the header put back: the word written into the middle of the free block is found");
+    word_to(b2, 0);
+    CHECK(lib$verify_vm_zone(&z) == SS$_NORMAL, "with that word put back as well the zone verifies");
     lib$delete_vm_zone(&z);
 
     /* ---- a block in use whose header says the block in front is free ---- */

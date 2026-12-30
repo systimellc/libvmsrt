@@ -1,10 +1,11 @@
 # libvmsrt 1.0
 
 VMSRT, the OpenVMS run-time in C, as one shared library for macOS, iOS,
-Windows and Linux: named memory zones that find a buffer overflow and give
-their memory back as a whole, strings and arrays that are passed as OpenVMS
-descriptors, the `STR$` routines on them, and `LIB$MOVC3`/`LIB$MOVC5` in
-place of the C library's memory functions.
+Windows and Linux: named memory zones that find a buffer overflow, a second
+free and a write into freed memory and give their memory back as a whole,
+strings and arrays that are passed as OpenVMS descriptors, the `STR$`
+routines on them, and `LIB$MOVC3`/`LIB$MOVC5` in place of the C library's
+memory functions.
 
 Copyright (C) Bruli, 2026.
 
@@ -227,7 +228,7 @@ One set of sources; what differs is here.
 | the environment | `environ` | `_NSGetEnviron` | `GetEnvironmentVariableA` |
 | threads | pthreads | pthreads | SRW locks, `InitOnceExecuteOnce` |
 | the end after a program error | the call stack, `abort` | the call stack, `abort` | `RaiseFailFastException` |
-| long moves and fills | `REP MOVSB`/`STOSB` on x86-64, steps of 32 bytes (`LDP`/`STP`) on arm64, else C | the same | `REP MOVSB`/`STOSB` |
+| long moves and fills | `REP MOVSB`/`STOSB` on x86-64, steps of 32 bytes (`LDP`/`STP`) on arm64, else C | the same: arm64 is what Apple's M and A processors are | `REP MOVSB`/`STOSB` |
 
 A program that handles `SIGSEGV` to write a report has to handle `SIGBUS` on
 macOS and iOS as well.
@@ -242,7 +243,7 @@ run, depending on the platform:
 
 | Test | |
 |---|---|
-| `vrt_core_test` | every platform: block moves, zones, damaged lists, arrays, STR$ against the manual, threads, program errors, the guard pages |
+| `vrt_core_test` | every platform: block moves, zones, damaged lists, freed memory and the quarantine, arrays and overwritten array descriptors, STR$ against the manual, threads, program errors, the guard pages |
 | `vrt_shared_test` | every platform: the finished shared library, used as a program uses it - every routine under its name, both spellings |
 | `ots_sdesc64_test` | every platform: `OTS$MOVE3/5`, 64-bit descriptors |
 | `vrt_lists_test` | macOS, Linux: a zone's lists damaged by hand, among them a ring and a list cut short |

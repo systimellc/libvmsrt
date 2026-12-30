@@ -62,7 +62,10 @@ unsigned int lib$show_vm_zone(const unsigned int *zone_id,
                               lib$vm_action_rtn user_action_procedure,
                               void *user_arg);
 
-/* base_address is the address of a pointer (as on OpenVMS) */
+/* base_address is the address of a pointer (as on OpenVMS). The size given
+ * to LIB$FREE_VM is the size the block was allocated with; 0 is
+ * LIB$_BADBLOSIZ, and number_of_bytes may be NULL only for a zone made with
+ * LIB$M_VM_BOUNDARY_TAGS (LIB$_WRONUMARG in every other). */
 unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
                         const unsigned int *zone_id);
 unsigned int lib$free_vm(const int *number_of_bytes, const void *base_address,

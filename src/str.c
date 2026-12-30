@@ -123,9 +123,9 @@ typedef struct {
 *       t          tbuf *    -               OUT
 *       cap        size_t    -               IN
 *
-* Side effects: Through strzone, vrt$$zalloc: changes g_default_once, g_reg,
-*               g_strzone_once and t_zstatus; writes files, pipes or devices;
-*               may end the process.
+* Side effects: Through strzone, vrt$$zalloc: changes g_default_once,
+*               g_fatal_entered, g_reg, g_strzone_once and t_zstatus; writes
+*               files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -158,8 +158,8 @@ static int tb_init(tbuf *t, size_t cap)
 *       n          size_t    -               IN
 *
 * Side effects: Through strzone, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg, g_strzone_once and t_zstatus; writes
-*               files, pipes or devices; may end the process.
+*               g_default_once, g_fatal_entered, g_reg, g_strzone_once and
+*               t_zstatus; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -197,9 +197,9 @@ static int tb_put(tbuf *t, const char *s, size_t n)
 *       Parameter  Datatype  const/volatile  Input/Output/Both
 *       t          tbuf *    -               IN/OUT
 *
-* Side effects: Through strzone, vrt$$zfree: changes g_default_once, g_reg and
-*               g_strzone_once; writes files, pipes or devices; may end the
-*               process.
+* Side effects: Through strzone, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and g_strzone_once; writes files, pipes
+*               or devices; may end the process.
 *
 * Change history:
 *
@@ -395,6 +395,7 @@ static void vs_set_curlen(char *vs, unsigned short n)
 *   2026-12-11  Bruli       Claude       A varying string's length word is read as two bytes: it need not be aligned
 *   2026-12-11  Bruli       Claude       One exit: the status in a variable, the classes end at the switch
 *   2026-12-11  Bruli       Claude       The check of every string (was src_of), apart from its failure; type and pointer checked
+*   2026-12-30  Bruli       Claude       A dynamic string whose block was already given back is told apart from a damaged one
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -451,6 +452,10 @@ static unsigned int str_check(const struct dsc$descriptor *d, int reading, const
                 s = vrt$$zcheck_len(strzone(), d->dsc$a_pointer, d->dsc$w_length);
                 if (s == LIB$_BADBLOADR) *why = "a dynamic string whose pointer is no block of STR$'s";
                 else if (s == LIB$_BADBLOSIZ) *why = "a dynamic string whose length is not the size of its block";
+                /* given back and not handed out again: the descriptor is a
+                 * copy that outlived the string, or the string was freed
+                 * twice - no damage, and the report says which it is */
+                else if (s == LIB$_MEMALRFRE) *why = "a dynamic string whose block was already given back";
                 else if (!VRT$OK(s)) *why = "a dynamic string whose block is damaged";
             } else if (d->dsc$w_length) {
                 s = SS$_ACCVIO;

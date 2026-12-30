@@ -171,6 +171,9 @@ unsigned int vrt$$named_zone(const char *name, int algorithm, int argument,
 void        *vrt$$zalloc(unsigned int zone, size_t n);     /* zeroed  */
 unsigned int vrt$$zstatus(void);    /* status of this thread's last vrt$$zalloc */
 void         vrt$$zfree(unsigned int zone, void *p, size_t n);
+/* for the tests: every block that waits in the zone's quarantine goes back
+ * to its lists (vm_zone.c, F_QUAR) */
+unsigned int vrt$$zone_flush(const unsigned int *zone_id);
 unsigned int vrt$$zcheck(unsigned int zone, const void *p);   /* tags   */
 /* tags, and the block's size is n bytes (LIB$_BADBLOSIZ otherwise): the
  * length of a class D string checked against the block it describes */

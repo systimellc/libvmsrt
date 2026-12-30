@@ -980,9 +980,9 @@ static void cfg_of(const vrt$$farm *f, farm_cfg *c)
 *       out        char *       -               IN/OUT
 *       cap        size_t       -               IN
 *
-* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once, g_reg
-*               and t_zstatus; writes files, pipes or devices; may end the
-*               process.
+* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; may end the process.
 *
 * Change history:
 *
@@ -1071,9 +1071,9 @@ static void cfg_apply(vrt$$farm *f, const farm_cfg *c)
 *       n          size_t       -               IN
 *
 * Side effects: Through cfg_apply, vrt$$lock_post_text, vrt$$zalloc,
-*               vrt$$zfree: changes g_default_once, g_reg and t_zstatus; writes
-*               files, pipes or devices; sends on the network; signals events
-*               or other threads; may end the process.
+*               vrt$$zfree: changes g_default_once, g_fatal_entered, g_reg and
+*               t_zstatus; writes files, pipes or devices; sends on the
+*               network; signals events or other threads; may end the process.
 *
 * Change history:
 *
@@ -1356,9 +1356,9 @@ unsigned int vrt$$farm_dirnode(const vrt$$farm *f, const unsigned char *name, un
 *       text       char *       const           IN
 *       node       char *       const           IN
 *
-* Side effects: Through vrt$$lock_post_text: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; signals events or
-*               other threads; may end the process.
+* Side effects: Through vrt$$lock_post_text: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; signals events or other threads; may end the process.
 *
 * Change history:
 *
@@ -1395,8 +1395,9 @@ static void console(vrt$$farm *f, const char *text, const char *node)
 *       state      int          -               IN
 *
 * Side effects: Through vrt$$cond_broadcast, vrt$$lock_post_watch: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; signals events or other threads; may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; signals events or other threads; may
+*               end the process.
 *
 * Change history:
 *
@@ -1465,9 +1466,9 @@ static farm_set reach_self(const vrt$$farm *f, uint64_t now)
 *       id           unsigned int  -               IN
 *       incarnation  uint64_t      -               IN
 *
-* Side effects: Through console: changes g_default_once, g_reg and t_zstatus;
-*               writes files, pipes or devices; signals events or other
-*               threads; may end the process.
+* Side effects: Through console: changes g_default_once, g_fatal_entered, g_reg
+*               and t_zstatus; writes files, pipes or devices; signals events
+*               or other threads; may end the process.
 *
 * Change history:
 *
@@ -1501,9 +1502,9 @@ void vrt$$farm_vc_up(vrt$$farm *f, unsigned int id, uint64_t incarnation)
 *       f          vrt$$farm *   -               IN/OUT
 *       id         unsigned int  -               IN
 *
-* Side effects: Through console: changes g_default_once, g_reg and t_zstatus;
-*               writes files, pipes or devices; signals events or other
-*               threads; may end the process.
+* Side effects: Through console: changes g_default_once, g_fatal_entered, g_reg
+*               and t_zstatus; writes files, pipes or devices; signals events
+*               or other threads; may end the process.
 *
 * Change history:
 *
@@ -1539,9 +1540,9 @@ void vrt$$farm_vc_down(vrt$$farm *f, unsigned int id)
 *       to         unsigned int  -               IN
 *       now        uint64_t      -               IN
 *
-* Side effects: Through vrt$$net_send: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; sends on the
-*               network; may end the process.
+* Side effects: Through vrt$$net_send: changes g_default_once, g_fatal_entered,
+*               g_reg and t_zstatus; writes files, pipes or devices; sends on
+*               the network; may end the process.
 *
 * Change history:
 *
@@ -1648,10 +1649,10 @@ static void cluexit(vrt$$farm *f)
 *       from       unsigned int  -               IN
 *       b          farm_buf *    -               IN/OUT
 *
-* Side effects: Through cluexit, vrt$$net_send: changes g_default_once, g_reg
-*               and t_zstatus; writes files, pipes or devices; starts, ends or
-*               controls processes and jobs; sends on the network; may end the
-*               process.
+* Side effects: Through cluexit, vrt$$net_send: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; starts, ends or controls processes and jobs; sends on
+*               the network; may end the process.
 *
 * Change history:
 *
@@ -1779,8 +1780,9 @@ static unsigned int lowest(farm_set s)
 *       type       unsigned int  -               IN
 *
 * Side effects: Through vrt$$net_send, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; sends on the network; may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; sends on the network; may end the
+*               process.
 *
 * Change history:
 *
@@ -1833,8 +1835,9 @@ static void send_proposal(vrt$$farm *f, unsigned int to, unsigned int type)
 *       now        uint64_t      -               IN
 *
 * Side effects: Through vrt$$farm_set_state, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; signals events or other threads; may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; signals events or other threads; may
+*               end the process.
 *
 * Change history:
 *
@@ -1885,9 +1888,9 @@ static void accept_local(vrt$$farm *f, uint64_t tn, farm_set s, farm_set keep, c
 *
 * Side effects: Through console, join_answer, vrt$$farm_set_state,
 *               vrt$$lock_drop_all, vrt$$lock_post_text, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; sends on the network; signals events or other threads;
-*               may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; sends on the network; signals events
+*               or other threads; may end the process.
 *
 * Change history:
 *
@@ -1942,9 +1945,10 @@ static void left_farm(vrt$$farm *f)
 *       f          vrt$$farm *  -               IN/OUT
 *
 * Side effects: Through apply_text, console, left_farm, vrt$$farm_set_state,
-*               vrt$$lock_commit, vrt$$zfree: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; sends on the
-*               network; signals events or other threads; may end the process.
+*               vrt$$lock_commit, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; sends on the network; signals events or other threads;
+*               may end the process.
 *
 * Change history:
 *
@@ -2035,9 +2039,9 @@ void vrt$$farm_commit_local(vrt$$farm *f)
 *       t          char *       const           IN
 *       n          size_t       -               IN
 *
-* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once, g_reg
-*               and t_zstatus; writes files, pipes or devices; may end the
-*               process.
+* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; may end the process.
 *
 * Change history:
 *
@@ -2083,9 +2087,9 @@ static farm_set keep_under(const vrt$$farm *f, farm_set s, const char *t, size_t
 *
 * Side effects: Through accept_local, console, keep_under, send_proposal,
 *               vrt$$farm_commit_local, vrt$$zfree: changes g_default_once,
-*               g_reg and t_zstatus; writes files, pipes or devices; sends on
-*               the network; signals events or other threads; may end the
-*               process.
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; sends on the network; signals events or other threads;
+*               may end the process.
 *
 * Change history:
 *
@@ -2170,9 +2174,9 @@ static void coordinate(vrt$$farm *f, uint64_t now)
 *       b          farm_buf *    -               IN/OUT
 *
 * Side effects: Through accept_local, keep_under, vrt$$net_send, vrt$$zalloc,
-*               vrt$$zfree: changes g_default_once, g_reg and t_zstatus; writes
-*               files, pipes or devices; sends on the network; signals events
-*               or other threads; may end the process.
+*               vrt$$zfree: changes g_default_once, g_fatal_entered, g_reg and
+*               t_zstatus; writes files, pipes or devices; sends on the
+*               network; signals events or other threads; may end the process.
 *
 * Change history:
 *
@@ -2226,10 +2230,11 @@ static void on_proposal(vrt$$farm *f, unsigned int from, farm_buf *b)
 *       b          farm_buf *    -               IN/OUT
 *
 * Side effects: Through apply_text, cluexit, vrt$$farm_commit_local,
-*               vrt$$zalloc, vrt$$zfree: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; starts, ends or
-*               controls processes and jobs; sends on the network; signals
-*               events or other threads; may end the process.
+*               vrt$$zalloc, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; starts, ends or controls processes and jobs; sends on
+*               the network; signals events or other threads; may end the
+*               process.
 *
 * Change history:
 *
@@ -2315,8 +2320,9 @@ static unsigned int find_name(const vrt$$farm *f, const char *name)
 *       n          size_t        -               IN
 *
 * Side effects: Through vrt$$net_join_reply, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; sends on the network; may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; sends on the network; may end the
+*               process.
 *
 * Change history:
 *
@@ -2360,9 +2366,9 @@ static void join_reply(vrt$$farm *f, void *jl, unsigned int status, unsigned int
 *       id         unsigned int  -               IN
 *
 * Side effects: Through join_reply, vrt$$farm_cfg_text, vrt$$zalloc,
-*               vrt$$zfree: changes g_default_once, g_reg and t_zstatus; writes
-*               files, pipes or devices; sends on the network; may end the
-*               process.
+*               vrt$$zfree: changes g_default_once, g_fatal_entered, g_reg and
+*               t_zstatus; writes files, pipes or devices; sends on the
+*               network; may end the process.
 *
 * Change history:
 *
@@ -2437,9 +2443,9 @@ static unsigned int join_check(const vrt$$farm *f, const char *name, const char 
 *       f          vrt$$farm *  -               IN/OUT
 *       c          farm_cfg *   -               IN/OUT
 *
-* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once, g_reg
-*               and t_zstatus; writes files, pipes or devices; may end the
-*               process.
+* Side effects: Through vrt$$zalloc, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; may end the process.
 *
 * Change history:
 *
@@ -2473,7 +2479,9 @@ static void cfg_change_set(vrt$$farm *f, farm_cfg *c)
 *
 * Description: The coordinator prepares the configuration with the node name
 *              (addr) added under the lowest free id (f->m held). Nothing if a
-*              change waits already or the node cannot be added.
+*              change waits already or the node cannot be added. No free id
+*              after join_check found one, or a name or an address longer than
+*              its field, is a program error and ends the process.
 *
 * Parameters:
 *
@@ -2482,14 +2490,15 @@ static void cfg_change_set(vrt$$farm *f, farm_cfg *c)
 *       name       char *       const           IN
 *       addr       char *       const           IN
 *
-* Side effects: Through cfg_change_set, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; may end the process.
+* Side effects: Through cfg_change_set, vrt$$fatal, vrt$$zalloc, vrt$$zfree:
+*               changes g_default_once, g_fatal_entered, g_reg and t_zstatus;
+*               writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
+*   2026-12-30  Bruli       Claude       The node id and the lengths of name and address are checked here, where they are used
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -2498,6 +2507,7 @@ static void cfg_change_add(vrt$$farm *f, const char *name, const char *addr)
 {
     farm_cfg *c;
     unsigned int k, existing;
+    size_t nl = 0, al = 0;
     /* one change at a time, and none while a proposal is out: the commit
      * must carry the configuration its proposal carried */
     if (f->c_cfg || f->c_tn || !VRT$OK(join_check(f, name, addr, &existing)) || existing) return;
@@ -2506,9 +2516,29 @@ static void cfg_change_add(vrt$$farm *f, const char *name, const char *addr)
     cfg_of(f, c);
     for (k = 1; k <= FARM_MAXNODE && c->node[k].id; k++) {
     }
+    /* The index and the two lengths are held against their limits here,
+     * where they are used (coding standard 13), and not only where they
+     * come from. As the module stands none of them can be out of range:
+     * join_check has just found the farm not full, and both callers hold
+     * the name and the address in arrays of FARM_NAMELEN + 1 and
+     * FARM_ADDRLEN + 1 bytes, checked and ended by a NUL (norm_name,
+     * addr_ok) - what another node sent wrong was refused there, as data.
+     * If one is out of range all the same, the error is in this program,
+     * and going on would write behind c->node or behind a name: the
+     * process ends. The lengths are counted as far as their limit and no
+     * further, so that a text that lost its NUL is not read to wherever
+     * the next one is. */
+    while (nl <= FARM_NAMELEN && name[nl]) nl++;
+    while (al <= FARM_ADDRLEN && addr[al]) al++;
+    if (k > FARM_MAXNODE)
+        vrt$$fatal("cfg_change_add", SS$_BADPARAM,
+                   "no node id is free, although the farm was found not to be full", NULL, 0);
+    if (nl > FARM_NAMELEN || al > FARM_ADDRLEN)
+        vrt$$fatal("cfg_change_add", SS$_BADPARAM,
+                   "a node name or address longer than the farm keeps, or without its end", NULL, 0);
     c->node[k].id = k;
-    vrt$$move(c->node[k].name, name, vrt$$strlen(name) + 1);
-    vrt$$move(c->node[k].addr, addr, vrt$$strlen(addr) + 1);
+    vrt$$move(c->node[k].name, name, nl + 1);
+    vrt$$move(c->node[k].addr, addr, al + 1);
     cfg_change_set(f, c);
     vrt$$zfree(f->zone, c, sizeof *c);
 }
@@ -2528,8 +2558,8 @@ static void cfg_change_add(vrt$$farm *f, const char *name, const char *addr)
 *       name       char *       const           IN
 *
 * Side effects: Through cfg_change_set, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -2574,8 +2604,9 @@ static void cfg_change_remove(vrt$$farm *f, const char *name)
 *       len        size_t           -               IN
 *
 * Side effects: Through join_answer, join_reply, vrt$$zalloc, vrt$$zfree:
-*               changes g_default_once, g_reg and t_zstatus; writes files,
-*               pipes or devices; sends on the network; may end the process.
+*               changes g_default_once, g_fatal_entered, g_reg and t_zstatus;
+*               writes files, pipes or devices; sends on the network; may end
+*               the process.
 *
 * Change history:
 *
@@ -2652,8 +2683,8 @@ void vrt$$farm_join_msg(vrt$$farm *f, void *jl, const unsigned char *msg, size_t
 *       f          vrt$$farm *  -               IN/OUT
 *       jl         void *       -               IN/OUT
 *
-* Side effects: Through vrt$$zfree: changes g_default_once and g_reg; writes
-*               files, pipes or devices; may end the process.
+* Side effects: Through vrt$$zfree: changes g_default_once, g_fatal_entered and
+*               g_reg; writes files, pipes or devices; may end the process.
 *
 * Change history:
 *
@@ -2693,9 +2724,9 @@ void vrt$$farm_join_gone(vrt$$farm *f, void *jl)
 *       now        uint64_t     -               IN
 *
 * Side effects: Through cfg_change_add, cfg_change_remove, join_answer,
-*               vrt$$net_send, vrt$$zfree: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; sends on the
-*               network; may end the process.
+*               vrt$$net_send, vrt$$zfree: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; sends on the network; may end the process.
 *
 * Change history:
 *
@@ -2753,9 +2784,9 @@ static void join_tick(vrt$$farm *f, uint64_t now)
 *
 * Side effects: Through apply_text, cfg_change_add, cfg_change_remove,
 *               vrt$$farm_cfg_text, vrt$$net_send, vrt$$zalloc and 1 more:
-*               changes g_default_once, g_reg and t_zstatus; writes files,
-*               pipes or devices; sends on the network; signals events or other
-*               threads; may end the process.
+*               changes g_default_once, g_fatal_entered, g_reg and t_zstatus;
+*               writes files, pipes or devices; sends on the network; signals
+*               events or other threads; may end the process.
 *
 * Change history:
 *
@@ -2817,10 +2848,10 @@ static void on_cfg(vrt$$farm *f, unsigned int from, farm_buf *b)
 *       len        size_t           -               IN
 *
 * Side effects: Through on_cfg, on_commit, on_hello, on_proposal,
-*               vrt$$lock_recv: changes g_default_once, g_reg and t_zstatus;
-*               writes files, pipes or devices; starts, ends or controls
-*               processes and jobs; sends on the network; signals events or
-*               other threads; may end the process.
+*               vrt$$lock_recv: changes g_default_once, g_fatal_entered, g_reg
+*               and t_zstatus; writes files, pipes or devices; starts, ends or
+*               controls processes and jobs; sends on the network; signals
+*               events or other threads; may end the process.
 *
 * Change history:
 *
@@ -2920,9 +2951,9 @@ static unsigned int votes_heard(const vrt$$farm *f, uint64_t now)
 *
 * Side effects: Through console, coordinate, join_tick, send_hello,
 *               vrt$$farm_set_state, vrt$$lock_balance and 3 more: changes
-*               g_default_once, g_reg and t_zstatus; writes files, pipes or
-*               devices; sends on the network; signals events or other threads;
-*               may end the process.
+*               g_default_once, g_fatal_entered, g_reg and t_zstatus; writes
+*               files, pipes or devices; sends on the network; signals events
+*               or other threads; may end the process.
 *
 * Change history:
 *
@@ -3022,8 +3053,9 @@ unsigned int vrt$$farm_new(vrt$$farm **out)
 *       Parameter  Datatype     const/volatile  Input/Output/Both
 *       f          vrt$$farm *  -               IN/OUT
 *
-* Side effects: Through vrt$$farm_join_gone, vrt$$zfree: changes g_default_once
-*               and g_reg; writes files, pipes or devices; may end the process.
+* Side effects: Through vrt$$farm_join_gone, vrt$$zfree: changes
+*               g_default_once, g_fatal_entered and g_reg; writes files, pipes
+*               or devices; may end the process.
 *
 * Change history:
 *
@@ -3129,9 +3161,10 @@ vrt$$farm *vrt$$farm_default(void)
 *
 * Side effects: Through cfg_apply, console, vrt$$lock_start_dispatch,
 *               vrt$$net_start, vrt$$zalloc, vrt$$zfree: changes
-*               g_default_once, g_net_once, g_reg and t_zstatus; writes files,
-*               pipes or devices; starts threads; sends on the network; signals
-*               events or other threads; may end the process.
+*               g_default_once, g_fatal_entered, g_net_once, g_reg and
+*               t_zstatus; writes files, pipes or devices; starts threads;
+*               sends on the network; signals events or other threads; may end
+*               the process.
 *
 * Change history:
 *
@@ -3193,9 +3226,9 @@ unsigned int vrt$$farm_run(vrt$$farm *f, const char *self_name, const char *cfg,
 *
 * Side effects: Through vrt$$farm_set_state, vrt$$lock_drop_all,
 *               vrt$$lock_stop_dispatch, vrt$$net_stop: changes g_default_once,
-*               g_reg and t_zstatus; writes files, pipes or devices; sends on
-*               the network; signals events or other threads; may end the
-*               process.
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; sends on the network; signals events or other threads;
+*               may end the process.
 *
 * Change history:
 *
@@ -3645,9 +3678,10 @@ unsigned int vrt$farm_start(const struct dsc$descriptor *node, const struct dsc$
 *       None
 *
 * Side effects: Changes g_dm.
-*               Through vrt$$farm_stop_node: changes g_default_once, g_reg and
-*               t_zstatus; writes files, pipes or devices; sends on the
-*               network; signals events or other threads; may end the process.
+*               Through vrt$$farm_stop_node: changes g_default_once,
+*               g_fatal_entered, g_reg and t_zstatus; writes files, pipes or
+*               devices; sends on the network; signals events or other threads;
+*               may end the process.
 *
 * Change history:
 *

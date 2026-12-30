@@ -403,6 +403,8 @@ int vrt$$line_put(const vrt$$line *l, char *out, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the first words of the report, as OpenVMS writes a message
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
+*   2026-12-30  Bruli       Claude       LIB$_MEMALRFRE has its name: a string used after its block was freed was reported as a number
+*   2026-12-30  Bruli       Claude       LIB$_BADZONE has its name: a failed free of VMSRT's own can end the process with it
 *
 * Copyright: (C) Bruli, 2026
 *
@@ -419,6 +421,8 @@ static void fl_condition(vrt$$line *l, unsigned int c)
         { LIB$_BADBLOADR,  "%LIB-F-BADBLOADR, bad block address" },
         { LIB$_BADBLOSIZ,  "%LIB-F-BADBLOSIZ, bad block size" },
         { LIB$_BADTAGVAL,  "%LIB-F-BADTAGVAL, bad tag value" },
+        { LIB$_MEMALRFRE,  "%LIB-F-MEMALRFRE, memory already free" },
+        { LIB$_BADZONE,    "%LIB-F-BADZONE, invalid zone" },
         { SS$_ACCVIO,      "%SYSTEM-F-ACCVIO, access violation" },
         { SS$_BADPARAM,    "%SYSTEM-F-BADPARAM, bad parameter value" },
         { SS$_UNSUPPORTED, "%SYSTEM-F-UNSUPPORTED, unsupported operation or function" },
