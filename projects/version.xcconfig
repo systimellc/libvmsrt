@@ -1,5 +1,5 @@
 // Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later
 // Written by test/check_projects.py --write from VERSION. Do not edit.
-MARKETING_VERSION = 1.0.0
+MARKETING_VERSION = 1.0.1
 // programs linked with 1.0 load every 1.x
 VMSRT_INTERFACE_VERSION = 1

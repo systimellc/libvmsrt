@@ -58,53 +58,6 @@ calls of the C library's memory functions. The DLL imports nothing but
 To have the library in the solution of a program, add `vmsrt.vcxproj` and
 `vmsrt_static.vcxproj` to it and refer to `vmsrt`.
 
-#### Code signing
-
-A Release build signs `vmsrt.dll` when its project has been built (target
-`VmsrtSign` in `projects\common.props`). `tools\sign-files.ps1` runs
-`signtool` with SHA-256 and a timestamp and then looks at the file itself:
-the step succeeds only if the file carries the signature of the certificate
-and a timestamp. The static library cannot carry a signature, and the test
-programs are not shipped; neither is signed.
-
-- **The certificate** is named by its SHA-256 hash, `$DefaultCertificateHash`
-  at the top of the script - the hash of the certificate's DER encoding, what
-  a certificate viewer calls its SHA-256 fingerprint. It is not the
-  "Thumbprint" of the certificate dialog of Windows, which is the SHA-1 hash;
-  a value of 40 hex digits is refused with that hint. The certificate is
-  looked for, with its private key, in the personal certificate store of the
-  account that builds, then in that of the computer. `signtool` itself
-  selects a certificate by the SHA-1 hash alone; the script hands it the
-  SHA-1 hash of the certificate it found, so there is one setting. A renewed
-  certificate has a new hash; that line is the one to change.
-- **The timestamp** comes from an RFC 3161 server: the first of
-  `$DefaultTimestampUrls` that answers. There is no switch for signing
-  without one - a signature without a timestamp stops counting on the day
-  the certificate expires - so the machine that builds needs HTTP access to
-  a timestamp server.
-- **Whether it signs** is decided by the environment variable `VMSRT_SIGN`:
-  `required` (the build fails if the file cannot be signed and timestamped),
-  `auto` (sign if the certificate is on the machine, otherwise warn and go
-  on) or `off`. Without the variable a Release build is `auto` and a Debug
-  build `off`, so the solution still builds on a machine that does not have
-  the certificate - the DLL comes out unsigned, with a warning `VMSRTSIGN`
-  that lists the code-signing certificates that are there.
-- `VMSRT_SIGN_HASH` (the SHA-256 hash, as above) and `VMSRT_SIGN_TIMESTAMP`
-  (several servers separated by `;`) replace the certificate and the servers
-  for one machine; `VMSRT_SIGNTOOL` names `signtool.exe` where it is not
-  found by itself (it comes with the Windows SDK).
-- **A key on a USB token** is used the same way, once the token's software
-  has put the certificate into the personal store; `signtool` asks for the
-  PIN. If the key cannot be used - the token not plugged in, the PIN prompt
-  cancelled - the script does not try again: wrong PINs lock a token.
-
-A file that already carries the signature and its timestamp is left alone.
-To check a file by hand:
-
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\sign-files.ps1 -Verify -Path bin\x64\Release\vmsrt.dll
-```
-
 ### macOS and iOS
 
 Open `libvmsrt.xcodeproj` and choose a scheme:
@@ -124,10 +77,9 @@ sh tools/build-xcframework.sh
 ```
 
 In an app: add `vmsrt.xcframework` - or this project itself - under
-"Frameworks, Libraries, and Embedded Content" and choose "Embed & Sign".
-Xcode signs the framework with the app's certificate. A framework and not a
-bare dylib, because the App Store takes no other form of shared library in an
-app for iOS.
+"Frameworks, Libraries, and Embedded Content" and choose "Embed & Sign". A
+framework and not a bare dylib, because the App Store takes no other form of
+shared library in an app for iOS.
 
 The public headers are in the framework but in no list of the project: Xcode
 takes the `$` of `lib$routines.h` for the beginning of a build setting. The
