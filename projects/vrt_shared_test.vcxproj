@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- vrt_shared_test.vcxproj - vmsrt.dll used as a program uses it: every routine under its name, in
      both spellings. Linked with the import library alone. -->
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">

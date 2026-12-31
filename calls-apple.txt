@@ -1,4 +1,4 @@
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # calls-apple.txt - every name VMSRT's core takes from outside itself on

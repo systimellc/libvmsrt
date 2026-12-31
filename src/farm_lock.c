@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -132,7 +132,7 @@ static void rebuild_send(vrt$$farm *f, farm_olk *o);
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int hix(const unsigned char *name, unsigned int n)
@@ -166,7 +166,7 @@ static unsigned int hix(const unsigned char *name, unsigned int n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int same_name(const unsigned char *a, unsigned int an, const unsigned char *b, unsigned int bn)
@@ -199,7 +199,7 @@ static int same_name(const unsigned char *a, unsigned int an, const unsigned cha
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_ev *ev_new(vrt$$farm *f, int kind)
@@ -244,7 +244,7 @@ static farm_ev *ev_new(vrt$$farm *f, int kind)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void ev_ast(vrt$$farm *f, void (*fn)(void *), void *arg, struct dlm_lksb *lksb, int status, int sbflags,
@@ -290,7 +290,7 @@ static void ev_ast(vrt$$farm *f, void (*fn)(void *), void *arg, struct dlm_lksb 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_post_text(vrt$$farm *f, int kind, const char *text, size_t len)
@@ -328,7 +328,7 @@ void vrt$$lock_post_text(vrt$$farm *f, int kind, const char *text, size_t len)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_post_watch(vrt$$farm *f)
@@ -363,7 +363,7 @@ void vrt$$lock_post_watch(vrt$$farm *f)
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *   2026-12-28  Bruli       Claude       A message nobody takes: by vrt$$line_write, not by fprintf
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static VRT$THREAD_RTN(dispatch, arg)
@@ -450,7 +450,7 @@ static VRT$THREAD_RTN(dispatch, arg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$lock_start_dispatch(vrt$$farm *f)
@@ -486,7 +486,7 @@ unsigned int vrt$$lock_start_dispatch(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_stop_dispatch(vrt$$farm *f)
@@ -518,7 +518,7 @@ void vrt$$lock_stop_dispatch(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_olk *olk_find(const vrt$$farm *f, uint32_t lkid)
@@ -549,7 +549,7 @@ static farm_olk *olk_find(const vrt$$farm *f, uint32_t lkid)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void olk_del(vrt$$farm *f, farm_olk *o)
@@ -580,7 +580,7 @@ static void olk_del(vrt$$farm *f, farm_olk *o)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_res *res_find(const vrt$$farm *f, const unsigned char *name, unsigned int nlen)
@@ -614,7 +614,7 @@ static farm_res *res_find(const vrt$$farm *f, const unsigned char *name, unsigne
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_res *res_get(vrt$$farm *f, const unsigned char *name, unsigned int nlen)
@@ -662,7 +662,7 @@ static farm_res *res_get(vrt$$farm *f, const unsigned char *name, unsigned int n
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void res_del(vrt$$farm *f, farm_res *r)
@@ -703,7 +703,7 @@ static void res_del(vrt$$farm *f, farm_res *r)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_dir *dir_find(const vrt$$farm *f, const unsigned char *name, unsigned int nlen)
@@ -737,7 +737,7 @@ static farm_dir *dir_find(const vrt$$farm *f, const unsigned char *name, unsigne
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_dir *dir_add(vrt$$farm *f, const unsigned char *name, unsigned int nlen, unsigned int master)
@@ -776,7 +776,7 @@ static farm_dir *dir_add(vrt$$farm *f, const unsigned char *name, unsigned int n
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void dir_del(vrt$$farm *f, farm_dir *d)
@@ -813,7 +813,7 @@ static void dir_del(vrt$$farm *f, farm_dir *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void lsend(vrt$$farm *f, unsigned int to, const unsigned char *m, size_t n)
@@ -855,7 +855,7 @@ static void lsend(vrt$$farm *f, unsigned int to, const unsigned char *m, size_t 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void self_drain(vrt$$farm *f)
@@ -895,7 +895,7 @@ static void self_drain(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void defer(vrt$$farm *f, unsigned int from, const unsigned char *msg, size_t len)
@@ -931,7 +931,7 @@ static void defer(vrt$$farm *f, unsigned int from, const unsigned char *msg, siz
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void replay(vrt$$farm *f)
@@ -967,7 +967,7 @@ static void replay(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void msg_start(const vrt$$farm *f, farm_buf *b, unsigned char *m, size_t cap, unsigned int type)
@@ -1005,7 +1005,7 @@ static void msg_start(const vrt$$farm *f, farm_buf *b, unsigned char *m, size_t 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void send_name(vrt$$farm *f, unsigned int to, unsigned int type, const unsigned char *name,
@@ -1048,7 +1048,7 @@ static void send_name(vrt$$farm *f, unsigned int to, unsigned int type, const un
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void send_grant(vrt$$farm *f, const farm_res *r, const farm_mlk *m, int status, int mode)
@@ -1086,7 +1086,7 @@ static void send_grant(vrt$$farm *f, const farm_res *r, const farm_mlk *m, int s
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int compatible(const farm_res *r, const farm_mlk *self, int mode)
@@ -1118,7 +1118,7 @@ static int compatible(const farm_res *r, const farm_mlk *self, int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int queue_busy(const farm_res *r, const farm_mlk *self, int waits)
@@ -1147,7 +1147,7 @@ static int queue_busy(const farm_res *r, const farm_mlk *self, int waits)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_mlk *oldest(const farm_res *r, int q)
@@ -1178,7 +1178,7 @@ static farm_mlk *oldest(const farm_res *r, int q)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void mlk_remove(vrt$$farm *f, farm_res *r, farm_mlk *m)
@@ -1210,7 +1210,7 @@ static void mlk_remove(vrt$$farm *f, farm_res *r, farm_mlk *m)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void grant(vrt$$farm *f, const farm_res *r, farm_mlk *m)
@@ -1244,7 +1244,7 @@ static void grant(vrt$$farm *f, const farm_res *r, farm_mlk *m)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void res_gc(vrt$$farm *f, farm_res *r)
@@ -1280,7 +1280,7 @@ static void res_gc(vrt$$farm *f, farm_res *r)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void process(vrt$$farm *f, farm_res *r)
@@ -1351,7 +1351,7 @@ static void process(vrt$$farm *f, farm_res *r)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_mlk *mlk_find(const farm_res *r, unsigned int node, uint32_t lkid)
@@ -1381,7 +1381,7 @@ static farm_mlk *mlk_find(const farm_res *r, unsigned int node, uint32_t lkid)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void count(farm_res *r, unsigned int from)
@@ -1413,7 +1413,7 @@ static void count(farm_res *r, unsigned int from)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void notmaster_send(vrt$$farm *f, unsigned int to, uint32_t lkid, unsigned int hint)
@@ -1451,7 +1451,7 @@ static void notmaster_send(vrt$$farm *f, unsigned int to, uint32_t lkid, unsigne
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void hold(vrt$$farm *f, farm_res *r, unsigned int from, const unsigned char *msg, size_t len)
@@ -1490,7 +1490,7 @@ static void hold(vrt$$farm *f, farm_res *r, unsigned int from, const unsigned ch
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void forward(vrt$$farm *f, unsigned int to, unsigned int orig, const unsigned char *msg, size_t len)
@@ -1529,7 +1529,7 @@ static void forward(vrt$$farm *f, unsigned int to, unsigned int orig, const unsi
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void released_send(vrt$$farm *f, unsigned int to, uint32_t lkid)
@@ -1571,7 +1571,7 @@ static void released_send(vrt$$farm *f, unsigned int to, uint32_t lkid)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_req(vrt$$farm *f, unsigned int from, farm_buf *b, const unsigned char *msg, size_t len)
@@ -1670,7 +1670,7 @@ static void on_req(vrt$$farm *f, unsigned int from, farm_buf *b, const unsigned 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_unlock(vrt$$farm *f, unsigned int from, farm_buf *b, const unsigned char *msg, size_t len)
@@ -1754,7 +1754,7 @@ static void on_unlock(vrt$$farm *f, unsigned int from, farm_buf *b, const unsign
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_dirlookup(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -1800,7 +1800,7 @@ static void on_dirlookup(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void owner_go(vrt$$farm *f, farm_olk *o)
@@ -1856,7 +1856,7 @@ static void owner_go(vrt$$farm *f, farm_olk *o)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_diranswer(vrt$$farm *f, farm_buf *b)
@@ -1919,7 +1919,7 @@ static void on_diranswer(vrt$$farm *f, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_grant(vrt$$farm *f, farm_buf *b)
@@ -1985,7 +1985,7 @@ static void on_grant(vrt$$farm *f, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_bast(vrt$$farm *f, farm_buf *b)
@@ -2020,7 +2020,7 @@ static void on_bast(vrt$$farm *f, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_notmaster(vrt$$farm *f, farm_buf *b)
@@ -2061,7 +2061,7 @@ static void on_notmaster(vrt$$farm *f, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void rebuild_send(vrt$$farm *f, farm_olk *o)
@@ -2114,7 +2114,7 @@ static void rebuild_send(vrt$$farm *f, farm_olk *o)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_rebuild(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2191,7 +2191,7 @@ static void on_rebuild(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void part_b(vrt$$farm *f)
@@ -2250,7 +2250,7 @@ static void part_b(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_commit(vrt$$farm *f, farm_set old_members)
@@ -2375,7 +2375,7 @@ void vrt$$lock_commit(vrt$$farm *f, farm_set old_members)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void finalize(vrt$$farm *f)
@@ -2439,7 +2439,7 @@ static void finalize(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_tick(vrt$$farm *f, uint64_t now)
@@ -2472,7 +2472,7 @@ void vrt$$lock_tick(vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_resume(vrt$$farm *f)
@@ -2513,7 +2513,7 @@ void vrt$$lock_resume(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void start_move(vrt$$farm *f, farm_res *r, unsigned int to)
@@ -2572,7 +2572,7 @@ static void start_move(vrt$$farm *f, farm_res *r, unsigned int to)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_balance(vrt$$farm *f, uint64_t now)
@@ -2632,7 +2632,7 @@ void vrt$$lock_balance(vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_rmaster(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2726,7 +2726,7 @@ static void on_rmaster(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_rmastered(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2791,7 +2791,7 @@ static void on_rmastered(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_newmaster(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2828,7 +2828,7 @@ static void on_newmaster(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_fwd(vrt$$farm *f, farm_buf *b)
@@ -2879,7 +2879,7 @@ static void on_fwd(vrt$$farm *f, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_recv(vrt$$farm *f, unsigned int from, const unsigned char *msg, size_t len)
@@ -3034,7 +3034,7 @@ void vrt$$lock_recv(vrt$$farm *f, unsigned int from, const unsigned char *msg, s
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_lock(vrt$$farm *f, uint32_t mode, struct dlm_lksb *lksb, uint32_t flags, const void *name,
@@ -3162,7 +3162,7 @@ int vrt$$farm_lock(vrt$$farm *f, uint32_t mode, struct dlm_lksb *lksb, uint32_t 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_unlock(vrt$$farm *f, uint32_t lkid, uint32_t flags, struct dlm_lksb *lksb, void *arg, int async)
@@ -3278,7 +3278,7 @@ int vrt$$farm_unlock(vrt$$farm *f, uint32_t lkid, uint32_t flags, struct dlm_lks
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$lock_drop_all(vrt$$farm *f)
@@ -3326,7 +3326,7 @@ void vrt$$lock_drop_all(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_resource_count(vrt$$farm *f)
@@ -3368,7 +3368,7 @@ int vrt$$farm_resource_count(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 dlm_lshandle_t vrt$$farm_create_lockspace(const char *name, unsigned int mode)
@@ -3417,7 +3417,7 @@ dlm_lshandle_t vrt$$farm_create_lockspace(const char *name, unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 dlm_lshandle_t vrt$$farm_open_lockspace(const char *name)
@@ -3442,7 +3442,7 @@ dlm_lshandle_t vrt$$farm_open_lockspace(const char *name)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_ls_pthread_init(dlm_lshandle_t ls)
@@ -3482,7 +3482,7 @@ int vrt$$farm_ls_pthread_init(dlm_lshandle_t ls)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_ls_lock(dlm_lshandle_t ls, uint32_t mode, struct dlm_lksb *lksb, uint32_t flags, const void *name,
@@ -3533,7 +3533,7 @@ int vrt$$farm_ls_lock(dlm_lshandle_t ls, uint32_t mode, struct dlm_lksb *lksb, u
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_ls_unlock(dlm_lshandle_t ls, uint32_t lkid, uint32_t flags, struct dlm_lksb *lksb, void *astarg)
@@ -3569,7 +3569,7 @@ int vrt$$farm_ls_unlock(dlm_lshandle_t ls, uint32_t lkid, uint32_t flags, struct
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's lock manager)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$farm_ls_unlock_wait(dlm_lshandle_t ls, uint32_t lkid, uint32_t flags, struct dlm_lksb *lksb)

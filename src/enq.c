@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -186,7 +186,7 @@ static long            g_sync_usec = 2000;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static vlock *tab_find(uint32_t lkid)
@@ -216,7 +216,7 @@ static vlock *tab_find(uint32_t lkid)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void tab_add(vlock *v)
@@ -243,7 +243,7 @@ static void tab_add(vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void tab_del(vlock *v)
@@ -271,7 +271,7 @@ static void tab_del(vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void drop(vlock *v)                  /* g_lm held                 */
@@ -301,7 +301,7 @@ static void drop(vlock *v)                  /* g_lm held                 */
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int lk_unused(const vlock *v)
@@ -329,7 +329,7 @@ static int lk_unused(const vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void vl_free(vlock *v)
@@ -361,7 +361,7 @@ static void vl_free(vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int map_errno(int e)
@@ -408,7 +408,7 @@ static unsigned int map_errno(int e)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint64_t fnv64(const char *p, size_t n)
@@ -437,7 +437,7 @@ static uint64_t fnv64(const char *p, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint32_t map_flags(unsigned int f)
@@ -480,7 +480,7 @@ static uint32_t map_flags(unsigned int f)
 *   2026-12-28  Bruli       Claude       The settings read with vrt$$env_value and vrt$$env_number, not with getenv
 *   2026-12-28  Bruli       Claude       A VRT_LOCKSPACE too long for a lock space: SS$_NOSUCHDEV, the DLM not asked
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void ls_init(void)
@@ -545,7 +545,7 @@ static void ls_init(void)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A name descriptor STR$ does not read ends the process (was SS$_BADPARAM)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$set_lockspace(const struct dsc$descriptor *name)
@@ -585,7 +585,7 @@ unsigned int vrt$set_lockspace(const struct dsc$descriptor *name)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void lk_register(vlock *v)
@@ -616,7 +616,7 @@ static void lk_register(vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void bast_release(vlock *v)
@@ -660,7 +660,7 @@ static void bast_release(vlock *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void comp_ast(void *arg)
@@ -764,7 +764,7 @@ static void comp_ast(void *arg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void blk_ast(void *arg)
@@ -826,7 +826,7 @@ static void blk_ast(void *arg)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A resource name STR$ does not read ends the process (was SS$_BADPARAM)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int enq_req(int wait, unsigned int efn, unsigned int lkmode,
@@ -1175,7 +1175,7 @@ static unsigned int enq_req(int wait, unsigned int efn, unsigned int lkmode,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int enq_common(int wait, unsigned int efn, unsigned int lkmode,
@@ -1246,7 +1246,7 @@ static unsigned int enq_common(int wait, unsigned int efn, unsigned int lkmode,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$enq(unsigned int efn, unsigned int lkmode, struct _lksb *lksb,
@@ -1290,7 +1290,7 @@ unsigned int sys$enq(unsigned int efn, unsigned int lkmode, struct _lksb *lksb,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$enqw(unsigned int efn, unsigned int lkmode, struct _lksb *lksb,
@@ -1340,7 +1340,7 @@ unsigned int sys$enqw(unsigned int efn, unsigned int lkmode, struct _lksb *lksb,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int deq_one(uint32_t lkid, const void *valblk, unsigned int flags,
@@ -1435,7 +1435,7 @@ static unsigned int deq_one(uint32_t lkid, const void *valblk, unsigned int flag
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int is_descendant(vlock *v, uint32_t root)
@@ -1475,7 +1475,7 @@ static int is_descendant(vlock *v, uint32_t root)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int deq_all(uint32_t root, unsigned int flags, unsigned int mode)
@@ -1523,7 +1523,7 @@ static unsigned int deq_all(uint32_t root, unsigned int flags, unsigned int mode
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int deq_cancel(uint32_t lkid, unsigned int mode)
@@ -1571,7 +1571,7 @@ static unsigned int deq_cancel(uint32_t lkid, unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$deq(unsigned int lkid, void *valblk, unsigned int acmode,

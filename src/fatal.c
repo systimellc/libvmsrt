@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -104,7 +104,7 @@ enum { DIGITS_DEC, DIGITS_HEX_UPPER, DIGITS_HEX_LOWER };
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: no longer static (was fl_text): vm_zone.c builds its lines with it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_text(vrt$$line *l, const char *t)
@@ -134,7 +134,7 @@ void vrt$$line_text(vrt$$line *l, const char *t)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: the body of vrt$$line_text, for a text with a length (farm_lock.c)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_bytes(vrt$$line *l, const char *t, size_t n)
@@ -174,7 +174,7 @@ void vrt$$line_bytes(vrt$$line *l, const char *t, size_t n)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the digits apart from the 0x, with a least number of them
 *   2026-12-28  Bruli       Claude       A third form, hexadecimal in lower case: the names of resources (enq.c)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void line_digits(vrt$$line *l, uint64_t v, int form, unsigned int min)
@@ -224,7 +224,7 @@ static void line_digits(vrt$$line *l, uint64_t v, int form, unsigned int min)
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: no longer static (was fl_num); the digits in line_digits
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_num(vrt$$line *l, uint64_t v, unsigned int base)
@@ -253,7 +253,7 @@ void vrt$$line_num(vrt$$line *l, uint64_t v, unsigned int base)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: new, for the flags of LIB$SHOW_VM_ZONE (was %02X of vsnprintf)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_hex(vrt$$line *l, uint64_t v, unsigned int digits)
@@ -290,7 +290,7 @@ void vrt$$line_hex(vrt$$line *l, uint64_t v, unsigned int digits)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: the names of resources, which snprintf formed (%x, %016llx)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_hex_lower(vrt$$line *l, uint64_t v, unsigned int digits)
@@ -325,7 +325,7 @@ void vrt$$line_hex_lower(vrt$$line *l, uint64_t v, unsigned int digits)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: the columns of VRT$FARM_SHOW, which snprintf made (%-15s)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_pad(vrt$$line *l, size_t from, size_t width)
@@ -366,7 +366,7 @@ void vrt$$line_pad(vrt$$line *l, size_t from, size_t width)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: a text of several lines in a caller's buffer, which snprintf wrote
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$line_put(const vrt$$line *l, char *out, size_t cap)
@@ -406,7 +406,7 @@ int vrt$$line_put(const vrt$$line *l, char *out, size_t cap)
 *   2026-12-30  Bruli       Claude       LIB$_MEMALRFRE has its name: a string used after its block was freed was reported as a number
 *   2026-12-30  Bruli       Claude       LIB$_BADZONE has its name: a failed free of VMSRT's own can end the process with it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void fl_condition(vrt$$line *l, unsigned int c)
@@ -476,7 +476,7 @@ static void fl_condition(vrt$$line *l, unsigned int c)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the system's write, not fprintf (was fl_out)
 *   2026-12-28  Bruli       Claude       Windows: WriteFile to the standard handle, the line end CR LF
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$line_write(const vrt$$line *l, int fd)
@@ -532,7 +532,7 @@ void vrt$$line_write(const vrt$$line *l, int fd)
 *   2026-12-11  Bruli       Claude       New: the descriptor in the report of a program error
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void report_fields(const void *d, int bits)
@@ -597,7 +597,7 @@ typedef struct {
 *   2026-12-11  Bruli       Claude       New: the call stack of the report of a program error
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static _Unwind_Reason_Code stack_one(struct _Unwind_Context *ctx, void *arg)
@@ -634,7 +634,7 @@ static _Unwind_Reason_Code stack_one(struct _Unwind_Context *ctx, void *arg)
 *   2026-12-11  Bruli       Claude       New: the call stack of the report of a program error
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void report_stack(void)
@@ -703,7 +703,7 @@ static void report_stack(void)
 *   2026-12-11  Bruli       Claude       New: the end of the process after a program error
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 VRT$NORETURN static void end_process(void)
@@ -735,7 +735,7 @@ VRT$NORETURN static void end_process(void)
 *   2026-12-11  Bruli       Claude       New: a program can report the program errors VMSRT finds in its own log
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$set_fatal_handler(vrt$fatal_handler handler)
@@ -779,7 +779,7 @@ void vrt$set_fatal_handler(vrt$fatal_handler handler)
 *   2026-12-11  Bruli       Claude       New: the report and the end of the process for every program error
 *   2026-12-12  Bruli       Claude       Moved from vm_zone.c into fatal.c: the wizard links movc.c without the zones
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fatal(const char *routine, unsigned int condition, const char *why, const void *d, int bits)

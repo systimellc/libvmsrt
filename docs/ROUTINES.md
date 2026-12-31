@@ -3,8 +3,8 @@
 How each part of the library behaves, and where it differs from OpenVMS.
 Building, installing and using the library is in `README.md`.
 
-Copyright (C) Bruli, 2026. GNU Lesser General Public License, version 2.1 or
-(at your option) any later version.
+Copyright (C) Bruli, 2026-2027. GNU Lesser General Public License, version
+2.1 or (at your option) any later version.
 
 ## Naming
 

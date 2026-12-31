@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -74,7 +74,7 @@
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       Nothing to move is a branch, not an early return
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int ots$move3(int length_value, const void *source_array,
@@ -120,7 +120,7 @@ unsigned int ots$move3(int length_value, const void *source_array,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A destination of no bytes is a branch, not an early return
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int ots$move5(int source_length, const void *source_array,

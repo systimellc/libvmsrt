@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- vrt_core_test.vcxproj - the tests of the core: block moves, zones, damaged lists, arrays, STR$,
      threads, program errors and the guard pages. Linked with the static library, because it calls
      internal routines too. -->

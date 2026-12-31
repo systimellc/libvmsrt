@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -357,7 +357,7 @@
 *   2026-12-29  Bruli       Claude       arm64: steps of 32 bytes, LDP and STP of two vector registers (inline assembler)
 *   2026-12-29  Bruli       Claude       The assembler explained for a reader who has never seen any ("Reading the assembler in this file")
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void block_move(unsigned char *d, const unsigned char *s, size_t n)
@@ -557,7 +557,7 @@ static void block_move(unsigned char *d, const unsigned char *s, size_t n)
 *   2026-12-29  Bruli       Claude       arm64: steps of 32 bytes, STP of a register that holds the byte eight times (inline assembler)
 *   2026-12-29  Bruli       Claude       The assembler explained for a reader who has never seen any ("Reading the assembler in this file")
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void block_fill(unsigned char *d, unsigned char c, size_t n)
@@ -677,7 +677,7 @@ static void block_fill(unsigned char *d, unsigned char c, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: one routine moves and fills; long blocks by block instruction
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void move_fill(unsigned char *d, const unsigned char *s, size_t n, size_t pad, unsigned char fill)
@@ -758,7 +758,7 @@ static void move_fill(unsigned char *d, const unsigned char *s, size_t n, size_t
 *   2026-12-07  Bruli       Claude       New (the descriptors of LIB$MOVC5_64)
 *   2026-12-11  Bruli       Claude       One expression, one exit: the marks, and only then the class
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int sdesc64_ok(const struct dsc64$descriptor *d)
@@ -807,7 +807,7 @@ static int sdesc64_ok(const struct dsc64$descriptor *d)
 *   2026-12-11  Bruli       Claude       Moves and fills through move_fill; leaves early for errors only
 *   2026-12-11  Bruli       Claude       The core of LIB$MOVC5_64, apart from its check of the caller's descriptors
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int movc_core(const struct dsc64$descriptor *source, const char *fill,
@@ -878,7 +878,7 @@ static unsigned int movc_core(const struct dsc64$descriptor *source, const char 
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: a descriptor LIB$MOVC5_64 does not take ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void desc64_check(const struct dsc64$descriptor *d)
@@ -930,7 +930,7 @@ static void desc64_check(const struct dsc64$descriptor *d)
 *   2026-12-11  Bruli       Claude       Moves and fills through move_fill; leaves early for errors only
 *   2026-12-11  Bruli       Claude       A descriptor it does not take ends the process; the move is movc_core
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$movc5_64(const struct dsc64$descriptor *source, const char *fill,
@@ -964,7 +964,7 @@ unsigned int lib$movc5_64(const struct dsc64$descriptor *source, const char *fil
 *   Date        Designer    Coder        What was changed
 *   2026-12-07  Bruli       Claude       New (the descriptors of vrt$$move and vrt$$fill)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void view64(struct dsc64$descriptor *v, const void *p, uint64_t n)
@@ -1012,7 +1012,7 @@ static void view64(struct dsc64$descriptor *v, const void *p, uint64_t n)
 *   2026-12-11  Bruli       Claude       Calls LIB$MOVC5_64 instead of copying and filling itself
 *   2026-12-11  Bruli       Claude       Calls movc_core: the descriptors it made itself need no check as a caller's
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$movc5(const unsigned short *source_length, const void *source,
@@ -1057,7 +1057,7 @@ unsigned int lib$movc5(const unsigned short *source_length, const void *source,
 *   2026-12-11  Bruli       Claude       Calls LIB$MOVC5_64 instead of copying itself
 *   2026-12-11  Bruli       Claude       Calls movc_core: the descriptors it made itself need no check as a caller's
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$movc3(const unsigned short *length, const void *source,
@@ -1106,7 +1106,7 @@ unsigned int lib$movc3(const unsigned short *length, const void *source,
 *   2026-12-07  Bruli       Claude       One LIB$MOVC5_64 call with 64-bit descriptors, not 65535-byte pieces
 *   2026-12-11  Bruli       Claude       Nothing to move is a branch, not an early return
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$move(void *dst, const void *src, size_t n)
@@ -1145,7 +1145,7 @@ void vrt$$move(void *dst, const void *src, size_t n)
 *   2026-12-07  Bruli       Claude       One LIB$MOVC5_64 call with 64-bit descriptors, not 65535-byte pieces
 *   2026-12-11  Bruli       Claude       Nothing to fill is a branch, not an early return
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fill(void *dst, unsigned char c, size_t n)
@@ -1185,7 +1185,7 @@ void vrt$$fill(void *dst, unsigned char c, size_t n)
 *   2026-12-11  Bruli       Claude       One return, whichever way the file was compiled
 *   2026-12-29  Bruli       Claude       1 for the steps of arm64 as well
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$movc_asm(void)
@@ -1219,7 +1219,7 @@ int vrt$$movc_asm(void)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       The loop ends by its condition; one result, one exit
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$bcmp(const void *a, const void *b, size_t n)
@@ -1254,7 +1254,7 @@ int vrt$$bcmp(const void *a, const void *b, size_t n)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       The loop ends by its condition; one exit
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 const void *vrt$$bfind(const void *s, int c, size_t n)
@@ -1285,7 +1285,7 @@ const void *vrt$$bfind(const void *s, int c, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 size_t vrt$$strlen(const char *s)
@@ -1314,7 +1314,7 @@ size_t vrt$$strlen(const char *s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$streq(const char *a, const char *b)
@@ -1346,7 +1346,7 @@ int vrt$$streq(const char *a, const char *b)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       The loop ends by its condition; one result, one exit
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$contains(const char *s, const char *w)

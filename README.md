@@ -7,7 +7,7 @@ strings and arrays that are passed as OpenVMS descriptors, the `STR$`
 routines on them, and `LIB$MOVC3`/`LIB$MOVC5` in place of the C library's
 memory functions.
 
-Copyright (C) Bruli, 2026.
+Copyright (C) Bruli, 2026-2027.
 
 | Platform | Form | Processors |
 |---|---|---|

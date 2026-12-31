@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: GPL-3.0-only
 #
 # fnheader.py - the function headers of coding standard 3 and the descriptor
@@ -1446,7 +1446,7 @@ def render(fn, desc_lines, history, copyright_line):
 
 def file_copyright(text):
     m = re.search(r'Copyright \(C\) ([^\n*]+)', text[:2000])
-    return ('(C) ' + m.group(1).strip()) if m else '(C) Bruli, 2026'
+    return ('(C) ' + m.group(1).strip()) if m else '(C) Bruli, 2026-2027'
 
 
 def prototype_comments(project):

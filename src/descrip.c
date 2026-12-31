@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -76,7 +76,7 @@ _Static_assert(VRT$K_MAX_DIMCT == 255, "dsc$b_dimct is a byte: every value but 0
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static char **a0p(const void *d)
@@ -102,7 +102,7 @@ static char **a0p(const void *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int *coefp(const void *d)
@@ -129,7 +129,7 @@ static int *coefp(const void *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int *boundp(const void *d)
@@ -156,7 +156,7 @@ static int *boundp(const void *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned char aflags(const void *d)
@@ -185,7 +185,7 @@ static unsigned char aflags(const void *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void set_aflags(void *d, unsigned char b)
@@ -213,7 +213,7 @@ static void set_aflags(void *d, unsigned char b)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       One exit: the size in a variable
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t elem_bytes(const void *d)
@@ -259,7 +259,7 @@ static void agree(const char *routine, const void *d);
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *   2026-12-29  Bruli       Claude       A descriptor whose parts do not agree, and an NCA descriptor without bounds, end the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int check(const char *routine, const void *d)
@@ -320,7 +320,7 @@ static unsigned int check(const char *routine, const void *d)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       The three layouts are three branches; no early return
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void strides(const void *d, int64_t *st)
@@ -370,7 +370,7 @@ static void strides(const void *d, int64_t *st)
 *   Date        Designer    Coder        What was changed
 *   2026-12-29  Bruli       Claude       New: bounds, multipliers, size and A0 of a descriptor are held against each other
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void agree(const char *routine, const void *d)
@@ -449,7 +449,7 @@ static void agree(const char *routine, const void *d)
 *   2026-12-28  Bruli       Claude       Up to 255 dimensions, all the descriptor's byte holds (the limit was 31)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_init(void *desc, unsigned int class_code,
@@ -544,7 +544,7 @@ unsigned int vrt$array_init(void *desc, unsigned int class_code,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_bounds(const void *desc, unsigned int dim,
@@ -583,7 +583,7 @@ unsigned int vrt$array_bounds(const void *desc, unsigned int dim,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_count(const void *desc, uint64_t *count)
@@ -630,7 +630,7 @@ unsigned int vrt$array_count(const void *desc, uint64_t *count)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *   2026-12-29  Bruli       Claude       An element outside the memory of a class A array is refused (a descriptor without bounds)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_elem(const void *desc, const int *sub, char **addr)
@@ -691,7 +691,7 @@ unsigned int vrt$array_elem(const void *desc, const int *sub, char **addr)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       The loop ends by its condition, one exit; stands before vrt$array_iterate
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int odo_next(const void *d, int *sub)
@@ -739,7 +739,7 @@ static int odo_next(const void *d, int *sub)
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_iterate(const void *desc, vrt$array_cb cb, void *arg)
@@ -795,7 +795,7 @@ unsigned int vrt$array_iterate(const void *desc, vrt$array_cb cb, void *arg)
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_section(void *nca, const void *src, const int *lo,
@@ -865,7 +865,7 @@ unsigned int vrt$array_section(void *nca, const void *src, const int *lo,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void extent(const void *d, const int64_t *st, uintptr_t *lo, uintptr_t *hi)
@@ -903,7 +903,7 @@ static void extent(const void *d, const int64_t *st, uintptr_t *lo, uintptr_t *h
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static char *elem_at(const void *d, const int *sub, const int64_t *st)
@@ -944,7 +944,7 @@ static char *elem_at(const void *d, const int *sub, const int64_t *st)
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *   2026-12-30  Bruli       Claude       The free of the temporary block is checked: a failure ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_copy(void *dst, const void *src)
@@ -1026,7 +1026,7 @@ unsigned int vrt$array_copy(void *dst, const void *src)
 *   2026-12-28  Bruli       Claude       The scratch descriptor is declared as one, not as bytes cast to one
 *   2026-12-29  Bruli       Claude       The limit of dimensions has VMSRT's name, VRT$K_MAX_DIMCT
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_alloc(const unsigned int *zone_id, unsigned int dtype,
@@ -1084,7 +1084,7 @@ unsigned int vrt$array_alloc(const unsigned int *zone_id, unsigned int dtype,
 *   2026-12-11  Bruli       Claude       A descriptor that is no array descriptor ends the process (check)
 *   2026-12-11  Bruli       Claude       An array VRT$ARRAY_ALLOC did not make ends the process (was LIB$_BADBLOADR)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$array_free(const unsigned int *zone_id,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- check.vcxproj - runs the tests. Not part of the solution's build: right-click it and choose
      Build, or msbuild projects\check.vcxproj /p:Configuration=Release /p:Platform=x64. A test that
      fails is an error of this build. The last two steps - that the library takes nothing from

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -144,7 +144,7 @@ typedef struct {
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int sock_err(void)
@@ -173,7 +173,7 @@ static int sock_err(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void sock_close(sock_t s)
@@ -205,7 +205,7 @@ static void sock_close(sock_t s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int sock_nonblock(sock_t s, int tcp)
@@ -242,7 +242,7 @@ static int sock_nonblock(sock_t s, int tcp)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int do_poll(pfd_t *p, size_t n, int ms)
@@ -271,7 +271,7 @@ static int do_poll(pfd_t *p, size_t n, int ms)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void net_init_once(void)
@@ -304,7 +304,7 @@ static vrt$$once_t g_net_once = VRT$ONCE_INIT;
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int split_addr(const char *a, char host[FARM_ADDRLEN + 1], char port[8])
@@ -346,7 +346,7 @@ static int split_addr(const char *a, char host[FARM_ADDRLEN + 1], char port[8])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static sock_t dial(const char *addr)
@@ -399,7 +399,7 @@ static sock_t dial(const char *addr)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static sock_t listen_on(const char *addr)
@@ -450,7 +450,7 @@ static sock_t listen_on(const char *addr)
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *   2026-12-11  Bruli       Claude       The loopback address written as its bytes; htonl is not called any more
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static sock_t wake_socket(void)
@@ -501,7 +501,7 @@ static sock_t wake_socket(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int queue_raw(vrt$$farm *f, farm_link *l, const unsigned char *p, size_t n)
@@ -546,7 +546,7 @@ static int queue_raw(vrt$$farm *f, farm_link *l, const unsigned char *p, size_t 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void nonce_of(uint64_t c, unsigned char nonce[12])
@@ -579,7 +579,7 @@ static void nonce_of(uint64_t c, unsigned char nonce[12])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int queue_sealed(vrt$$farm *f, farm_link *l, const unsigned char *m, size_t n)
@@ -620,7 +620,7 @@ static int queue_sealed(vrt$$farm *f, farm_link *l, const unsigned char *m, size
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_link *link_of(const vrt$$farm *f, unsigned int id)
@@ -646,7 +646,7 @@ static farm_link *link_of(const vrt$$farm *f, unsigned int id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$net_wake(vrt$$farm *f)
@@ -679,7 +679,7 @@ void vrt$$net_wake(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$net_send(vrt$$farm *f, unsigned int to, const unsigned char *msg, size_t len)
@@ -715,7 +715,7 @@ int vrt$$net_send(vrt$$farm *f, unsigned int to, const unsigned char *msg, size_
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$net_join_reply(vrt$$farm *f, void *jl, const unsigned char *msg, size_t len)
@@ -756,7 +756,7 @@ int vrt$$net_join_reply(vrt$$farm *f, void *jl, const unsigned char *msg, size_t
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void link_kill(vrt$$farm *f, farm_link *l)
@@ -793,7 +793,7 @@ static void link_kill(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$net_drop(vrt$$farm *f, unsigned int id)
@@ -828,7 +828,7 @@ void vrt$$net_drop(vrt$$farm *f, unsigned int id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$net_retire(vrt$$farm *f, unsigned int id)
@@ -874,7 +874,7 @@ void vrt$$net_retire(vrt$$farm *f, unsigned int id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int make_hello(farm_link *l, unsigned int group, unsigned int from, unsigned int to, const char *name,
@@ -916,7 +916,7 @@ static int make_hello(farm_link *l, unsigned int group, unsigned int from, unsig
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t plain_frame(const unsigned char *p, size_t n, unsigned char *out)
@@ -954,7 +954,7 @@ static size_t plain_frame(const unsigned char *p, size_t n, unsigned char *out)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void derive_keys(farm_link *l, const unsigned char key[FARM_KEYLEN], const unsigned char *dh, size_t dn,
@@ -995,7 +995,7 @@ static void derive_keys(farm_link *l, const unsigned char key[FARM_KEYLEN], cons
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void send_auth(vrt$$farm *f, farm_link *l)
@@ -1030,7 +1030,7 @@ static void send_auth(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int parse_hello(const unsigned char *h, size_t n, unsigned int *group, unsigned int *from, unsigned int *to,
@@ -1082,7 +1082,7 @@ static int parse_hello(const unsigned char *h, size_t n, unsigned int *group, un
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_hello_frame(vrt$$farm *f, farm_link *l, const unsigned char *h, size_t n)
@@ -1154,7 +1154,7 @@ static void on_hello_frame(vrt$$farm *f, farm_link *l, const unsigned char *h, s
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_auth_frame(vrt$$farm *f, farm_link *l, const unsigned char *m, size_t n)
@@ -1202,7 +1202,7 @@ static void on_auth_frame(vrt$$farm *f, farm_link *l, const unsigned char *m, si
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_frame(vrt$$farm *f, farm_link *l, const unsigned char *fr, size_t n)
@@ -1265,7 +1265,7 @@ static void on_frame(vrt$$farm *f, farm_link *l, const unsigned char *fr, size_t
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_link *link_new(vrt$$farm *f, sock_t s, int dialer, unsigned int peer, int state)
@@ -1306,7 +1306,7 @@ static farm_link *link_new(vrt$$farm *f, sock_t s, int dialer, unsigned int peer
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void link_free(vrt$$farm *f, farm_link *l)
@@ -1347,7 +1347,7 @@ static void link_free(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void link_read(vrt$$farm *f, farm_link *l)
@@ -1414,7 +1414,7 @@ static void link_read(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void link_write(vrt$$farm *f, farm_link *l)
@@ -1458,7 +1458,7 @@ static void link_write(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void connected(vrt$$farm *f, farm_link *l)
@@ -1496,7 +1496,7 @@ static void connected(vrt$$farm *f, farm_link *l)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int wants_dial(const vrt$$farm *f, unsigned int k, uint64_t now)
@@ -1539,7 +1539,7 @@ static int wants_dial(const vrt$$farm *f, unsigned int k, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static VRT$THREAD_RTN(net_thread, arg)
@@ -1710,7 +1710,7 @@ static VRT$THREAD_RTN(net_thread, arg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$net_start(vrt$$farm *f, const char *listen_addr)
@@ -1765,7 +1765,7 @@ unsigned int vrt$$net_start(vrt$$farm *f, const char *listen_addr)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$net_stop(vrt$$farm *f, int abrupt)
@@ -1808,7 +1808,7 @@ void vrt$$net_stop(vrt$$farm *f, int abrupt)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int wait_io(sock_t s, short events, uint64_t deadline)
@@ -1848,7 +1848,7 @@ static int wait_io(sock_t s, short events, uint64_t deadline)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int send_all(sock_t s, const unsigned char *p, size_t n, uint64_t deadline)
@@ -1887,7 +1887,7 @@ static int send_all(sock_t s, const unsigned char *p, size_t n, uint64_t deadlin
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t recv_frame(sock_t s, unsigned char *buf, size_t cap, uint64_t deadline)
@@ -1951,7 +1951,7 @@ static size_t recv_frame(sock_t s, unsigned char *buf, size_t cap, uint64_t dead
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's circuits)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$net_join(const char *member, const char *self_name, unsigned int group,

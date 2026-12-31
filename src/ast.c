@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -137,7 +137,7 @@ static int             g_wake;             /* $WAKE pending                */
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int deliverable(unsigned int m)
@@ -166,7 +166,7 @@ static int deliverable(unsigned int m)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void acb_uncharge(vrt$$acb *a)
@@ -194,7 +194,7 @@ static void acb_uncharge(vrt$$acb *a)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void acb_free_locked(vrt$$acb *a)
@@ -233,7 +233,7 @@ static void acb_free_locked(vrt$$acb *a)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void *ast_thread(void *arg)
@@ -303,7 +303,7 @@ static void *ast_thread(void *arg)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       VRT_ASTLM read with vrt$$env_number: no getenv, no strtoul; digits alone
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void ast_init(void)
@@ -358,7 +358,7 @@ static void ast_init(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$acb_alloc(vrt$$acb **out)
@@ -413,7 +413,7 @@ unsigned int vrt$$acb_alloc(vrt$$acb **out)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$acb_queue(vrt$$acb *a, vrt$ast_rtn rtn, vms_arg_t prm,
@@ -462,7 +462,7 @@ void vrt$$acb_queue(vrt$$acb *a, vrt$ast_rtn rtn, vms_arg_t prm,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$acb_release(vrt$$acb *a, int cancel)
@@ -502,7 +502,7 @@ void vrt$$acb_release(vrt$$acb *a, int cancel)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$ast_queue(vrt$ast_rtn rtn, vms_arg_t prm, unsigned int mode)
@@ -535,7 +535,7 @@ unsigned int vrt$$ast_queue(vrt$ast_rtn rtn, vms_arg_t prm, unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$set_astlm(unsigned int limit, unsigned int *previous)
@@ -565,7 +565,7 @@ unsigned int vrt$set_astlm(unsigned int limit, unsigned int *previous)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$in_ast(void)
@@ -603,7 +603,7 @@ int vrt$$in_ast(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$mode_enter(unsigned int mode)
@@ -645,7 +645,7 @@ void vrt$$mode_enter(unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$mode_leave(unsigned int mode)
@@ -685,7 +685,7 @@ void vrt$$mode_leave(unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$dclast(vrt$ast_rtn astadr, vms_arg_t astprm, unsigned int acmode)
@@ -720,7 +720,7 @@ unsigned int sys$dclast(vrt$ast_rtn astadr, vms_arg_t astprm, unsigned int acmod
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$setast(char enbflg)
@@ -767,7 +767,7 @@ unsigned int sys$setast(char enbflg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$efn_check(unsigned int efn)
@@ -798,7 +798,7 @@ int vrt$$efn_check(unsigned int efn)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$setef(unsigned int efn)
@@ -833,7 +833,7 @@ unsigned int sys$setef(unsigned int efn)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$clref(unsigned int efn)
@@ -867,7 +867,7 @@ unsigned int sys$clref(unsigned int efn)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$readef(unsigned int efn, unsigned int *state)
@@ -905,7 +905,7 @@ unsigned int sys$readef(unsigned int efn, unsigned int *state)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int wait_mask(unsigned int efn, uint32_t mask, int all)
@@ -942,7 +942,7 @@ static unsigned int wait_mask(unsigned int efn, uint32_t mask, int all)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$waitfr(unsigned int efn)
@@ -971,7 +971,7 @@ unsigned int sys$waitfr(unsigned int efn)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$wflor(unsigned int efn, unsigned int mask)
@@ -998,7 +998,7 @@ unsigned int sys$wflor(unsigned int efn, unsigned int mask)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$wfland(unsigned int efn, unsigned int mask)
@@ -1024,7 +1024,7 @@ unsigned int sys$wfland(unsigned int efn, unsigned int mask)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$hiber(void)
@@ -1058,7 +1058,7 @@ unsigned int sys$hiber(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$wake(const unsigned int *pidadr,

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -51,7 +51,7 @@ int dlm_mock_resource_count(void);
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the $ENQ test on the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int dlm_mock_resource_count(void)

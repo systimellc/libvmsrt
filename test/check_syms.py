@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # check_syms.py - what the library takes from outside, and what it gives

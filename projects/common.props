@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!--
   common.props - settings shared by the projects of libvmsrt.sln, imported by
   each .vcxproj after Microsoft.Cpp.props.

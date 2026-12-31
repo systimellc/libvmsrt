@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- vmsrt_static.vcxproj - vmsrt_static.lib: all of the library. A program links it to have its own
      copy; vmsrt.vcxproj makes vmsrt.dll of it, so the sources are compiled once and named once.
      After the build check-syms.ps1 looks for calls of the C library's memory and string functions.

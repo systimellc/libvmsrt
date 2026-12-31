@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -98,7 +98,7 @@ static const char *PRV_NAMES[] = {
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void prv_init(void)
@@ -148,7 +148,7 @@ static void prv_init(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$has_priv(int bit)
@@ -179,7 +179,7 @@ int vrt$$has_priv(int bit)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 uint64_t vrt$get_privs(int which)
@@ -228,7 +228,7 @@ uint64_t vrt$get_privs(int which)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$setprv(char enbflg, const uint64_t *prvadr, char prmflg,
@@ -276,7 +276,7 @@ unsigned int sys$setprv(char enbflg, const uint64_t *prvadr, char prmflg,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$cur_mode(void)
@@ -301,7 +301,7 @@ unsigned int vrt$$cur_mode(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$get_mode(void)
@@ -328,7 +328,7 @@ unsigned int vrt$get_mode(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$set_thread_mode(unsigned int mode)
@@ -353,7 +353,7 @@ void vrt$$set_thread_mode(unsigned int mode)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$arg_count(void)
@@ -382,7 +382,7 @@ unsigned int vrt$arg_count(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$last_fault(int *sig, void **addr)
@@ -436,7 +436,7 @@ static const int        FAULT_SIGS[] = { SIGSEGV, SIGBUS, SIGFPE, SIGILL, 0 };
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void fault_handler(int sig, siginfo_t *si, void *uc)
@@ -477,7 +477,7 @@ static void fault_handler(int sig, siginfo_t *si, void *uc)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void sig_init(void)
@@ -524,7 +524,7 @@ static void sig_init(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int fault_status(int sig, int code)
@@ -608,7 +608,7 @@ typedef int (*F32)(A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int call_args(vrt$cm_rtn r, unsigned int n, const A *a)
@@ -677,7 +677,7 @@ static int call_args(vrt$cm_rtn r, unsigned int n, const A *a)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int change_mode(unsigned int target, vrt$cm_rtn routin,
@@ -773,7 +773,7 @@ static unsigned int change_mode(unsigned int target, vrt$cm_rtn routin,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$cmkrnl(vrt$cm_rtn routin, const vms_arg_t *arglst)
@@ -802,7 +802,7 @@ unsigned int sys$cmkrnl(vrt$cm_rtn routin, const vms_arg_t *arglst)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$cmexec(vrt$cm_rtn routin, const vms_arg_t *arglst)
@@ -832,7 +832,7 @@ unsigned int sys$cmexec(vrt$cm_rtn routin, const vms_arg_t *arglst)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$cmkrnl_64(vrt$cm_rtn routin, const vms_arg_t *arglst)
@@ -862,7 +862,7 @@ unsigned int sys$cmkrnl_64(vrt$cm_rtn routin, const vms_arg_t *arglst)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int sys$cmexec_64(vrt$cm_rtn routin, const vms_arg_t *arglst)

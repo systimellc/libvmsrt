@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -351,7 +351,7 @@ static size_t          g_pagesize;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint64_t mix64(uint64_t x)
@@ -395,7 +395,7 @@ static void trailer_vals(const struct zone *z, const char *b, uint64_t n,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t pagesize(void)
@@ -432,7 +432,7 @@ static size_t pagesize(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void make_kname(char *out, const char *name)
@@ -505,7 +505,7 @@ static void make_kname(char *out, const char *name)
 *   2026-12-28  Bruli       Claude       A value that does not fit is told apart from none (-1), for enq.c
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: macOS and iOS
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$env_value(const char *name, char *out, size_t cap)
@@ -581,7 +581,7 @@ int vrt$$env_value(const char *name, char *out, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New, in place of getenv with strtoul (ast.c) and strtol (enq.c)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$env_number(const char *name, uint64_t max, uint64_t *v)
@@ -639,7 +639,7 @@ int vrt$$env_number(const char *name, uint64_t max, uint64_t *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void *nx_map(size_t len, size_t guard, const char *kname, int *named)
@@ -677,7 +677,7 @@ static void *nx_map(size_t len, size_t guard, const char *kname, int *named)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void nx_unmap(void *m, size_t maplen)
@@ -728,7 +728,7 @@ static void nx_unmap(void *m, size_t maplen)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: new, for macOS and iOS
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void *nx_map(size_t len, size_t guard, const char *kname, int *named)
@@ -778,7 +778,7 @@ static pthread_once_t g_naming_once = PTHREAD_ONCE_INIT;
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the setting read with env_value, not with getenv
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void naming_probe(void)
@@ -824,7 +824,7 @@ static void naming_probe(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int memfd_nx(const char *kname)
@@ -867,7 +867,7 @@ static int memfd_nx(const char *kname)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void *nx_map(size_t len, size_t guard, const char *kname, int *named)
@@ -922,7 +922,7 @@ static void *nx_map(size_t len, size_t guard, const char *kname, int *named)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void nx_unmap(void *m, size_t maplen)
@@ -953,7 +953,7 @@ static void nx_unmap(void *m, size_t maplen)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint64_t hdr_sum(const zone *z, const char *b)
@@ -986,7 +986,7 @@ static uint64_t hdr_sum(const zone *z, const char *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void trailer_vals(const zone *z, const char *b, uint64_t n, uint64_t t[2])
@@ -1030,7 +1030,7 @@ static void trailer_vals(const zone *z, const char *b, uint64_t n, uint64_t t[2]
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: a keyed sum for the blocks of the free list and the lookaside lists
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint64_t list_sum(const zone *z, const char *b, uint64_t link)
@@ -1061,7 +1061,7 @@ static uint64_t list_sum(const zone *z, const char *b, uint64_t link)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void set_tags(zone *z, char *b, uint64_t nbytes)
@@ -1100,7 +1100,7 @@ static void set_tags(zone *z, char *b, uint64_t nbytes)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int tags_bad(const zone *z, const char *b)
@@ -1146,7 +1146,7 @@ static int tags_bad(const zone *z, const char *b)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the message built in a line of VMSRT's own, not by fprintf
 *   2026-12-29  Bruli       Claude       Kind 3: freed memory that no longer holds its fill
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void report_bad(zone *z, const char *b, int kind)
@@ -1213,7 +1213,7 @@ static void report_bad(zone *z, const char *b, int kind)
 *   Date        Designer    Coder        What was changed
 *   2026-12-30  Bruli       Claude       New: a write into freed memory is a program error and ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 VRT$NORETURN static void freed_written(const char *routine, zone *z, const char *b,
@@ -1257,7 +1257,7 @@ VRT$NORETURN static void freed_written(const char *routine, zone *z, const char 
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void set_hdr(zone *z, char *b, size_t head)
@@ -1300,7 +1300,7 @@ static void set_hdr(zone *z, char *b, size_t head)
 *   2026-12-28  Bruli       Claude       Was link_free: writes the header, the keyed sum and the footer as well
 *   2026-12-28  Bruli       Claude       Counts the node (nfree)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void make_free(zone *z, char *b, size_t size, size_t pin)
@@ -1338,7 +1338,7 @@ static void make_free(zone *z, char *b, size_t size, size_t pin)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       Counts the node out (nfree)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void unlink_free(zone *z, char *b)
@@ -1371,7 +1371,7 @@ static void unlink_free(zone *z, char *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t block_size_for(zone *z, uint64_t nbytes)
@@ -1413,7 +1413,7 @@ static size_t block_size_for(zone *z, uint64_t nbytes)
 *   2026-12-28  Bruli       Claude       The area's one free block made by make_free, with its keyed sum
 *   2026-12-29  Bruli       Claude       The free memory of a new area holds the zone's fill (user pages, LIB$M_VM_FREE_FILL1)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static area *area_new(zone *z, size_t need)
@@ -1486,7 +1486,7 @@ static area *area_new(zone *z, size_t need)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void area_release(zone *z, area *a)
@@ -1521,7 +1521,7 @@ static void area_release(zone *z, area *a)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static area *area_of(zone *z, const char *p)
@@ -1623,7 +1623,7 @@ static area *area_of(zone *z, const char *p)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       New: a free block by itself, the first half of fnode_ok
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int fblk_ok(zone *z, const char *b)
@@ -1673,7 +1673,7 @@ static int fblk_ok(zone *z, const char *b)
 *   2026-12-28  Bruli       Claude       The node and both neighbours must carry the zone's keyed sum (fblk_ok)
 *   2026-12-28  Bruli       Claude       A node with a previous one is not the head: links that make the list a ring are refused
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int fnode_ok(zone *z, const fblk *f)
@@ -1740,7 +1740,7 @@ static int fnode_ok(zone *z, const fblk *f)
 *   2026-12-28  Bruli       Claude       The end of the area must still be marked as that: ff_free reads its header
 *   2026-12-28  Bruli       Claude       Stands before ff_alloc, which examines a block before it takes it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int neighbours_ok(zone *z, char *b)
@@ -1838,7 +1838,7 @@ static int all_fill(const char *p, size_t n, unsigned char c);
 *   2026-12-29  Bruli       Claude       A zone that can get no area lets the quarantine go before it has no memory
 *   2026-12-30  Bruli       Claude       Freed memory that was written to ends the process; it was LIB$_BADTAGVAL
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static char *ff_alloc(zone *z, size_t bs)
@@ -1945,7 +1945,7 @@ static char *ff_alloc(zone *z, size_t bs)
 *   2026-12-28  Bruli       Claude       The merged block made by make_free; the sum of a block merged in front ends
 *   2026-12-29  Bruli       Claude       What comes to lie inside a merged block gets the fill: headers, sum and size
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void ff_free(zone *z, char *b)
@@ -2009,7 +2009,7 @@ static void ff_free(zone *z, char *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static lalist *la_find(zone *z, size_t bs, int create)
@@ -2065,7 +2065,7 @@ static lalist *la_find(zone *z, size_t bs, int create)
 *   2026-12-28  Bruli       Claude       New: a parked block examined in one place, with its size and keyed sum
 *   2026-12-30  Bruli       Claude       A block that waits in the quarantine is no entry of a lookaside list
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int la_ok(zone *z, const lalist *l, const char *b)
@@ -2117,7 +2117,7 @@ static vrt$$once_t g_default_once = VRT$ONCE_INIT;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void default_zone_init(void)
@@ -2150,7 +2150,7 @@ static void default_zone_init(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static zone *zone_get(const unsigned int *zone_id, unsigned int *status)
@@ -2194,7 +2194,7 @@ static zone *zone_get(const unsigned int *zone_id, unsigned int *status)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor STR$ does not read ends the process (was: no text)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void desc_text(const struct dsc$descriptor *d, char *out, size_t n)
@@ -2254,7 +2254,7 @@ static void desc_text(const struct dsc$descriptor *d, char *out, size_t n)
 *   2026-12-28  Bruli       Claude       The smallest block holds a free block's keyed sum beside its footer
 *   2026-12-29  Bruli       Claude       The fill of freed memory is set for every zone: 0xFF with LIB$M_VM_FREE_FILL1, else 0
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$create_vm_zone(unsigned int *zone_id,
@@ -2430,7 +2430,7 @@ unsigned int lib$create_vm_zone(unsigned int *zone_id,
 *   2026-12-28  Bruli       Claude       The count of the free list's nodes is cleared with the list
 *   2026-12-29  Bruli       Claude       The quarantine is cleared with the areas its blocks lay in
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void zone_clear(zone *z)
@@ -2490,7 +2490,7 @@ static void zone_clear(zone *z)
 *   2026-12-30  Bruli       Claude       The blocks that wait in the quarantine are examined before the zone goes
 *   2026-12-30  Bruli       Claude       A waiting block that was written to ends the process; it was LIB$_BADTAGVAL
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$delete_vm_zone(const unsigned int *zone_id)
@@ -2544,7 +2544,7 @@ unsigned int lib$delete_vm_zone(const unsigned int *zone_id)
 *   2026-12-30  Bruli       Claude       The blocks that wait in the quarantine are examined before the zone is reset
 *   2026-12-30  Bruli       Claude       A waiting block that was written to ends the process; it was LIB$_BADTAGVAL
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$reset_vm_zone(const unsigned int *zone_id)
@@ -2595,7 +2595,7 @@ static unsigned int verify_locked(zone *z, const char *found_by);
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       A parked block gets the keyed sum of its address, its size and its link
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void release_block(zone *z, char *b)
@@ -2642,7 +2642,7 @@ static void release_block(zone *z, char *b)
 *   2026-12-29  Bruli       Claude       New: freed memory is held against its fill
 *   2026-12-30  Bruli       Claude       In steps of FILL_STEP bytes with no way out inside a step, for the compiler to widen
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int all_fill(const char *p, size_t n, unsigned char c)
@@ -2680,7 +2680,7 @@ static int all_fill(const char *p, size_t n, unsigned char c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-29  Bruli       Claude       New (the quarantine)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int quar_ok(zone *z, const char *b, size_t bs)
@@ -2733,7 +2733,7 @@ static int quar_ok(zone *z, const char *b, size_t bs)
 *   2026-12-29  Bruli       Claude       New (the quarantine)
 *   2026-12-30  Bruli       Claude       A block that was written to ends the process (routine: who is named in the report)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int quar_out(zone *z, int listed, const char *routine)
@@ -2795,7 +2795,7 @@ static unsigned int quar_out(zone *z, int listed, const char *routine)
 *   2026-12-29  Bruli       Claude       New (the quarantine)
 *   2026-12-30  Bruli       Claude       Takes the name of the routine for the report of a block that was written to
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int quar_drain(zone *z, int listed, const char *routine)
@@ -2837,7 +2837,7 @@ static unsigned int quar_drain(zone *z, int listed, const char *routine)
 *   2026-12-30  Bruli       Claude       A block larger than QUAR_BYTES does not enter, and pushes no other out
 *   2026-12-30  Bruli       Claude       Takes the name of the routine for the report of a block that was written to
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int quar_in(zone *z, char *b, const char *routine)
@@ -2896,7 +2896,7 @@ static unsigned int quar_in(zone *z, char *b, const char *routine)
 *   Date        Designer    Coder        What was changed
 *   2026-12-29  Bruli       Claude       New (the quarantine)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$zone_flush(const unsigned int *zone_id)
@@ -2953,7 +2953,7 @@ unsigned int vrt$$zone_flush(const unsigned int *zone_id)
 *   2026-12-29  Bruli       Claude       A parked block is handed out only if its memory still holds the fill
 *   2026-12-30  Bruli       Claude       Freed memory that was written to ends the process, also when the full check finds it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int get_common(uint64_t nbytes, void *base,
@@ -3055,7 +3055,7 @@ static unsigned int get_common(uint64_t nbytes, void *base,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int block_of(zone *z, const char *p, char **pb)
@@ -3116,7 +3116,7 @@ static unsigned int block_of(zone *z, const char *p, char **pb)
 *   2026-12-30  Bruli       Claude       A free without a size only in a zone made with LIB$M_VM_BOUNDARY_TAGS; a size of 0 no longer skips the comparison
 *   2026-12-30  Bruli       Claude       A block leaving the quarantine that was written to ends the process, also when the full check finds it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int free_common(uint64_t nbytes, int given, const void *base,
@@ -3207,7 +3207,7 @@ static unsigned int free_common(uint64_t nbytes, int given, const void *base,
 *   Date        Designer    Coder        What was changed
 *   2026-12-06  Bruli       Claude       Taken out of vrt$vm_check, size comparison added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int check_common(const void *base_address, const unsigned int *zone_id, uint64_t nbytes)
@@ -3253,7 +3253,7 @@ static unsigned int check_common(const void *base_address, const unsigned int *z
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-06  Bruli       Claude       Body moved to check_common
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$vm_check(const void *base_address, const unsigned int *zone_id)
@@ -3281,7 +3281,7 @@ unsigned int vrt$vm_check(const void *base_address, const unsigned int *zone_id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$zcheck(unsigned int zone_id, const void *p)
@@ -3311,7 +3311,7 @@ unsigned int vrt$$zcheck(unsigned int zone_id, const void *p)
 *   Date        Designer    Coder        What was changed
 *   2026-12-06  Bruli       Claude       New: the length of a class D string is checked
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$zcheck_len(unsigned int zone_id, const void *p, uint64_t n)
@@ -3345,7 +3345,7 @@ unsigned int vrt$$zcheck_len(unsigned int zone_id, const void *p, uint64_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
@@ -3382,7 +3382,7 @@ unsigned int lib$get_vm(const int *number_of_bytes, void *base_address,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-30  Bruli       Claude       A size of 0 is LIB$_BADBLOSIZ; it was taken as "size not known" and freed the block unchecked
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$free_vm(const int *number_of_bytes, const void *base_address,
@@ -3415,7 +3415,7 @@ unsigned int lib$free_vm(const int *number_of_bytes, const void *base_address,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$get_vm_64(const uint64_t *number_of_bytes, void *base_address,
@@ -3447,7 +3447,7 @@ unsigned int lib$get_vm_64(const uint64_t *number_of_bytes, void *base_address,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-30  Bruli       Claude       A size of 0 is LIB$_BADBLOSIZ, as for LIB$FREE_VM
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$free_vm_64(const uint64_t *number_of_bytes,
@@ -3496,7 +3496,7 @@ static vrt$$mutex g_pmtx = VRT$MUTEX_INITIALIZER;
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-08  Bruli       Claude       A guard page behind the pages
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$get_vm_page(const unsigned int *number_of_pagelets,
@@ -3546,7 +3546,7 @@ unsigned int lib$get_vm_page(const unsigned int *number_of_pagelets,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-08  Bruli       Claude       Unmaps the guard page too
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$free_vm_page(const unsigned int *number_of_pagelets,
@@ -3624,7 +3624,7 @@ unsigned int lib$free_vm_page(const unsigned int *number_of_pagelets,
 *   2026-12-29  Bruli       Claude       Free, parked and waiting blocks are held against the fill; the quarantine is examined
 *   2026-12-30  Bruli       Claude       found_by: freed memory that was written to ends the process, unless LIB$VERIFY_VM_ZONE asks
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int verify_locked(zone *z, const char *found_by)
@@ -3748,7 +3748,7 @@ static unsigned int verify_locked(zone *z, const char *found_by)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$verify_vm_zone(const unsigned int *zone_id)
@@ -3785,7 +3785,7 @@ unsigned int lib$verify_vm_zone(const unsigned int *zone_id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$find_vm_zone(unsigned int *context, unsigned int *zone_id)
@@ -3825,7 +3825,7 @@ unsigned int lib$find_vm_zone(unsigned int *context, unsigned int *zone_id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: new (was %d of vsnprintf)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void show_int(vrt$$line *l, int v)
@@ -3869,7 +3869,7 @@ static void show_int(vrt$$line *l, int v)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: takes the finished line (was show_line: vsnprintf, fprintf)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: keeps the action routine's status, which was dropped
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void show_out(lib$vm_action_rtn act, void *arg, vrt$$line *l, unsigned int *st)
@@ -3923,7 +3923,7 @@ static void show_out(lib$vm_action_rtn act, void *arg, vrt$$line *l, unsigned in
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.0: free-list entries examined (fnode_ok) before they are listed
 *   2026-12-30  Bruli       Claude       A line for the quarantine: the blocks that wait, and those found damaged when they left
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int lib$show_vm_zone(const unsigned int *zone_id,
@@ -4085,7 +4085,7 @@ unsigned int lib$show_vm_zone(const unsigned int *zone_id,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$zone_stats(const unsigned int *zone_id, uint64_t *bytes_mapped,
@@ -4132,7 +4132,7 @@ unsigned int vrt$zone_stats(const unsigned int *zone_id, uint64_t *bytes_mapped,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-08  Bruli       Claude       The control block and the guard's exact start checked too
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$zone_check_nx(const unsigned int *zone_id)
@@ -4198,7 +4198,7 @@ unsigned int vrt$zone_check_nx(const unsigned int *zone_id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: new, the counterpart of maps_line on Linux
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int region_of(vm_address_t addr, vm_address_t *lo, vm_address_t *hi, vm_prot_t *prot)
@@ -4244,7 +4244,7 @@ static int region_of(vm_address_t addr, vm_address_t *lo, vm_address_t *hi, vm_p
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: new, for macOS and iOS
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int guarded_rw(const char *base, size_t len, int guard)
@@ -4288,7 +4288,7 @@ static int guarded_rw(const char *base, size_t len, int guard)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: new, for macOS and iOS
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$zone_check_nx(const unsigned int *zone_id)
@@ -4352,7 +4352,7 @@ typedef struct {
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: new (was fgets on a stream of the C library)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int maps_getline(maps_rd *r, char *line, size_t len)
@@ -4401,7 +4401,7 @@ static int maps_getline(maps_rd *r, char *line, size_t len)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: new (was %lx of sscanf)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int maps_hex(const char **p, unsigned long *v)
@@ -4450,7 +4450,7 @@ static int maps_hex(const char **p, unsigned long *v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: new (was sscanf, which left perms unset behind a short word)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int maps_parse(const char *line, unsigned long *lo, unsigned long *hi, char *perms)
@@ -4503,7 +4503,7 @@ static int maps_parse(const char *line, unsigned long *lo, unsigned long *hi, ch
 *   2026-12-08  Bruli       Claude       New (the guard checked on Linux too)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the table read with lseek and read, taken apart by maps_parse
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int maps_line(int fd, unsigned long addr, unsigned long *lo, unsigned long *hi,
@@ -4549,7 +4549,7 @@ static int maps_line(int fd, unsigned long addr, unsigned long *lo, unsigned lon
 *   2026-12-08  Bruli       Claude       New (the guard checked on Linux too)
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the table by its file descriptor, not by a stream
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int guarded_rw(int fd, const char *base, size_t len, const char *name, int guard)
@@ -4597,7 +4597,7 @@ static int guarded_rw(int fd, const char *base, size_t len, const char *name, in
 *   2026-12-08  Bruli       Claude       The guard pages and the control block checked too
 *   2026-12-28  Bruli       Claude       VMSRT 0.5.1: the table opened and closed with the system calls (was fopen)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$zone_check_nx(const unsigned int *zone_id)
@@ -4657,7 +4657,7 @@ static vrt$$mutex g_named = VRT$MUTEX_INITIALIZER;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$named_zone(const char *name, int algorithm, int argument,
@@ -4709,7 +4709,7 @@ static VRT$TLS unsigned int t_zstatus = SS$_NORMAL;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$zstatus(void)
@@ -4740,7 +4740,7 @@ unsigned int vrt$$zstatus(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void *vrt$$zalloc(unsigned int zone_id, size_t n)
@@ -4779,7 +4779,7 @@ void *vrt$$zalloc(unsigned int zone_id, size_t n)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-30  Bruli       Claude       The status of LIB$FREE_VM_64 is no longer dropped: a failed free ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$zfree(unsigned int zone_id, void *p, size_t n)

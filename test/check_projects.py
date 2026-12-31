@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # check_projects.py - the projects against the sources, and what is made of
@@ -106,20 +106,20 @@ def generated():
     made = 'Written by test/check_projects.py --write from %s. Do not edit.'
 
     def deffile(*lists):
-        return ('; Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later\n; ' +
+        return ('; Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later\n; ' +
                 made % ' and '.join(lists) + '\nLIBRARY vmsrt\nEXPORTS\n' +
                 ''.join('    %s\n    %s\n' % (n, n.upper()) for n in names(*lists)))
     return {
         'exports/vmsrt.def': deffile('exports/core.txt').replace('\n', '\r\n'),
         'exports/vmsrt_farm.def': deffile('exports/core.txt', 'exports/farm.txt').replace('\n', '\r\n'),
-        'exports/vmsrt.exp': '# Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later\n# ' +
+        'exports/vmsrt.exp': '# Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later\n# ' +
                              made % 'exports/core.txt' + '\n' +
                              ''.join('_%s\n_%s\n' % (n, n.upper()) for n in names('exports/core.txt')),
-        'src/vrt_version.h': '/* Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later */\n/* ' +
+        'src/vrt_version.h': '/* Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later */\n/* ' +
                              made % 'VERSION' + ' */\n' +
                              '#define VMSRT_VERSION_RC   %s,%s,%s,0\n' % m.groups() +
                              '#define VMSRT_VERSION_STR  "%s"\n' % v,
-        'projects/version.xcconfig': '// Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later\n// ' +
+        'projects/version.xcconfig': '// Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later\n// ' +
                                      made % 'VERSION' + '\n' +
                                      'MARKETING_VERSION = %s\n' % v +
                                      '// programs linked with 1.0 load every 1.x\n' +

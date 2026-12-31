@@ -42,7 +42,7 @@ line of code.
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-28  Bruli       Claude       Counts the node out (nfree)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void unlink_free(zone *z, char *b)

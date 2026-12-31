@@ -1,4 +1,4 @@
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: GPL-3.0-only
 #
 # standards.py - the settings of the coding-standard checks

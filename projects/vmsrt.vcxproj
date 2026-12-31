@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later -->
 <!-- vmsrt.vcxproj - vmsrt.dll and its import library vmsrt.lib. The code is vmsrt_static.lib; what
      is exported is exports\vmsrt.def, made of exports\core.txt (test/check_projects.py), and link.exe
      takes from the static library what the exports need. The version resource is src\vmsrt.rc.

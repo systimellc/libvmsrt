@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -97,7 +97,7 @@ static void join_reply(vrt$$farm *f, void *jl, unsigned int status, unsigned int
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fb_u8(farm_buf *b, unsigned int v)
@@ -127,7 +127,7 @@ void vrt$$fb_u8(farm_buf *b, unsigned int v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fb_u32(farm_buf *b, uint32_t v)
@@ -154,7 +154,7 @@ void vrt$$fb_u32(farm_buf *b, uint32_t v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fb_u64(farm_buf *b, uint64_t v)
@@ -182,7 +182,7 @@ void vrt$$fb_u64(farm_buf *b, uint64_t v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fb_bytes(farm_buf *b, const void *p, size_t n)
@@ -215,7 +215,7 @@ void vrt$$fb_bytes(farm_buf *b, const void *p, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fb_str(farm_buf *b, const void *p, size_t n)
@@ -246,7 +246,7 @@ void vrt$$fb_str(farm_buf *b, const void *p, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$fg_u8(farm_buf *b)
@@ -275,7 +275,7 @@ unsigned int vrt$$fg_u8(farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 uint32_t vrt$$fg_u32(farm_buf *b)
@@ -303,7 +303,7 @@ uint32_t vrt$$fg_u32(farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 uint64_t vrt$$fg_u64(farm_buf *b)
@@ -333,7 +333,7 @@ uint64_t vrt$$fg_u64(farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$fg_bytes(farm_buf *b, void *p, size_t n)
@@ -367,7 +367,7 @@ void vrt$$fg_bytes(farm_buf *b, void *p, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 size_t vrt$$fg_str(farm_buf *b, void *p, size_t cap)
@@ -405,7 +405,7 @@ size_t vrt$$fg_str(farm_buf *b, void *p, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int norm_name(const char *in, size_t n, char out[FARM_NAMELEN + 1])
@@ -442,7 +442,7 @@ static int norm_name(const char *in, size_t n, char out[FARM_NAMELEN + 1])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int addr_ok(const char *a, size_t n)
@@ -484,7 +484,7 @@ static int addr_ok(const char *a, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t norm_password(const char *in, size_t n, char out[FARM_PWDLEN + 1])
@@ -525,7 +525,7 @@ static size_t norm_password(const char *in, size_t n, char out[FARM_PWDLEN + 1])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_key(unsigned int group, const char *password, size_t plen, unsigned char key[FARM_KEYLEN])
@@ -570,7 +570,7 @@ typedef struct {
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int zone_get(void)
@@ -602,7 +602,7 @@ static unsigned int zone_get(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int num(const char *p, size_t n, unsigned int max, int *ok)
@@ -650,7 +650,7 @@ static unsigned int num(const char *p, size_t n, unsigned int max, int *ok)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int cfg_parse(const char *t, size_t n, farm_cfg *c)
@@ -739,7 +739,7 @@ static unsigned int cfg_parse(const char *t, size_t n, farm_cfg *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_set cfg_nodes(const farm_cfg *c)
@@ -769,7 +769,7 @@ static farm_set cfg_nodes(const farm_cfg *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int cfg_votes(const farm_cfg *c, farm_set s)
@@ -804,7 +804,7 @@ static unsigned int cfg_votes(const farm_cfg *c, farm_set s)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-20  Bruli       Claude       Described as VMS has it: (VOTES + 2) / 2 running, the estimate at the start
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int cfg_quorum(const farm_cfg *c, farm_set s)
@@ -836,7 +836,7 @@ static unsigned int cfg_quorum(const farm_cfg *c, farm_set s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_balance(farm_cfg *c)
@@ -877,7 +877,7 @@ static void cfg_balance(farm_cfg *c)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-28  Bruli       Claude       The text put together in lines of VMSRT's own, not by snprintf
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t cfg_write(const farm_cfg *c, char *out, size_t cap)
@@ -945,7 +945,7 @@ static size_t cfg_write(const farm_cfg *c, char *out, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_of(const vrt$$farm *f, farm_cfg *c)
@@ -989,7 +989,7 @@ static void cfg_of(const vrt$$farm *f, farm_cfg *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 size_t vrt$$farm_cfg_text(const vrt$$farm *f, char *out, size_t cap)
@@ -1025,7 +1025,7 @@ size_t vrt$$farm_cfg_text(const vrt$$farm *f, char *out, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_apply(vrt$$farm *f, const farm_cfg *c)
@@ -1080,7 +1080,7 @@ static void cfg_apply(vrt$$farm *f, const farm_cfg *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int apply_text(vrt$$farm *f, const char *t, size_t n)
@@ -1118,7 +1118,7 @@ static int apply_text(vrt$$farm *f, const char *t, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$farm_votes(const vrt$$farm *f, farm_set s)
@@ -1146,7 +1146,7 @@ unsigned int vrt$$farm_votes(const vrt$$farm *f, farm_set s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 farm_set vrt$$farm_voters(const vrt$$farm *f)
@@ -1180,7 +1180,7 @@ farm_set vrt$$farm_voters(const vrt$$farm *f)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-20  Bruli       Claude       Described as VMS has it: (VOTES + 2) / 2 running, the estimate at the start
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int quorum_of(const vrt$$farm *f, farm_set s)
@@ -1207,7 +1207,7 @@ static unsigned int quorum_of(const vrt$$farm *f, farm_set s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$farm_quorum(const vrt$$farm *f)
@@ -1232,7 +1232,7 @@ unsigned int vrt$$farm_quorum(const vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 uint64_t vrt$$farm_timvcfail_ms(const vrt$$farm *f)
@@ -1257,7 +1257,7 @@ uint64_t vrt$$farm_timvcfail_ms(const vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 uint64_t vrt$$farm_recnx_ms(const vrt$$farm *f)
@@ -1286,7 +1286,7 @@ uint64_t vrt$$farm_recnx_ms(const vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint64_t fnv64(const unsigned char *p, unsigned int n)
@@ -1322,7 +1322,7 @@ static uint64_t fnv64(const unsigned char *p, unsigned int n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$farm_dirnode(const vrt$$farm *f, const unsigned char *name, unsigned int nlen)
@@ -1366,7 +1366,7 @@ unsigned int vrt$$farm_dirnode(const vrt$$farm *f, const unsigned char *name, un
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-28  Bruli       Claude       The message put together in a line of VMSRT's own, not by snprintf
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void console(vrt$$farm *f, const char *text, const char *node)
@@ -1404,7 +1404,7 @@ static void console(vrt$$farm *f, const char *text, const char *node)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_set_state(vrt$$farm *f, int state)
@@ -1436,7 +1436,7 @@ void vrt$$farm_set_state(vrt$$farm *f, int state)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_set reach_self(const vrt$$farm *f, uint64_t now)
@@ -1475,7 +1475,7 @@ static farm_set reach_self(const vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_vc_up(vrt$$farm *f, unsigned int id, uint64_t incarnation)
@@ -1511,7 +1511,7 @@ void vrt$$farm_vc_up(vrt$$farm *f, unsigned int id, uint64_t incarnation)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_vc_down(vrt$$farm *f, unsigned int id)
@@ -1549,7 +1549,7 @@ void vrt$$farm_vc_down(vrt$$farm *f, unsigned int id)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void send_hello(vrt$$farm *f, unsigned int to, uint64_t now)
@@ -1597,7 +1597,7 @@ static void send_hello(vrt$$farm *f, unsigned int to, uint64_t now)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-28  Bruli       Claude       The last line by vrt$$line_write, not by fprintf and fflush
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cluexit(vrt$$farm *f)
@@ -1659,7 +1659,7 @@ static void cluexit(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_hello(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -1715,7 +1715,7 @@ static void on_hello(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_set clique(const vrt$$farm *f, uint64_t now)
@@ -1753,7 +1753,7 @@ static farm_set clique(const vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int lowest(farm_set s)
@@ -1789,7 +1789,7 @@ static unsigned int lowest(farm_set s)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void send_proposal(vrt$$farm *f, unsigned int to, unsigned int type)
@@ -1844,7 +1844,7 @@ static void send_proposal(vrt$$farm *f, unsigned int to, unsigned int type)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void accept_local(vrt$$farm *f, uint64_t tn, farm_set s, farm_set keep, const char *cfg, size_t clen,
@@ -1897,7 +1897,7 @@ static void accept_local(vrt$$farm *f, uint64_t tn, farm_set s, farm_set keep, c
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void left_farm(vrt$$farm *f)
@@ -1955,7 +1955,7 @@ static void left_farm(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_commit_local(vrt$$farm *f)
@@ -2048,7 +2048,7 @@ void vrt$$farm_commit_local(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static farm_set keep_under(const vrt$$farm *f, farm_set s, const char *t, size_t n)
@@ -2096,7 +2096,7 @@ static farm_set keep_under(const vrt$$farm *f, farm_set s, const char *t, size_t
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void coordinate(vrt$$farm *f, uint64_t now)
@@ -2183,7 +2183,7 @@ static void coordinate(vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_proposal(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2241,7 +2241,7 @@ static void on_proposal(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_commit(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2291,7 +2291,7 @@ static void on_commit(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int find_name(const vrt$$farm *f, const char *name)
@@ -2329,7 +2329,7 @@ static unsigned int find_name(const vrt$$farm *f, const char *name)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void join_reply(vrt$$farm *f, void *jl, unsigned int status, unsigned int id, const char *text, size_t n)
@@ -2375,7 +2375,7 @@ static void join_reply(vrt$$farm *f, void *jl, unsigned int status, unsigned int
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void join_answer(vrt$$farm *f, void *jl, unsigned int status, unsigned int id)
@@ -2412,7 +2412,7 @@ static void join_answer(vrt$$farm *f, void *jl, unsigned int status, unsigned in
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int join_check(const vrt$$farm *f, const char *name, const char *addr, unsigned int *existing)
@@ -2452,7 +2452,7 @@ static unsigned int join_check(const vrt$$farm *f, const char *name, const char 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_change_set(vrt$$farm *f, farm_cfg *c)
@@ -2500,7 +2500,7 @@ static void cfg_change_set(vrt$$farm *f, farm_cfg *c)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-30  Bruli       Claude       The node id and the lengths of name and address are checked here, where they are used
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_change_add(vrt$$farm *f, const char *name, const char *addr)
@@ -2566,7 +2566,7 @@ static void cfg_change_add(vrt$$farm *f, const char *name, const char *addr)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void cfg_change_remove(vrt$$farm *f, const char *name)
@@ -2613,7 +2613,7 @@ static void cfg_change_remove(vrt$$farm *f, const char *name)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_join_msg(vrt$$farm *f, void *jl, const unsigned char *msg, size_t len)
@@ -2691,7 +2691,7 @@ void vrt$$farm_join_msg(vrt$$farm *f, void *jl, const unsigned char *msg, size_t
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_join_gone(vrt$$farm *f, void *jl)
@@ -2733,7 +2733,7 @@ void vrt$$farm_join_gone(vrt$$farm *f, void *jl)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void join_tick(vrt$$farm *f, uint64_t now)
@@ -2793,7 +2793,7 @@ static void join_tick(vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void on_cfg(vrt$$farm *f, unsigned int from, farm_buf *b)
@@ -2858,7 +2858,7 @@ static void on_cfg(vrt$$farm *f, unsigned int from, farm_buf *b)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_recv(vrt$$farm *f, unsigned int from, const unsigned char *msg, size_t len)
@@ -2916,7 +2916,7 @@ void vrt$$farm_recv(vrt$$farm *f, unsigned int from, const unsigned char *msg, s
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int votes_heard(const vrt$$farm *f, uint64_t now)
@@ -2960,7 +2960,7 @@ static unsigned int votes_heard(const vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_tick(vrt$$farm *f, uint64_t now)
@@ -3021,7 +3021,7 @@ void vrt$$farm_tick(vrt$$farm *f, uint64_t now)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$farm_new(vrt$$farm **out)
@@ -3062,7 +3062,7 @@ unsigned int vrt$$farm_new(vrt$$farm **out)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_free(vrt$$farm *f)
@@ -3100,7 +3100,7 @@ void vrt$$farm_free(vrt$$farm *f)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 vrt$$farm *vrt$$farm_default(void)
@@ -3171,7 +3171,7 @@ vrt$$farm *vrt$$farm_default(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$$farm_run(vrt$$farm *f, const char *self_name, const char *cfg, size_t cfglen,
@@ -3235,7 +3235,7 @@ unsigned int vrt$$farm_run(vrt$$farm *f, const char *self_name, const char *cfg,
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$farm_stop_node(vrt$$farm *f, int abrupt)
@@ -3271,7 +3271,7 @@ void vrt$$farm_stop_node(vrt$$farm *f, int abrupt)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static long dsc_text(const struct dsc$descriptor *d, char *out, size_t cap)
@@ -3306,7 +3306,7 @@ static long dsc_text(const struct dsc$descriptor *d, char *out, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int put_text(struct dsc$descriptor *d, const char *t, size_t n)
@@ -3345,7 +3345,7 @@ static unsigned int put_text(struct dsc$descriptor *d, const char *t, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_create(const struct dsc$descriptor *node, const struct dsc$descriptor *address,
@@ -3435,7 +3435,7 @@ unsigned int vrt$farm_create(const struct dsc$descriptor *node, const struct dsc
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_join(const struct dsc$descriptor *node, const struct dsc$descriptor *address,
@@ -3524,7 +3524,7 @@ unsigned int vrt$farm_join(const struct dsc$descriptor *node, const struct dsc$d
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_leave(const struct dsc$descriptor *node, const struct dsc$descriptor *config,
@@ -3621,7 +3621,7 @@ unsigned int vrt$farm_leave(const struct dsc$descriptor *node, const struct dsc$
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_start(const struct dsc$descriptor *node, const struct dsc$descriptor *config,
@@ -3688,7 +3688,7 @@ unsigned int vrt$farm_start(const struct dsc$descriptor *node, const struct dsc$
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_stop(void)
@@ -3719,7 +3719,7 @@ unsigned int vrt$farm_stop(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static const char *state_name(int s)
@@ -3759,7 +3759,7 @@ static const char *state_name(int s)
 *   2026-12-10  Bruli       Claude       New (the farm)
 *   2026-12-28  Bruli       Claude       The lines put together in lines of VMSRT's own, not by snprintf
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static size_t show_text(vrt$$farm *f, char *t, size_t cap)
@@ -3845,7 +3845,7 @@ static size_t show_text(vrt$$farm *f, char *t, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_show(struct dsc$descriptor *text)
@@ -3897,7 +3897,7 @@ unsigned int vrt$farm_show(struct dsc$descriptor *text)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_query(const struct dsc$descriptor *node, const struct dsc$descriptor *config,
@@ -3980,7 +3980,7 @@ unsigned int vrt$farm_query(const struct dsc$descriptor *node, const struct dsc$
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$farm_watch(vrt$ast_rtn astadr, vms_arg_t astprm)

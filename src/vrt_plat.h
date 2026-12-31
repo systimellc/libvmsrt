@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -79,7 +79,7 @@ typedef SRWLOCK vrt$$mutex;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_init(vrt$$mutex *m)    { InitializeSRWLock(m); }
@@ -101,7 +101,7 @@ static inline void vrt$$mutex_init(vrt$$mutex *m)    { InitializeSRWLock(m); }
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_lock(vrt$$mutex *m)    { AcquireSRWLockExclusive(m); }
@@ -122,7 +122,7 @@ static inline void vrt$$mutex_lock(vrt$$mutex *m)    { AcquireSRWLockExclusive(m
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_unlock(vrt$$mutex *m)  { ReleaseSRWLockExclusive(m); }
@@ -143,7 +143,7 @@ static inline void vrt$$mutex_unlock(vrt$$mutex *m)  { ReleaseSRWLockExclusive(m
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_destroy(vrt$$mutex *m) { (void) m; }
@@ -176,7 +176,7 @@ typedef struct { void (*fn)(void); } vrt$$once_box;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline BOOL CALLBACK vrt$$once_tramp(PINIT_ONCE once, PVOID param, PVOID *ctx)
@@ -207,7 +207,7 @@ static inline BOOL CALLBACK vrt$$once_tramp(PINIT_ONCE once, PVOID param, PVOID 
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$once(vrt$$once_t *once, void (*fn)(void))
@@ -246,7 +246,7 @@ typedef pthread_mutex_t vrt$$mutex;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_init(vrt$$mutex *m)    { pthread_mutex_init(m, NULL); }
@@ -267,7 +267,7 @@ static inline void vrt$$mutex_init(vrt$$mutex *m)    { pthread_mutex_init(m, NUL
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_lock(vrt$$mutex *m)    { pthread_mutex_lock(m); }
@@ -288,7 +288,7 @@ static inline void vrt$$mutex_lock(vrt$$mutex *m)    { pthread_mutex_lock(m); }
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_unlock(vrt$$mutex *m)  { pthread_mutex_unlock(m); }
@@ -310,7 +310,7 @@ static inline void vrt$$mutex_unlock(vrt$$mutex *m)  { pthread_mutex_unlock(m); 
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$mutex_destroy(vrt$$mutex *m) { pthread_mutex_destroy(m); }
@@ -336,7 +336,7 @@ typedef pthread_once_t vrt$$once_t;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$once(vrt$$once_t *once, void (*fn)(void)) { pthread_once(once, fn); }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -61,7 +61,7 @@
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static uint32_t ld32le(const unsigned char *p)
@@ -87,7 +87,7 @@ static uint32_t ld32le(const unsigned char *p)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void st32le(unsigned char *p, uint32_t v)
@@ -118,7 +118,7 @@ static void st32le(unsigned char *p, uint32_t v)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void wipe(void *p, size_t n)
@@ -162,7 +162,7 @@ static const uint32_t K256[64] = {
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void sha256_block(vrt$$sha256 *c, const unsigned char *p)
@@ -208,7 +208,7 @@ static void sha256_block(vrt$$sha256 *c, const unsigned char *p)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$sha256_init(vrt$$sha256 *c)
@@ -240,7 +240,7 @@ void vrt$$sha256_init(vrt$$sha256 *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$sha256_add(vrt$$sha256 *c, const void *p, size_t n)
@@ -280,7 +280,7 @@ void vrt$$sha256_add(vrt$$sha256 *c, const void *p, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$sha256_end(vrt$$sha256 *c, unsigned char out[32])
@@ -324,7 +324,7 @@ void vrt$$sha256_end(vrt$$sha256 *c, unsigned char out[32])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$hmac_sha256(const void *k, size_t klen, const void *m, size_t mlen, unsigned char out[32])
@@ -381,7 +381,7 @@ void vrt$$hmac_sha256(const void *k, size_t klen, const void *m, size_t mlen, un
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$hkdf_sha256(const void *ikm, size_t ilen, const void *salt, size_t slen, const void *info, size_t nlen,
@@ -440,7 +440,7 @@ int vrt$$hkdf_sha256(const void *ikm, size_t ilen, const void *salt, size_t slen
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void chacha20_block(const unsigned char key[32], uint32_t counter, const unsigned char nonce[12],
@@ -492,7 +492,7 @@ static void chacha20_block(const unsigned char key[32], uint32_t counter, const 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$chacha20(const unsigned char key[32], uint32_t counter, const unsigned char nonce[12],
@@ -542,7 +542,7 @@ typedef struct {
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void poly_init(poly1305 *p, const unsigned char key[32])
@@ -583,7 +583,7 @@ static void poly_init(poly1305 *p, const unsigned char key[32])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void poly_blocks(poly1305 *p, const unsigned char *m, size_t n, uint32_t hibit)
@@ -637,7 +637,7 @@ static void poly_blocks(poly1305 *p, const unsigned char *m, size_t n, uint32_t 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void poly_add(poly1305 *p, const unsigned char *m, size_t n)
@@ -684,7 +684,7 @@ static void poly_add(poly1305 *p, const unsigned char *m, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void poly_pad16(poly1305 *p)
@@ -714,7 +714,7 @@ static void poly_pad16(poly1305 *p)
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *   2026-12-28  Bruli       Claude       libvmsrt 1.0.0: the zeros by vrt$$fill: clang made a call of memset of the loop
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void poly_end(poly1305 *p, unsigned char tag[16])
@@ -782,7 +782,7 @@ static void poly_end(poly1305 *p, unsigned char tag[16])
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$poly1305(const unsigned char key[32], const unsigned char *m, size_t n, unsigned char tag[16])
@@ -819,7 +819,7 @@ void vrt$$poly1305(const unsigned char key[32], const unsigned char *m, size_t n
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void aead_tag(const unsigned char key[32], const unsigned char nonce[12], const unsigned char *aad,
@@ -870,7 +870,7 @@ static void aead_tag(const unsigned char key[32], const unsigned char nonce[12],
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 void vrt$$aead_seal(const unsigned char key[32], const unsigned char nonce[12], const unsigned char *aad,
@@ -906,7 +906,7 @@ void vrt$$aead_seal(const unsigned char key[32], const unsigned char nonce[12], 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's links)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int vrt$$aead_open(const unsigned char key[32], const unsigned char nonce[12], const unsigned char *aad,

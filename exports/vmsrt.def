@@ -1,4 +1,4 @@
-; Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later
+; Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later
 ; Written by test/check_projects.py --write from exports/core.txt. Do not edit.
 LIBRARY vmsrt
 EXPORTS

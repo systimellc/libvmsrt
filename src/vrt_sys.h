@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -72,7 +72,7 @@ typedef LPTHREAD_START_ROUTINE vrt$$thread_rtn;
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_init(vrt$$cond *c) { InitializeConditionVariable(c); }
@@ -98,7 +98,7 @@ static inline void vrt$$cond_init(vrt$$cond *c) { InitializeConditionVariable(c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_wait(vrt$$cond *c, vrt$$mutex *m) { SleepConditionVariableSRW(c, m, INFINITE, 0); }
@@ -123,7 +123,7 @@ static inline void vrt$$cond_wait(vrt$$cond *c, vrt$$mutex *m) { SleepConditionV
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$cond_wait_ms(vrt$$cond *c, vrt$$mutex *m, uint32_t ms)
@@ -149,7 +149,7 @@ static inline int vrt$$cond_wait_ms(vrt$$cond *c, vrt$$mutex *m, uint32_t ms)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_signal(vrt$$cond *c) { WakeConditionVariable(c); }
@@ -171,7 +171,7 @@ static inline void vrt$$cond_signal(vrt$$cond *c) { WakeConditionVariable(c); }
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_broadcast(vrt$$cond *c) { WakeAllConditionVariable(c); }
@@ -196,7 +196,7 @@ static inline void vrt$$cond_broadcast(vrt$$cond *c) { WakeAllConditionVariable(
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$thread_start(vrt$$thread_rtn rtn, void *arg)
@@ -225,7 +225,7 @@ static inline int vrt$$thread_start(vrt$$thread_rtn rtn, void *arg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline uint64_t vrt$$mono_ms(void) { return (uint64_t) GetTickCount64(); }
@@ -247,7 +247,7 @@ static inline uint64_t vrt$$mono_ms(void) { return (uint64_t) GetTickCount64(); 
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$sleep_ms(uint32_t ms) { Sleep(ms); }
@@ -273,7 +273,7 @@ static inline void vrt$$sleep_ms(uint32_t ms) { Sleep(ms); }
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's nonces and keys)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$random(void *p, size_t n)
@@ -314,7 +314,7 @@ typedef void *(*vrt$$thread_rtn)(void *);
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_init(vrt$$cond *c)
@@ -345,7 +345,7 @@ static inline void vrt$$cond_init(vrt$$cond *c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_wait(vrt$$cond *c, vrt$$mutex *m) { pthread_cond_wait(c, m); }
@@ -371,7 +371,7 @@ static inline void vrt$$cond_wait(vrt$$cond *c, vrt$$mutex *m) { pthread_cond_wa
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$cond_wait_ms(vrt$$cond *c, vrt$$mutex *m, uint32_t ms)
@@ -404,7 +404,7 @@ static inline int vrt$$cond_wait_ms(vrt$$cond *c, vrt$$mutex *m, uint32_t ms)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_signal(vrt$$cond *c) { pthread_cond_signal(c); }
@@ -426,7 +426,7 @@ static inline void vrt$$cond_signal(vrt$$cond *c) { pthread_cond_signal(c); }
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$cond_broadcast(vrt$$cond *c) { pthread_cond_broadcast(c); }
@@ -451,7 +451,7 @@ static inline void vrt$$cond_broadcast(vrt$$cond *c) { pthread_cond_broadcast(c)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$thread_start(vrt$$thread_rtn rtn, void *arg)
@@ -487,7 +487,7 @@ static inline int vrt$$thread_start(vrt$$thread_rtn rtn, void *arg)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline uint64_t vrt$$mono_ms(void)
@@ -515,7 +515,7 @@ static inline uint64_t vrt$$mono_ms(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (threads of their own on Windows)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline void vrt$$sleep_ms(uint32_t ms)
@@ -547,7 +547,7 @@ static inline void vrt$$sleep_ms(uint32_t ms)
 *   Date        Designer    Coder        What was changed
 *   2026-12-10  Bruli       Claude       New (the farm's nonces and keys)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static inline int vrt$$random(void *p, size_t n)

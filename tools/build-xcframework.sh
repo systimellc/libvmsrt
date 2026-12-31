@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (C) Bruli, 2026
+# Copyright (C) Bruli, 2026-2027
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # build-xcframework.sh - vmsrt.xcframework: the frameworks for macOS (Apple

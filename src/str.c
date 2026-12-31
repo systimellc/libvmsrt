@@ -1,5 +1,5 @@
 /*
- * Copyright (C) Bruli, 2026
+ * Copyright (C) Bruli, 2026-2027
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -69,7 +69,7 @@ static vrt$$once_t g_strzone_once = VRT$ONCE_INIT;
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void strzone_init(void)
@@ -94,7 +94,7 @@ static void strzone_init(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int strzone(void)
@@ -132,7 +132,7 @@ typedef struct {
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int tb_init(tbuf *t, size_t cap)
@@ -166,7 +166,7 @@ static int tb_init(tbuf *t, size_t cap)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int tb_put(tbuf *t, const char *s, size_t n)
@@ -206,7 +206,7 @@ static int tb_put(tbuf *t, const char *s, size_t n)
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void tb_free(tbuf *t)
@@ -239,7 +239,7 @@ static void tb_free(tbuf *t)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       One exit
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int nomem(void)
@@ -285,7 +285,7 @@ static unsigned int nomem(void)
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the length word of a varying string, read as two bytes
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned short vs_curlen(const char *vs)
@@ -315,7 +315,7 @@ static unsigned short vs_curlen(const char *vs)
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the length word of a varying string, written as two bytes
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void vs_set_curlen(char *vs, unsigned short n)
@@ -397,7 +397,7 @@ static void vs_set_curlen(char *vs, unsigned short n)
 *   2026-12-11  Bruli       Claude       The check of every string (was src_of), apart from its failure; type and pointer checked
 *   2026-12-30  Bruli       Claude       A dynamic string whose block was already given back is told apart from a damaged one
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int str_check(const struct dsc$descriptor *d, int reading, const char **p, size_t *n,
@@ -557,7 +557,7 @@ static unsigned int str_check(const struct dsc$descriptor *d, int reading, const
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the reader of every source; what is not a string ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void src_of(const char *routine, const struct dsc$descriptor *d, const char **p, size_t *n)
@@ -591,7 +591,7 @@ static void src_of(const char *routine, const struct dsc$descriptor *d, const ch
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the check of every destination; what is not a string ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void dst_check(const char *routine, const struct dsc$descriptor *d)
@@ -629,7 +629,7 @@ static void dst_check(const char *routine, const struct dsc$descriptor *d)
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the check of a string as a status, for a program that reports in its own way
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int vrt$str_check(const struct dsc$descriptor *d)
@@ -680,7 +680,7 @@ unsigned int vrt$str_check(const struct dsc$descriptor *d)
 *   2026-12-11  Bruli       Claude       One exit for what is stored; the early returns left are failures
 *   2026-12-11  Bruli       Claude       The destination checked by dst_check: what is no string ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int dst_store(const char *routine, struct dsc$descriptor *d, const char *s, size_t n)
@@ -768,7 +768,7 @@ static unsigned int dst_store(const char *routine, struct dsc$descriptor *d, con
 *   2026-12-11  Bruli       Claude       One exit
 *   2026-12-11  Bruli       Claude       Hands the routine name on to dst_store, for the report of a bad destination
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int store_tb(const char *routine, struct dsc$descriptor *d, tbuf *t, unsigned int st)
@@ -807,7 +807,7 @@ static unsigned int store_tb(const char *routine, struct dsc$descriptor *d, tbuf
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       One exit
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int up1(int c)
@@ -848,7 +848,7 @@ static int up1(int c)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       What STR$ cannot read ends the process (src_of)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$analyze_sdesc(const struct dsc$descriptor *in,
@@ -914,7 +914,7 @@ unsigned int str$analyze_sdesc(const struct dsc$descriptor *in,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       What is no 64-bit string descriptor ends the process; type and pointer checked
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$analyze_sdesc_64(const struct dsc64$descriptor *in,
@@ -971,7 +971,7 @@ unsigned int str$analyze_sdesc_64(const struct dsc64$descriptor *in,
 *   Date        Designer    Coder        What was changed
 *   2026-12-11  Bruli       Claude       New: the check of the string STR$GET1_DX and STR$FREE1_DX are given
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static void dyn_check(const char *routine, const struct dsc$descriptor *d)
@@ -1011,7 +1011,7 @@ static void dyn_check(const char *routine, const struct dsc$descriptor *d)
 *   2026-12-06  Bruli       Claude       Old block checked (and its length) first
 *   2026-12-11  Bruli       Claude       A missing length or a descriptor that is no STR$ string ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$get1_dx(const unsigned short *len, struct dsc$descriptor *d)
@@ -1058,7 +1058,7 @@ unsigned int str$get1_dx(const unsigned short *len, struct dsc$descriptor *d)
 *   2026-12-06  Bruli       Claude       Class D length checked against its block
 *   2026-12-11  Bruli       Claude       A descriptor that is no dynamic STR$ string ends the process; it is not freed
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$free1_dx(struct dsc$descriptor *d)
@@ -1097,7 +1097,7 @@ unsigned int str$free1_dx(struct dsc$descriptor *d)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$copy_dx(struct dsc$descriptor *dst,
@@ -1135,7 +1135,7 @@ unsigned int str$copy_dx(struct dsc$descriptor *dst,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A missing length or address ends the process (STR$_WRONUMARG)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$copy_r(struct dsc$descriptor *dst, const unsigned short *len,
@@ -1174,7 +1174,7 @@ unsigned int str$copy_r(struct dsc$descriptor *dst, const unsigned short *len,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       Names the routine to src_of and store_tb: a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int join(const char *routine, struct dsc$descriptor *dst,
@@ -1215,7 +1215,7 @@ static unsigned int join(const char *routine, struct dsc$descriptor *dst,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$append(struct dsc$descriptor *dst,
@@ -1247,7 +1247,7 @@ unsigned int str$append(struct dsc$descriptor *dst,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$prefix(struct dsc$descriptor *dst,
@@ -1283,7 +1283,7 @@ unsigned int str$prefix(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       The loop ends by its condition; no break
 *   2026-12-11  Bruli       Claude       A missing argument or a descriptor STR$ does not read ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$concat(struct dsc$descriptor *dst,
@@ -1394,7 +1394,7 @@ unsigned int str$concat(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       New: the store of a substring, apart from the rules of each routine
 *   2026-12-11  Bruli       Claude       Names the routine to store_tb, for the report of a bad destination
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int store_part(const char *routine, struct dsc$descriptor *dst, const char *p, int64_t first, int64_t last,
@@ -1441,7 +1441,7 @@ static unsigned int store_part(const char *routine, struct dsc$descriptor *dst, 
 *   2026-12-11  Bruli       Claude       End in front of start: STR$_ILLSTRSPE, as the manual says; the store apart
 *   2026-12-11  Bruli       Claude       Names the routine to src_of and store_part: a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static unsigned int extract(const char *routine, struct dsc$descriptor *dst,
@@ -1493,7 +1493,7 @@ static unsigned int extract(const char *routine, struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       An end position below 1: STR$_ILLSTRSPE, through extract (was SS$_NORMAL)
 *   2026-12-11  Bruli       Claude       A missing end position or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$left(struct dsc$descriptor *dst,
@@ -1528,7 +1528,7 @@ unsigned int str$left(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       Its own rule for the status, stated; no claim about OpenVMS the manual lacks
 *   2026-12-11  Bruli       Claude       A missing start position or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$right(struct dsc$descriptor *dst,
@@ -1587,7 +1587,7 @@ unsigned int str$right(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       End in front of start: STR$_ILLSTRSPE, through extract (was SS$_NORMAL)
 *   2026-12-11  Bruli       Claude       A missing position or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$pos_extr(struct dsc$descriptor *dst,
@@ -1627,7 +1627,7 @@ unsigned int str$pos_extr(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       Too long: STR$_ILLSTRSPE; start below 1: the length from 1 - the manual
 *   2026-12-11  Bruli       Claude       A missing argument or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$len_extr(struct dsc$descriptor *dst,
@@ -1697,7 +1697,7 @@ unsigned int str$len_extr(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       Empty substring: min(start, length + 1), as the manual says; unreadable: signal
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process (was: signalled)
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$position(const struct dsc$descriptor *src,
@@ -1745,7 +1745,7 @@ int str$position(const struct dsc$descriptor *src,
 *   Date        Designer    Coder        What was changed
 *   2026-12-05  Bruli       Claude       Header added
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int in_set(int c, const char *set, size_t m)
@@ -1779,7 +1779,7 @@ static int in_set(int c, const char *set, size_t m)
 *   2026-12-11  Bruli       Claude       A string that cannot be read is signalled (was: the answer 0)
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process, with its report
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$find_first_in_set(const struct dsc$descriptor *src,
@@ -1822,7 +1822,7 @@ int str$find_first_in_set(const struct dsc$descriptor *src,
 *   2026-12-11  Bruli       Claude       Empty set: 0, empty string: 1, as the manual says; unreadable: signalled
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process, with its report
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$find_first_not_in_set(const struct dsc$descriptor *src,
@@ -1875,7 +1875,7 @@ int str$find_first_not_in_set(const struct dsc$descriptor *src,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$upcase(struct dsc$descriptor *dst,
@@ -1917,7 +1917,7 @@ unsigned int str$upcase(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       resultant-length of a string that was cut: the destination size (manual)
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$trim(struct dsc$descriptor *dst,
@@ -1969,7 +1969,7 @@ unsigned int str$trim(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       A string that cannot be read is signalled (was: the answer 0, "equal")
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process, with its report
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int cmp_pad(const char *routine, const struct dsc$descriptor *a,
@@ -2014,7 +2014,7 @@ static int cmp_pad(const char *routine, const struct dsc$descriptor *a,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       Says its name to cmp_pad, which signals a string that cannot be read
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$compare(const struct dsc$descriptor *a, const struct dsc$descriptor *b)
@@ -2045,7 +2045,7 @@ int str$compare(const struct dsc$descriptor *a, const struct dsc$descriptor *b)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       Says its name to cmp_pad, which signals a string that cannot be read
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$case_blind_compare(const struct dsc$descriptor *a,
@@ -2078,7 +2078,7 @@ int str$case_blind_compare(const struct dsc$descriptor *a,
 *   2026-12-11  Bruli       Claude       A string that cannot be read is signalled (was: the answer 1)
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process, with its report
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 int str$compare_eql(const struct dsc$descriptor *a,
@@ -2116,7 +2116,7 @@ int str$compare_eql(const struct dsc$descriptor *a,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A destination that is no string STR$ writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$dupl_char(struct dsc$descriptor *dst, const int *count,
@@ -2166,7 +2166,7 @@ unsigned int str$dupl_char(struct dsc$descriptor *dst, const int *count,
 *   2026-12-11  Bruli       Claude       End in front of start: overlap copied twice, STR$_ILLSTRSPE (manual)
 *   2026-12-11  Bruli       Claude       A missing position or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$replace(struct dsc$descriptor *dst,
@@ -2242,7 +2242,7 @@ unsigned int str$replace(struct dsc$descriptor *dst,
 *   2026-12-11  Bruli       Claude       The search ends by its condition; found is stored at the one exit
 *   2026-12-11  Bruli       Claude       A missing element number or a bad descriptor ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$element(struct dsc$descriptor *dst, const int *num,
@@ -2305,7 +2305,7 @@ unsigned int str$element(struct dsc$descriptor *dst, const int *num,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads or writes ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$translate(struct dsc$descriptor *dst,
@@ -2353,7 +2353,7 @@ unsigned int str$translate(struct dsc$descriptor *dst,
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       No match is a state of the loop, not a return out of it
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 static int wild(const char *c, size_t cn, const char *p, size_t pn)
@@ -2397,7 +2397,7 @@ static int wild(const char *c, size_t cn, const char *p, size_t pn)
 *   2026-12-05  Bruli       Claude       Header added
 *   2026-12-11  Bruli       Claude       A descriptor that is no string STR$ reads ends the process
 *
-* Copyright: (C) Bruli, 2026
+* Copyright: (C) Bruli, 2026-2027
 *
 */
 unsigned int str$match_wild(const struct dsc$descriptor *cand,

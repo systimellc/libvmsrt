@@ -1,4 +1,4 @@
-/* Copyright (C) Bruli, 2026. SPDX-License-Identifier: LGPL-2.1-or-later */
+/* Copyright (C) Bruli, 2026-2027. SPDX-License-Identifier: LGPL-2.1-or-later */
 /* vmsrt.rc - the version resource of vmsrt.dll. Windows Installer decides by
  * it whether an installed DLL is replaced. */
 #include <winver.h>
@@ -23,7 +23,7 @@ BEGIN
             VALUE "FileDescription",  "VMSRT - OpenVMS run-time library"
             VALUE "FileVersion",      VMSRT_VERSION_STR
             VALUE "InternalName",     "vmsrt"
-            VALUE "LegalCopyright",   "Copyright (C) Bruli, 2026. LGPL-2.1-or-later"
+            VALUE "LegalCopyright",   "Copyright (C) Bruli, 2026-2027. LGPL-2.1-or-later"
             VALUE "OriginalFilename", "vmsrt.dll"
             VALUE "ProductName",      "libvmsrt"
             VALUE "ProductVersion",   VMSRT_VERSION_STR
